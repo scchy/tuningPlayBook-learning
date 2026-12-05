@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""prepare.py — 固定的数据准备与评估工具（autoresearch 实验室）。
+
+仿 karpathy/autoresearch 的职责划分：本文件由人类维护，agent **禁止修改**。
+提供：数据下载/分词/词表缓存、固定的 train/val/test 划分、统一的评估协议。
+
+固定常量（agent 不得绕过）：
+  - TIME_BUDGET_SECONDS: 每次实验的墙钟训练预算，改任何东西都在同一预算下比较
+  - SEED: 数据划分种子（所有实验共用同一划分，保证可比）
+  - METRIC: val_loss（越低越好）——唯一的 keep/discard 依据
+
+CLI：
+  python prepare.py    # 打印数据概况
+"""
+from __future__ import annotations
+
+import os
+import re
+
+import numpy as np
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.model_selection import train_test_split
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# ------------------------------------------------------------------ 固定常量
+TIME_BUDGET_SECONDS = 60.0     # 每次实验的训练墙钟预算
+EVAL_EVERY_EPOCH = True
+SEED = 42
+MAX_LEN = 256
+VOCAB_SIZE, MIN_FREQ = 20000, 2
+CATEGORIES = ["comp.graphics", "rec.sport.baseball", "sci.space",
+              "talk.politics.mideast"]
+METRIC, LOWER_IS_BETTER = "val_loss", True
+
+CACHE = os.path.join(HERE, "data_cache.npz")
+_TOKEN = re.compile(r"[a-z0-9']+")
+
+
+# ------------------------------------------------------------------ 数据
+
+
+def _build_cache():
+    train = fetch_20newsgroups(subset="train", categories=CATEGORIES,
+                               random_state=0)
+    test = fetch_20newsgroups(subset="test", categories=CATEGORIES,
+                              random_state=0)
+    texts = train.data + test.data
+    labels = np.concatenate([train.target, test.target])
+    tokenized = [_TOKEN.findall(t.lower()) for t in texts]
+    idx_all = np.arange(len(texts))
+    tr_idx, _ = train_test_split(idx_all, train_size=0.8, random_state=SEED,
+                                 stratify=labels)
+    freq: dict = {}
+    for i in tr_idx:
+        for w in tokenized[i]:
+            freq[w] = freq.get(w, 0) + 1
+    vocab = {"<pad>": 0, "<unk>": 1}
+    for w, c in sorted(freq.items(), key=lambda kv: -kv[1]):
+        if c >= MIN_FREQ and len(vocab) < VOCAB_SIZE:
+            vocab[w] = len(vocab)
+    ids = np.zeros((len(texts), MAX_LEN), dtype=np.int64)
+    for i, toks in enumerate(tokenized):
+        row = [vocab.get(w, 1) for w in toks[:MAX_LEN]]
+        ids[i, :len(row)] = row
+    lengths = np.array([min(len(t), MAX_LEN) for t in tokenized],
+                       dtype=np.int64)
+    np.savez_compressed(CACHE, ids=ids, labels=labels.astype(np.int64),
+                        lengths=lengths, vocab_size=len(vocab))
+    return ids, labels.astype(np.int64), lengths, len(vocab)
+
+
+def load_all():
+    """返回 (ids, labels, lengths, vocab_size)，划分索引由 split() 给出。"""
+    if os.path.exists(CACHE):
+        z = np.load(CACHE)
+        return (z["ids"], z["labels"], z["lengths"], int(z["vocab_size"]))
+    return _build_cache()
+
+
+def split():
+    """固定的 8/1/1 划分索引（所有实验共用，保证可比）。"""
+    _, labels, _, _ = load_all()
+    n = len(labels)
+    rng = np.random.RandomState(SEED)
+    idx = rng.permutation(n)  # train_test_split 等价实现，固定不变
+    n_tr = int(n * 0.8)
+    n_val = int(n * 0.1)
+    return idx[:n_tr], idx[n_tr:n_tr + n_val], idx[n_tr + n_val:]
+
+
+# ------------------------------------------------------------------ 评估协议
+
+
+def evaluate(model, X, y, device, batch=512):
+    """统一评估：model(ids_tensor)->logits。返回 (mean_ce_loss, acc)。
+    任何实验的 metric 必须来自本函数（val 划分 + 固定 batch），禁止改口径。"""
+    import torch
+    model.eval()
+    tot_loss, correct, n_seen = 0.0, 0, 0
+    lossfn = torch.nn.CrossEntropyLoss(reduction="sum")
+    with torch.no_grad():
+        for i in range(0, len(X), batch):
+            xb = torch.from_numpy(X[i:i + batch]).to(device)
+            yb = torch.from_numpy(y[i:i + batch]).to(device)
+            logits = model(xb)
+            tot_loss += float(lossfn(logits, yb))
+            correct += int((logits.argmax(1) == yb).sum())
+            n_seen += len(xb)
+    model.train()
+    return tot_loss / n_seen, correct / n_seen
+
+
+# ------------------------------------------------------------------ EDA 导出（已移除，见 program.md）
+
+
+if __name__ == "__main__":
+    ids, labels, lengths, vs = load_all()
+    tr, va, te = split()
+    print(f"docs={len(ids)} vocab={vs} train/val/test="
+          f"{len(tr)}/{len(va)}/{len(te)} budget={TIME_BUDGET_SECONDS}s "
+          f"metric={METRIC} (lower is better)")

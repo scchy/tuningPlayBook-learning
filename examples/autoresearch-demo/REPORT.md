@@ -1,142 +1,106 @@
-# Autoresearch 全过程记录（飞行记录仪）
+# Autoresearch 实验报告：三臂对照实验
 
-> **这是一次真实执行的记录，不是设计稿。** 以下每个数字都由
-> [`rerun.sh`](./rerun.sh) 可复现（纯 CPU，全程约 2~3 分钟）。
-> agent 遵循 [`agents/tuning-protocol.yaml`](../../agents/tuning-protocol.yaml)
-> 的四阶段协议（setup → experiment_design → analysis → adoption），
-> 每个决策点标注了引用的规则 ID。
+> karpathy/autoresearch 式实验室 + 技能消融实验。**所有数字来自真实运行**，
+> 每个 agent 的完整飞行记录（transcript.md）、实验日志与代码快照都在本目录。
 
-- **任务**：sklearn digits（8×8 手写数字，1797 样本，10 类）上的 MLP 分类
-- **训练栈**：纯 numpy 手写 MLP + SGD(momentum)/Adam（零深度学习框架依赖，
-  与采样器同一哲学）；单次训练 ~0.3s
-- **工具**：`tools/quasi_random_search.py`（shifted Halton 准随机搜索）
-- **总预算**：12+12+8 个 study 试验 + 15 次重复 + 11 次诊断运行 ≈ 60 次训练
+## 1. 实验室架构
 
----
+仿 [karpathy/autoresearch](https://github.com/karpathy/autoresearch)：
 
-## Round 0 — setup：基线与 trial variance
+| 文件 | 角色 | 谁能改 |
+|---|---|---|
+| `prepare.py` | 数据（20 Newsgroups 4 类，3894 篇）、固定 8:1:1 划分、评估口径、**60s 墙钟预算** | 🔒 无人可改 |
+| `train.py` | TextCNN + 优化器 + 训练循环——实验对象本身 | ✅ 仅 agent |
+| `program.md` | 研究组织代码（循环规则、门槛、预算） | ✍️ 仅人类 |
 
-**闸门 `before_first_run`**：pipeline 可跑 ✓ 评估指标（val acc）✓ 初始配置
-满足 SU-4（Adam + lr=1e-3 + 64 隐层，简单快速）✓
+交互式流程图（archify 渲染）：[`diagrams/autoresearch-loop.html`](./diagrams/autoresearch-loop.html)
+指标与三臂对比可视化：[`run-viz.html`](./run-viz.html)（浏览器本地打开）
 
-对基线配置跑 5 个随机种子（AD-1 的前提——先知道噪声有多大）：
+发射方式：`claude -p` 无头 agent，`--output-format stream-json` 全程录制。
 
-| 指标 | 值 |
-| --- | --- |
-| accs | 0.9611 / 0.9833 / 0.9833 / 0.9778 / 0.9778 |
-| **mean ± std** | **0.9767 ± 0.0091** |
+## 2. 三臂设计（技能消融）
 
-📌 记住这个 **σ≈0.9pp**：后面任何「提升」小于它，都只是抽到了好种子。
+| 臂 | 技能 | 任务书 | 隔离方式 |
+|---|---|---|---|
+| **A 主循环** | tuning-playbook + fast-dl-training + review-experiment | program.md（纪律版） | 仓库内运行 |
+| **B 对照** | 无 | 裸任务书 | 仓库外 `/tmp/ar-control`（看不到任何 skill） |
+| **C 仅 fast-dl-training** | fast-dl-training | 裸任务书 + 一行技能提示 | 仓库外 `/tmp/ar-fastdl`（只装这一个 skill） |
 
-## Round 1 — experiment_design：SGD vs Adam
+三臂同一数据、同一评估函数（`prepare.evaluate`）、同一 60s 预算、同一基线 train.py。
 
-**目标（一句话，P3）**：*在各自调好学习率的前提下，SGD(momentum) 与 Adam
-谁的验证精度更高？*
+## 3. A 臂结果：纪律型调参（已完成）
 
-**三分类表（ED-1，经确认）**：
+9 次实验（基线 + 8），**2 keep / 6 discard / 0 bug**，val_loss **0.3043 → 0.0909（−70%）**。
 
-| 超参数 | 类别 | 依据 |
-| --- | --- | --- |
-| optimizer | **scientific** | 本轮要回答的问题 |
-| lr, momentum / beta1 | **nuisance** | 不调好无法公平比较（ED-6：两个独立 study） |
-| hidden_dim=64, epochs=60, batch_size=64, weight_decay=0, seed | **fixed** | 结论限定在此设置内 |
+- 最大杠杆：weight_decay 0→1e-3（−0.198，占全部收益 ~93%），wd 轴四点定界不贴边（AN-1）
+- 第二杠杆：lr 1e-3→3e-4（−0.015）
+- 0.002 门槛两次正确拦截噪声级"改进"（−0.0007 / +0.0008）
+- 复跑 ×3：噪声地板 ±0.001 < 门槛，决策未被噪声翻转（AD-1）
+- **每个数字可归因**：单变量纪律 + 回滚快照 + 日志 parent_id 链
 
-**执行**：准随机搜索各 12 trials（`trials/sgd.jsonl`、`trials/adam.jsonl`），
-`max_train_steps` 固定不进搜索空间（AN-3）。
+详见 [`SUMMARY.md`](./SUMMARY.md)（agent 自写）、[`transcript.md`](./transcript.md)（743 行飞行记录）。
 
-**结果**（详见 `results/sgd.csv`、`results/adam.csv`，图 `plots/axis_*.png`）：
+## 4. B 臂结果：自由型系统重设计（已完成）
 
-| study | 最佳 | 次观察 |
-| --- | --- | --- |
-| SGD（lr∈[1e-3, 2]） | **0.9889** @ lr=0.0175, mom=0.93 | lr=1.26 仍有 0.9833；无发散 |
-| Adam（lr∈[1e-5, 3e-2]） | **0.9889** @ lr=0.028 | ⚠️ **最佳点贴上边界（0.03）** |
+9 次实验，自报 val_loss **0.2296 → 0.0317**（acc 0.9923，389 篇仅 3 错）。
 
-**AN-1 触发**：Adam 的最佳点落在搜索空间边缘 → 按规则必须扩维重跑，
-否则可能错过真正的最优。
+但与 A 臂的数字**不能直接比**，因为发生了三件事：
 
-## Round 2 — analysis：AN-1 扩维闭环
+1. **基线漂移**：exp0 直接以 wd=1e-2 版本当基线（原始基线是 0.3043）
+2. **口径漂移**：exp1 起改报"历史最优检查点"而非终值（裸任务书未锁口径）
+3. **系统漂移**：exp3 起从单模型走向**时间分片集成**（60s 切 10-14 片训独立成员，
+   几何平均 + top-M 成员选择 + 温度校准 + word-dropout + bagging）
 
-Adam 空间扩到 lr∈[5e-3, 0.3] 再跑 8 trials（`results/adam_ext.csv`）：
+对照组展示了惊人的工程创造力（集成、校准、bagging 一气呵成），但：
+- 每次 5-7 个变量混杂，**归因不可能**
+- 前后实验口径不一致，早期比较是 apples-to-oranges
+- 它优化的是一个新系统，而非对基线系统的理解
 
-| lr | 0.008 | 0.013 | 0.029 | 0.037 | 0.061 | 0.103 | 0.171 | 0.286 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| acc | 0.972 | 0.967 | **0.9889** | 0.978 | 0.978 | 0.983 | 0.978 | 0.961 |
+详见 [`control/SUMMARY.md`](./control/SUMMARY.md)、[`control/transcript.md`](./control/transcript.md)。
 
-✅ 真最优在 **lr≈0.029（内部）**，向上单调退化——边界怀疑被数据关闭。
-这次扩维没有涨点，但**排除了一个未知**：这正是 P2「探索优先」的价值。
+## 5. A/B 对比：纪律与自由的真实权衡
 
-## Round 3 — instability：修复阶梯实战
+| 维度 | A（3 技能） | B（无技能） |
+|---|---|---|
+| 最终 val_loss（各自口径） | 0.0909 | 0.0317 |
+| 系统形态 | 单模型 TextCNN | 12 成员集成 + 校准 |
+| 每个结论可归因 | ✅ 单变量 + 定界 | ❌ 多变量混杂 |
+| 指标口径一致 | ✅ 全程终值 | ❌ 中途改报最优 |
+| 基线锚定 | ✅ exp000 不动 | ❌ 自定义起点 |
+| 实验记忆 | ✅ journal + parent 链 | 手写表格 |
+| 回滚纪律 | ✅ 6/6 | ✅（自发，2 次）|
 
-**探测（IN-1）**：momentum=0.99 下扫极端学习率（30 epochs）：
+**核心发现**：技能买到的不是"更高的分数"，而是**可比性与归因能力**；
+自由度买到的是**更大的探索半径**（A 臂的单变量纪律使它不会尝试集成这类系统级改动）。
+两者不是对立，是先后：纪律适合建立理解，自由适合榨取性能——理想的研究组织应当
+在理解建立后显式放宽到复合实验。
 
-| lr | 2.0 | 3.0 | 4.0 | 5.0 | 10.0 |
-| --- | --- | --- | --- | --- | --- |
-| 结果 | ok, 0.667 | ok, 0.578 | **发散** | **发散**(step 460) | **发散** |
+## 6. C 臂（仅 fast-dl-training，运行中）
 
-- `unstable_base_learning_rate ∈ (3, 4]`；梯度范数爆到 ~1e153
-- lr∈[2,4] 区间「稳定但退化」——不稳定性已迫使使用过小学习率，**IN-4 成立，值得修**
-- IN-3 复核：对 lr=5 逐 step 评估（`results/edge_nofix_1step.curves.csv`），
-  精确捕捉到 step 460 的崩溃
+假设：性能技能在固定预算下应直接转化为更多训练步数 → 更低 val_loss。
+结果待补。
 
-**fix_ladder 按序执行（命中即止）**，目标 lr=5：
+## 7. 对仓库产物的改进清单（由本实验得出）
 
-| 阶梯 | 尝试 | 结果 |
-| --- | --- | --- |
-| step 1 warmup | warmup_steps ∈ {50, 150, 400} | ❌ 全部随后发散（最佳仅 0.85~0.94） |
-| **step 2 gradient clipping** | clip=5（稳定运行梯度 p90 的量级，IN-2） | ✅ **稳定收敛至 0.9778** |
-| step 3+ | 未执行 | 命中即止 |
+1. **program.md**：增加「复合实验」条款——允许声明式多变量改动（写明假设与回滚点），
+   在超参定界完成后解锁
+2. **program.md**：指标口径允许 best-checkpoint（这本就是 Playbook EN-3 的推荐），
+   但必须从基线轮统一启用
+3. **tuning-protocol.yaml**：AD 阶段增加「预算受限时优先考虑训练效率杠杆（更多步数）」
+4. （待 C 臂结果补充）
 
-> 为什么 warmup 失败：momentum=0.99 的有效学习率 ≈ lr/(1−m)=500，
-> 该不稳定不是「初期初始化」问题，warmup 无法根治；裁剪直接限制每步更新幅度。
-> 图见 `plots/instability_ladder.png`（红：无修正发散；橙：warmup 延迟发散；
-> 蓝：clipping 稳定）。
+## 8. 产物地图
 
-**本轮发布的是管道能力**（P4：能力增益 > 一行 clip 代码的复杂性）：
-> ✅ RELEASE：pipeline 新增 gradient clipping，使 lr=5 可稳定训练（0 vs 0.9778）。
-
-## Round 4 — adoption：协议拦下了两次「假提升」
-
-两个并列最佳（单次均 0.9889）各跑 5 种子复测（AD-1），对照 R0 基线：
-
-| 候选 | 单次最佳 | 5 种子 mean±std | vs 基线 0.9767 | σ_diff | 判定 |
-| --- | --- | --- | --- | --- | --- |
-| SGD lr=0.018, mom=0.93 | 0.9889 | 0.9744 ± 0.0084 | **−0.23pp** | ~1.2pp | ❌ 拒绝（更差） |
-| Adam lr=0.029, β₁=0.89 | 0.9889 | 0.9822 ± 0.0073 | **+0.56pp** | ~1.2pp | ❌ 拒绝（提升 < 噪声） |
-
-- σ_diff = √(0.0091² + 0.0073²) ≈ **1.2pp** > 0.56pp：Adam 候选的提升
-  **在再训练方差之内**（AD-1）。单次的 0.9889 是幸运种子。
-- 任务本身已接近性能天花板（≈0.98~0.99），任何超参数改动都难以产生
-  超过噪声的改进——协议正确地拒绝把噪声发布为成果。
-- AD-3：仅对发布候选评测试集（SGD 0.9667 / Adam 0.9889），未发布则不消费测试集。
-
-**最终结论**：本轮循环唯一发布的是 Round 3 的 clipping 能力；
-两个配置点维持原 baseline。若要继续推进 Adam 候选，协议给出的下一步是
-增加种子数做配对比较（把 σ_mean 压到 <0.56pp 需 n≳16）。
-
----
-
-## 协议的四次实质干预（为什么需要它）
-
-| # | 时刻 | 规则 | 拦下了什么 |
-| --- | --- | --- | --- |
-| 1 | R1→R2 | AN-1 贴边扩维 | 在过窄空间里得出「lr=0.03 最优」的错误结论 |
-| 2 | R3 | IN-1/IN-4 | 把「稳定但退化」识别为可修问题而非任务上限 |
-| 3 | R3 | fix_ladder 命中即止 | 在 warmup 上无谓扫描更多数量级，直接换到 clipping |
-| 4 | R4 | AD-1/P4 | **把 −0.2pp 的退步和 +0.6pp 的噪声当成涨点发布** |
-
-没有协议的 agent（或人）最可能的剧本：看到 0.9889 > 0.9767 → 宣布调参成功 →
-发布 → 下个季度发现复现不了。**这份记录存在的意义就是展示如何不落入这个剧本。**
-
-## 复现
-
-```bash
-bash examples/autoresearch-demo/rerun.sh     # 约 2~3 分钟，纯 CPU
 ```
-
-| 产物 | 路径 |
-| --- | --- |
-| 搜索空间定义 | `spaces/*.json` |
-| 采样器产出的试验 | `trials/*.jsonl` |
-| 每次运行的指标与曲线 | `results/*.json`、`results/*.curves.csv` |
-| 汇总表 | `results/sgd.csv`、`results/adam*.csv`、`results/*_variance.json` |
-| 图 | `plots/axis_*.png`、`plots/curves_*.png`、`plots/instability_ladder.png` |
+examples/autoresearch-demo/
+├── REPORT.md          ← 本报告
+├── run-viz.html       ← 三臂指标对比可视化（本地浏览器打开）
+├── diagrams/          ← archify 交互流程图 + candidate 源
+├── program.md         ← A 臂任务书（纪律版）
+├── SUMMARY.md / AGENT_LOG.md / transcript.md   ← A 臂全程记录
+├── snapshots/         ← A 臂代码快照（exp000/002/005）
+├── working/           ← A 臂实验日志（review-experiment JSONL）
+├── control/           ← B 臂全部产物（program/EXPERIMENTS/SUMMARY/transcript/snapshots/train.py）
+├── prepare.py / train.py（= exp005 最佳配置）
+└── rerun.sh           ← 一键复现 A 臂（claude -p 发射器）
+```

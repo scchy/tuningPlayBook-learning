@@ -15,3 +15,7 @@ package-lock.json
 # Python
 __pycache__/
 *.pyc
+
+# 派生数据缓存
+examples/autoresearch-demo/data_cache.npz
+examples/autoresearch-demo/agent-run/data_cache.npz

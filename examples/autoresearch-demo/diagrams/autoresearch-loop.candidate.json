@@ -1,0 +1,272 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Autoresearch 调参循环",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "autoresearch-loop.html"
+  },
+  "lanes": [
+    {
+      "id": "human",
+      "label": "人类层 · 规则"
+    },
+    {
+      "id": "agent",
+      "label": "Agent · 循环执行"
+    },
+    {
+      "id": "journal",
+      "label": "记忆 · 实验日志"
+    },
+    {
+      "id": "lab",
+      "label": "实验室 · 资产"
+    }
+  ],
+  "phases": [
+    {
+      "id": "setup",
+      "label": "基线",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "loop",
+      "label": "实验循环 ×≤8",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "wrapup",
+      "label": "收尾",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "groups": [],
+  "mainPath": [
+    "baseline",
+    "pick",
+    "edit",
+    "trainpy",
+    "run",
+    "keep"
+  ],
+  "nodes": [
+    {
+      "id": "program",
+      "lane": "human",
+      "col": 0,
+      "type": "external",
+      "label": "program.md",
+      "sublabel": "研究组织代码",
+      "icon": "flag"
+    },
+    {
+      "id": "skills",
+      "lane": "human",
+      "col": 1,
+      "type": "external",
+      "label": "3 × 技能",
+      "sublabel": "playbook / fast-dl / review",
+      "icon": "briefcase"
+    },
+    {
+      "id": "baseline",
+      "lane": "agent",
+      "col": 0,
+      "type": "backend",
+      "label": "步骤0 基线",
+      "sublabel": "跑一次 · 快照 exp000",
+      "icon": "start"
+    },
+    {
+      "id": "journal",
+      "lane": "journal",
+      "col": 4,
+      "type": "database",
+      "label": "experiment_journal",
+      "sublabel": "review-experiment 维护"
+    },
+    {
+      "id": "pick",
+      "lane": "agent",
+      "col": 2,
+      "type": "backend",
+      "label": "① 选单一改动",
+      "sublabel": "循环入口 · ≤8 轮",
+      "icon": "decision"
+    },
+    {
+      "id": "prepare",
+      "lane": "lab",
+      "col": 2,
+      "type": "security",
+      "label": "prepare.py",
+      "sublabel": "禁改：数据/划分/口径/60s"
+    },
+    {
+      "id": "edit",
+      "lane": "agent",
+      "col": 3,
+      "type": "backend",
+      "label": "② Edit",
+      "sublabel": "写下预期",
+      "icon": "active"
+    },
+    {
+      "id": "trainpy",
+      "lane": "lab",
+      "col": 3,
+      "type": "backend",
+      "label": "train.py",
+      "sublabel": "唯一可改文件"
+    },
+    {
+      "id": "run",
+      "lane": "agent",
+      "col": 4,
+      "type": "backend",
+      "label": "③ 训练 60s · ④ 判定",
+      "sublabel": "末行 JSON：val_loss < best−0.002 ?",
+      "icon": "clock"
+    },
+    {
+      "id": "snapshots",
+      "lane": "lab",
+      "col": 4,
+      "type": "database",
+      "label": "snapshots/",
+      "sublabel": "expNNN_*.py"
+    },
+    {
+      "id": "keep",
+      "lane": "agent",
+      "col": 5,
+      "type": "backend",
+      "label": "✓ 保留 · 收尾",
+      "sublabel": "新 best · 复跑×2 · SUMMARY.md",
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "program",
+      "to": "baseline",
+      "label": "启动循环",
+      "variant": "default"
+    },
+    {
+      "id": "e2",
+      "from": "skills",
+      "to": "pick",
+      "label": "单一变量纪律",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "prepare",
+      "to": "trainpy",
+      "label": "数据+口径+预算",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "baseline",
+      "to": "pick",
+      "variant": "default",
+      "role": "main"
+    },
+    {
+      "id": "e8",
+      "from": "pick",
+      "to": "edit",
+      "label": "改动方案",
+      "variant": "default",
+      "role": "main"
+    },
+    {
+      "id": "e9",
+      "from": "edit",
+      "to": "trainpy",
+      "label": "修改",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "e10",
+      "from": "trainpy",
+      "to": "run",
+      "label": "python -I train.py",
+      "variant": "default",
+      "role": "main"
+    },
+    {
+      "id": "e11",
+      "from": "run",
+      "to": "journal",
+      "label": "登记 metric",
+      "variant": "dashed"
+    },
+    {
+      "id": "e12",
+      "from": "run",
+      "to": "keep",
+      "label": "是",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "e13",
+      "from": "run",
+      "to": "snapshots",
+      "label": "✕ 回滚恢复",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e14",
+      "from": "keep",
+      "to": "snapshots",
+      "label": "快照",
+      "variant": "dashed"
+    },
+    {
+      "id": "e15",
+      "from": "snapshots",
+      "to": "trainpy",
+      "label": "恢复最近最佳",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "可比性契约",
+      "items": [
+        "60s 墙钟预算锁死：改什么都在同一预算下比较",
+        "val_loss 唯一口径，来自 prepare.evaluate()",
+        "同一数据划分（seed=42），隔离数据方差",
+        "保留门槛 0.002 > 复跑噪声 ≈0.001",
+        "keep 后回到 ① 进入下一轮，最多 8 次实验"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "技能分工",
+      "items": [
+        "tuning-playbook：实验方向与纪律",
+        "fast-dl-training：训练性能改动",
+        "review-experiment：实验记忆，防重复",
+        "get_history 查历史后才会选改动（防重复）"
+      ]
+    }
+  ]
+}

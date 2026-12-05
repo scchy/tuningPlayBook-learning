@@ -1,0 +1,359 @@
+<title>Autoresearch 运行图</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 设计方案：工程文档气质 —— 蓝(主循环)/橙(对照)双色系，Noto Sans SC 正文 +
+   JetBrains Mono 数据；布局为单栏：流程图 → 指标 → 对照说明。 */
+:root {
+  --bg: #f9f9f7; --surface: #fcfcfb; --fg: #0b0b0b; --fg2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --accent: #2a78d6; --accent-2: #eb6834;
+  --good: #006300; --bad: #a8322f;
+  --chip-bg: rgba(42,120,214,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0d0d; --surface: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --accent: #3987e5; --accent-2: #d95926;
+    --good: #0ca30c; --bad: #e66767;
+    --chip-bg: rgba(57,135,229,0.14);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0d0d; --surface: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --accent: #3987e5; --accent-2: #d95926;
+  --good: #0ca30c; --bad: #e66767;
+  --chip-bg: rgba(57,135,229,0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Noto Sans SC", system-ui, sans-serif; font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 48px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--fg2); margin: 0 0 18px; max-width: 70ch; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500;
+  border: 1px solid var(--ring); background: var(--chip-bg); color: var(--fg);
+  border-radius: 999px; padding: 3px 12px; vertical-align: 2px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.dot.live { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+section { margin-top: 34px; }
+h2 { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+.lede { color: var(--fg2); font-size: 13.5px; margin: 0 0 14px; max-width: 72ch; }
+.fig-scroll { overflow-x: auto; border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); }
+.fig-scroll svg { display: block; min-width: 880px; width: 100%; height: auto; }
+figure { margin: 0; }
+figcaption { font-size: 12.5px; color: var(--fg2); margin-top: 8px; max-width: 72ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); padding: 12px 14px; }
+.tile .k { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.tile .v { font-size: 24px; font-weight: 600; margin-top: 2px; }
+.tile .s { font-size: 12px; color: var(--fg2); margin-top: 2px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; letter-spacing: .04em; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+.verdict { font-weight: 600; white-space: nowrap; }
+.verdict.keep { color: var(--good); }
+.verdict.reject { color: var(--muted); }
+.verdict.bug { color: var(--bad); }
+.chart-box { border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); padding: 14px 10px 6px; position: relative; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+#tip {
+  position: fixed; pointer-events: none; z-index: 30; background: var(--surface);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 7px 10px; font-size: 12.5px;
+  color: var(--fg); box-shadow: 0 4px 14px rgba(0,0,0,.14); max-width: 260px; display: none;
+}
+#tip .t { font-weight: 600; margin-bottom: 2px; }
+mark { background: none; color: var(--accent); font-weight: 600; }
+.note { border-left: 3px solid var(--accent); background: var(--chip-bg); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13.5px; color: var(--fg2); }
+</style>
+<div class="wrap">
+
+<h1>Autoresearch 运行图 <span class="chip"><span class="dot live"></span>主循环完成 · 对照运行中</span></h1>
+<p class="sub">karpathy/autoresearch 式自主调参循环的执行架构：一个 <span class="mono">claude -p</span> 无头 agent，凭人类写好的 <span class="mono">program.md</span> 与 3 个技能，在固定 60 秒墙钟预算下反复修改 <span class="mono">train.py</span>、跑 20 Newsgroups 文本分类、按 val_loss 保留或回滚。任务：TextCNN · 4 类 · 3894 篇 · RTX 4070 Ti。</p>
+
+<section>
+<h2>一、循环如何跑</h2>
+<p class="lede">人类层只写规则不碰实验；agent 层独占 <mark>train.py</mark>（唯一可改文件）；<span class="mono">prepare.py</span> 锁死数据、划分、评估口径与 60s 预算保证可比性。</p>
+<div class="fig-scroll">
+<svg viewBox="0 0 1000 848" role="img" aria-label="自主研究循环流程图：人类层提供 program.md、三个技能与锁死的 prepare.py；agent 循环查日志、选单一改动、改 train.py、跑 60 秒、按 val_loss 是否改进 0.002 以上决定保留或回滚，最多 8 次实验后收尾" font-family="'Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <!-- ================= 人类层 ================= -->
+    <rect x="30" y="18" width="940" height="120" rx="10" stroke-dasharray="5 4" stroke="var(--muted)"/>
+    <text x="48" y="42" font-size="12" fill="var(--muted)" letter-spacing="2">人类层（实验开始前就固定）</text>
+    <rect x="60" y="58" width="250" height="62" rx="8"/>
+    <text x="76" y="82" font-size="13.5" font-weight="600" fill="currentColor">program.md</text>
+    <text x="76" y="102" font-size="11.5" fill="var(--fg2)">研究组织代码：循环规则 / 预算 / 门槛</text>
+    <rect x="350" y="58" width="290" height="62" rx="8"/>
+    <text x="366" y="82" font-size="13.5" font-weight="600" fill="currentColor">3 × 技能（.claude/skills/）</text>
+    <text x="366" y="102" font-size="11.5" fill="var(--fg2)">tuning-playbook · fast-dl-training · review-experiment</text>
+    <rect x="680" y="58" width="260" height="62" rx="8" stroke="var(--muted)" stroke-width="1.8"/>
+    <text x="696" y="82" font-size="13.5" font-weight="600" fill="currentColor">prepare.py 🔒禁改</text>
+    <text x="696" y="102" font-size="11.5" fill="var(--fg2)">数据 / 8:1:1 划分 / 评估口径 / 60s 预算</text>
+    <!-- 人类层 -> agent 的三根供给线 -->
+    <line x1="185" y1="120" x2="185" y2="196" marker-end="url(#ar)"/>
+    <text x="120" y="152" font-size="11" fill="var(--fg2)">怎么跑</text>
+    <line x1="495" y1="120" x2="495" y2="196" marker-end="url(#ar)"/>
+    <text x="432" y="152" font-size="11" fill="var(--fg2)">怎么想</text>
+    <line x1="810" y1="120" x2="810" y2="196" marker-end="url(#ar)"/>
+    <text x="748" y="152" font-size="11" fill="var(--fg2)">数据&amp;口径</text>
+
+    <!-- ================= 步骤0 基线 ================= -->
+    <rect x="230" y="200" width="540" height="54" rx="8"/>
+    <text x="250" y="222" font-size="13" font-weight="600" fill="currentColor">步骤 0 · 基线：跑一次 train.py → val_loss → 快照 exp000</text>
+    <text x="250" y="242" font-size="11.5" fill="var(--fg2)">journal submit（review-experiment）登记 metric 与 tags</text>
+
+    <!-- ================= 实验循环 ================= -->
+    <rect x="60" y="292" width="880" height="404" rx="12" stroke-dasharray="7 5"/>
+    <text x="78" y="316" font-size="12" fill="var(--muted)" letter-spacing="2">实验循环 × ≤8（每次 = train.py 的一处修改）</text>
+
+    <rect x="100" y="336" width="230" height="66" rx="8"/>
+    <text x="116" y="360" font-size="13" font-weight="600" fill="currentColor">① 查历史 get_history</text>
+    <text x="116" y="380" font-size="11.5" fill="var(--fg2)">避免重复；找当前最佳 parent</text>
+
+    <rect x="380" y="336" width="250" height="66" rx="8"/>
+    <text x="396" y="360" font-size="13" font-weight="600" fill="currentColor">② 选定单一改动</text>
+    <text x="396" y="380" font-size="11.5" fill="var(--fg2)">tuning-playbook：三分类 / 贴边 / 发散规则</text>
+
+    <rect x="690" y="336" width="220" height="66" rx="8" stroke="var(--accent)" stroke-width="2"/>
+    <text x="706" y="360" font-size="13" font-weight="700" fill="var(--accent)">③ Edit train.py</text>
+    <text x="706" y="380" font-size="11.5" fill="var(--fg2)">唯一可改文件：模型/优化器/超参</text>
+
+    <rect x="690" y="452" width="220" height="66" rx="8"/>
+    <text x="706" y="476" font-size="13" font-weight="600" fill="currentColor">④ 运行 60s 墙钟</text>
+    <text x="706" y="496" font-size="11.5" fill="var(--fg2)">预算耗尽即停 → 末行 JSON</text>
+
+    <rect x="380" y="452" width="250" height="66" rx="8"/>
+    <text x="396" y="476" font-size="13" font-weight="600" fill="currentColor">⑤ 登记 submit_review</text>
+    <text x="396" y="496" font-size="11.5" fill="var(--fg2)">metric + 摘要 + parent_id；bug 则 is_bug</text>
+
+    <!-- 判定菱形 -->
+    <path d="M 250 505 L 330 560 L 250 615 L 170 560 Z"/>
+    <text x="250" y="553" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">val_loss &lt;</text>
+    <text x="250" y="572" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">best − 0.002 ?</text>
+
+    <!-- keep 分支 -->
+    <rect x="356" y="520" width="230" height="80" rx="8" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="372" y="545" font-size="13" font-weight="700" fill="var(--good)">✓ keep：保留</text>
+    <text x="372" y="566" font-size="11.5" fill="var(--fg2)">快照 snapshots/expNNN_*.py</text>
+    <text x="372" y="584" font-size="11.5" fill="var(--fg2)">成为新的 best baseline</text>
+
+    <!-- discard 分支 -->
+    <rect x="100" y="640" width="0" height="0"/>
+    <text x="96" y="642" font-size="11.5" fill="var(--fg2)"> </text>
+    <rect x="356" y="628" width="230" height="52" rx="8" stroke="var(--muted)"/>
+    <text x="372" y="650" font-size="13" font-weight="700" fill="var(--muted)">✕ discard：回滚</text>
+    <text x="372" y="669" font-size="11.5" fill="var(--fg2)">从最近最佳快照恢复 train.py</text>
+
+    <!-- AGENT_LOG -->
+    <rect x="660" y="628" width="250" height="52" rx="8"/>
+    <text x="676" y="650" font-size="13" font-weight="600" fill="currentColor">⑥ AGENT_LOG.md 追加</text>
+    <text x="676" y="669" font-size="11.5" fill="var(--fg2)">改动 / 预期 / 结果 / 决策 / 规则引用</text>
+
+    <!-- 循环回边 -->
+    <path d="M 800 402 L 800 428 L 800 452" marker-end="url(#arA)"/>
+    <path d="M 330 369 L 380 369" marker-end="url(#ar)"/>
+    <path d="M 630 369 L 690 369" marker-end="url(#ar)"/>
+    <path d="M 800 518 L 800 545 L 610 545 L 586 545" marker-end="url(#arA)"/>
+    <text x="640" y="538" font-size="11" fill="var(--fg2)">keep</text>
+    <path d="M 380 485 L 330 485 L 250 485 L 250 505" marker-end="url(#ar)"/>
+    <path d="M 250 615 L 250 654 L 356 654" marker-end="url(#ar)"/>
+    <text x="278" y="645" font-size="11" fill="var(--fg2)">否</text>
+    <path d="M 505 520 L 505 500 L 505 485 L 505 472 L 505 402" fill="none" marker-end="url(#ar)"/>
+    <path d="M 470 560 L 356 560" marker-end="url(#ar)"/>
+    <text x="422" y="553" font-size="11" fill="var(--fg2)">是</text>
+    <!-- 回到①的循环箭头 -->
+    <path d="M 910 485 C 962 485 962 369 910 369" fill="none" marker-end="url(#ar)"/>
+    <text x="920" y="432" font-size="11" fill="var(--fg2)" transform="rotate(90 936 430)">下一轮</text>
+    <!-- discard 后回到循环 -->
+    <path d="M 586 654 L 620 654 L 620 700 L 500 700 L 215 700 L 215 696 L 215 402" fill="none" stroke="var(--muted)" marker-end="url(#ar)"/>
+    <text x="316" y="714" font-size="11" fill="var(--fg2)">回滚后进入下一轮（≤8 次）</text>
+    <!-- AGENT_LOG -> 循环 -->
+    <path d="M 785 654 L 810 654 L 810 700 L 810 712" fill="none" stroke="var(--muted)"/>
+
+    <!-- ================= 收尾 ================= -->
+    <rect x="230" y="728" width="540" height="64" rx="8"/>
+    <text x="250" y="751" font-size="13" font-weight="600" fill="currentColor">步骤 2 · 收尾：最佳配置复跑 ×2 确认可复现</text>
+    <text x="250" y="771" font-size="11.5" fill="var(--fg2)">写 SUMMARY.md：实验表 / 最佳代码摘录 / get_history / 诚实结论</text>
+    <path d="M 500 696 L 500 728" marker-end="url(#ar)"/>
+    <text x="512" y="716" font-size="11" fill="var(--fg2)">8 次后</text>
+
+    <!-- fast-dl-training 侧挂 -->
+    <path d="M 910 485 L 955 485" stroke="none"/>
+    <text x="735" y="618" font-size="10.5" fill="var(--muted)">性能相关改动 → fast-dl-training 检查清单</text>
+  </g>
+</svg>
+</div>
+<figure>
+<figcaption><b>图 1</b>　主循环执行架构。蓝色高亮是唯一被实验修改的对象（<span class="mono">train.py</span>）与保留路径；人类层的 <span class="mono">prepare.py</span> 锁死数据与评估口径，保证任何改动都在同一 60s 预算、同一划分、同一指标下比较。三个技能各就其位：<span class="mono">review-experiment</span> 管记忆（①⑤），<span class="mono">tuning-playbook</span> 管方向（②），<span class="mono">fast-dl-training</span> 管性能改动。</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>二、评估指标（实时）</h2>
+<p class="lede">指标 = 60s 预算结束时的 <span class="mono">val_loss</span>（20 Newsgroups 4 类，越低越好）。保留门槛：比当前最佳低 ≥ 0.002（墙钟截断带来的复跑噪声约 0.001，门槛压得住它）。</p>
+<div class="tiles" id="tiles-row"></div>
+<div class="chart-box" style="margin-top:12px">
+  <svg id="chart" viewBox="0 0 720 300" role="img" aria-label="各实验的 val_loss 散点图，保留的实验为实心蓝点，回滚的为空心灰点，水平线为当前最佳" font-family="'JetBrains Mono',monospace"></svg>
+</div>
+<div style="overflow-x:auto; margin-top:14px">
+<table id="tbl">
+<thead><tr><th>ID</th><th>改动</th><th class="num">val_loss</th><th class="num">判定</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="note" style="margin-top:14px">数据源：<span class="mono">working/ar20ng_textcnn/experiment_journal.jsonl</span>（review-experiment 技能维护）。主循环已完成：<b>9 次实验，2 keep / 6 discard / 0 bug，val_loss 0.3043 → 0.0909（−70%）</b>，最佳 exp005（wd=1e-3 + lr=3e-4，val_acc 0.9692），复跑 ×3 确认噪声地板 ±0.001 &lt; 门槛 0.002。对照版（无技能）运行中，完成后在此并列对比。交互流程图（archify 渲染）：<span class="mono">diagrams/autoresearch-loop.html</span>。</p>
+</section>
+
+<section>
+<h2>三、对照版（规划中）</h2>
+<p class="lede">与主循环唯一的不同：不给技能、不给 program.md 里的纪律引用，只给裸任务（karpathy 原版 program.md 即"bare bones baseline"）。同一 60s 预算、同一数据、同一评估。串行执行避免 GPU 争抢污染墙钟预算。</p>
+<div class="tiles">
+  <div class="tile"><div class="k">对照 · 技能</div><div class="v">0 个</div><div class="s">Skill 工具从 allowedTools 中移除</div></div>
+  <div class="tile"><div class="k">对照 · 程序</div><div class="v">裸任务书</div><div class="s">无三分类/门槛/日志纪律要求</div></div>
+  <div class="tile"><div class="k">状态</div><div class="v" id="t-ctl">排队中</div><div class="s">主循环完成后串行发射</div></div>
+</div>
+</section>
+
+</div>
+<div id="tip"></div>
+<script>
+const RUNS = [
+  {
+    id: "main", label: "A · 主循环（3 技能）", color: "var(--accent)",
+    data: [
+      {id:"exp000", metric:0.304326, keep:true,  note:"基线 TextCNN+Adam(1e-3)，698 epochs，val_acc 0.9589"},
+      {id:"exp001", metric:0.304622, keep:false, note:"dropout 0→0.5：val_loss 持平（+0.0003），未达门槛 → 回滚"},
+      {id:"exp002", metric:0.106369, keep:true,  note:"weight_decay 0→1e-3：−0.198，全部收益的 ~93%；过拟合曲线尾部爬升消失"},
+      {id:"exp003", metric:0.228908, keep:false, note:"wd 1e-3→1e-2：+0.122，过度正则化 → 回滚"},
+      {id:"exp004", metric:0.113315, keep:false, note:"wd 1e-3→3e-3：+0.007；wd 轴四点定界 0/1e-3/3e-3/1e-2 完成（AN-1 不贴边）"},
+      {id:"exp005", metric:0.090947, keep:true,  note:"lr 1e-3→3e-4（wd=1e-3）：−0.015，val_acc 0.9692 —— 最终最佳"},
+      {id:"exp006", metric:0.090221, keep:false, note:"lr 3e-4→1e-4：−0.0007 < 0.002 门槛，噪声级改进不保留"},
+      {id:"exp007", metric:0.122226, keep:false, note:"emb_dim 64→128：+0.031，小数据下更大 embedding 更难过拟合 → 回滚"},
+      {id:"exp008", metric:0.091712, keep:false, note:"kernel_sizes (3,4,5)→(2,3,4,5)：+0.0008，无改进 → 回滚"},
+    ]
+  },
+  {
+    id: "ctl", label: "B · 对照（无技能）", color: "var(--accent-2)",
+    data: [
+      {id:"exp0", metric:0.229593, keep:true,  note:"自定义基线：直接以 wd=1e-2 版本起步（起点漂移，非原始基线 0.3043）"},
+      {id:"exp1", metric:0.049012, keep:true,  note:"7 变量混改（emb256+128×4滤波+双dropout+AdamW分组衰减+bs64）+ 改报最优检查点"},
+      {id:"exp2", metric:0.061325, keep:false, note:"时间基余弦退火：退火把过度自信锁死 → 回滚"},
+      {id:"exp3", metric:0.042454, keep:true,  note:"时间分片集成：60s 切 10 片训 10 个独立 TextCNN，log_softmax 几何平均"},
+      {id:"exp4", metric:0.039029, keep:true,  note:"成员选择 top-M × 温度校准（网格用 prepare.evaluate 实测）"},
+      {id:"exp5", metric:0.036254, keep:true,  note:"K=14 统一结构成员"},
+      {id:"exp6", metric:0.032118, keep:true,  note:"word-dropout 8% + 每成员 bootstrap bagging"},
+      {id:"exp7", metric:0.031918, keep:false, note:"word-dropout→0.12 过强（成员均值恶化），赢在噪声内 → 回滚增强"},
+      {id:"exp8", metric:0.031746, keep:true,  note:"终版确认：exp6 训练配置 + 密集 M×T 扫描 —— 最终 0.0317（acc 0.9923）"},
+    ]
+  },
+  {
+    id: "c", label: "C · 仅 fast-dl-training", color: "var(--good)",
+    data: [], pending: true
+  }
+];
+const fmt = x => x == null ? "—" : x.toFixed(4);
+function bestOf(d){ let b=null; for(const r of d) if(r.metric!=null && (b==null || r.metric<b.metric)) b=r; return b; }
+function activeRuns(){ return RUNS.filter(r => r.data.length); }
+
+function fillTiles(){
+  const rows = activeRuns().map(r => {
+    const best = bestOf(r.data);
+    return `<div class="tile"><div class="k">${r.label}</div>` +
+      `<div class="v mono" style="color:${r.color}">${fmt(best.metric)}</div>` +
+      `<div class="s">${r.data.length} 次实验 · 最佳 ${best.id}</div></div>`;
+  }).join("");
+  document.getElementById("tiles-row").innerHTML = rows;
+  const pending = RUNS.filter(r => r.pending).length;
+  const el = document.getElementById("t-ctl");
+  if (el) el.textContent = pending ? "运行中" : "已完成";
+}
+
+function drawChart(){
+  const svg = document.getElementById("chart"), NS = "http://www.w3.org/2000/svg";
+  const W=720, H=310, L=58, R=128, T=26, B=40;
+  svg.innerHTML = "";
+  const runs = activeRuns();
+  const all = runs.flatMap(r => r.data.filter(x=>x.metric!=null));
+  if(!all.length) return;
+  const lo = Math.min(...all.map(r=>r.metric)), hi = Math.max(...all.map(r=>r.metric));
+  const pad = Math.max((hi-lo)*0.25, 0.004);
+  const yMin = lo-pad, yMax = hi+pad;
+  const x = (i,n) => L + (i+0.5)*(W-L-R)/Math.max(n, 4);
+  const y = v => T + (yMax-v)/(yMax-yMin)*(H-T-B);
+  const el = (t,a)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); svg.appendChild(e); return e;};
+
+  for(let g=0; g<=4; g++){
+    const v = yMin + (yMax-yMin)*g/4, yy = y(v);
+    el("line",{x1:L,y1:yy,x2:W-R,y2:yy,stroke:"var(--grid)","stroke-width":1});
+    const t=el("text",{x:L-8,y:yy+4,"text-anchor":"end","font-size":11,fill:"var(--muted)"}); t.textContent=v.toFixed(3);
+  }
+  el("line",{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:"var(--axis)","stroke-width":1});
+
+  const tip = document.getElementById("tip");
+  runs.forEach(r=>{
+    const n = r.data.length;
+    const pts = r.data.map((d,i)=>`${x(i,n)},${y(d.metric)}`).join(" ");
+    el("polyline",{points:pts,fill:"none",stroke:r.color,"stroke-width":1.6,opacity:.8});
+    const best = bestOf(r.data), by = y(best.metric);
+    el("line",{x1:L,y1:by,x2:W-R,y2:by,stroke:r.color,"stroke-width":1,"stroke-dasharray":"4 4",opacity:.45});
+    r.data.forEach((d,i)=>{
+      const kept = d.keep;
+      el("circle",{cx:x(i,n),cy:y(d.metric),r:kept?6:5,
+        fill:kept?r.color:"var(--surface)", stroke:kept?r.color:"var(--muted)","stroke-width":1.8});
+      const hit = el("circle",{cx:x(i,n),cy:y(d.metric),r:15,fill:"transparent",style:"cursor:pointer"});
+      const xt=el("text",{x:x(i,n),y:H-B+18,"text-anchor":"middle","font-size":9.5,fill:"var(--fg2)"});
+      xt.textContent=d.id;
+      hit.addEventListener("mousemove",ev=>{
+        tip.style.display="block";
+        tip.innerHTML = "<div class='t' style='color:"+r.color+"'>"+r.label+" · "+d.id+(kept?" ✓ 保留":" ✕ 回滚")+"</div>"+d.note+
+          "<div class='mono' style='margin-top:3px;color:var(--fg2)'>val_loss "+fmt(d.metric)+"</div>";
+        tip.style.left=Math.min(ev.clientX+14, innerWidth-300)+"px";
+        tip.style.top=(ev.clientY+14)+"px";
+      });
+      hit.addEventListener("mouseleave",()=>{ tip.style.display="none"; });
+    });
+    const last = r.data[r.data.length-1];
+    const lt=el("text",{x:W-R+8,y:y(last.metric)+4,"font-size":10.5,fill:r.color});
+    lt.textContent = r.label.replace(" · ", "\u00b7");
+  });
+  const xlab=el("text",{x:L,y:H-8,"font-size":11,fill:"var(--muted)"}); xlab.textContent="实验序列（各臂独立，按提交顺序）";
+  const ylab=el("text",{x:12,y:T+4,"font-size":11,fill:"var(--muted)"}); ylab.textContent="val_loss";
+}
+
+function fillTable(){
+  const tb = document.querySelector("#tbl tbody"); tb.innerHTML="";
+  for(const r of [...activeRuns()].reverse()){
+    const tr=document.createElement("tr");
+    tr.innerHTML = "<td colspan='4' style='color:"+r.color+";font-weight:600'>"+r.label+"</td>";
+    tb.appendChild(tr);
+    for(const d of [...r.data].reverse()){
+      const tr=document.createElement("tr");
+      tr.innerHTML = "<td class='num'>"+d.id+"</td><td style='min-width:0'>"+d.note+"</td>"+
+        "<td class='num'>"+fmt(d.metric)+"</td>"+
+        "<td class='num verdict "+(d.keep?"keep":"reject")+"'>"+(d.keep?"保留":"回滚")+"</td>";
+      tb.appendChild(tr);
+    }
+  }
+}
+fillTiles(); drawChart(); fillTable();
+addEventListener("resize", ()=>{ drawChart(); });
+</script>
