@@ -1,0 +1,251 @@
+# =============================================================================
+# Deep Learning Tuning Protocol（机器可读版）
+# =============================================================================
+# 《Deep Learning Tuning Playbook》(google-research/tuning_playbook) 的结构化
+# 蒸馏，供 agent / autoresearch 流水线直接加载执行。
+#
+# 用法（面向 agent）：
+#   1. 按 phases 顺序执行；每条规则有唯一 id（如 ED-3），报告中引用 id。
+#   2. checklists 是阶段闸门（gate），未通过不得进入下一阶段。
+#   3. 规则与中文笔记章节对应，见各条 ref 字段（docs/zh-cn/ 下）。
+#   4. 与用户/实验证据冲突时：证据优先，但要说明偏离了哪条规则。
+#
+meta:
+  name: deep-learning-tuning-protocol
+  version: "1.0"
+  source: https://github.com/google-research/tuning_playbook
+  notes: https://scchy.github.io/tuningPlayBook-learning/
+  companion_tool: tools/quasi_random_search.py
+  language: zh-CN
+
+# ---------------------------------------------------------------- 全局原则
+principles:
+  - id: P1
+    rule: 增量调整——从最简单可用配置出发逐步改进，每一步都要有证据支撑
+    ref: 2.科学的调参方法.md#2.1
+  - id: P2
+    rule: 探索优先于开发——主要时间用于理解问题结构（哪个参数敏感、哪些改动耦合），而非贪婪刷验证集
+    ref: 2.科学的调参方法.md#2.2
+  - id: P3
+    rule: 每轮实验只回答一个问题，范围尽可能小
+    ref: 2.科学的调参方法.md#2.3
+  - id: P4
+    rule: 只采纳「改进 > 引入的复杂性」的改动，且改进幅度需超过再训练方差
+    ref: 2.科学的调参方法.md#2.5
+  - id: P5
+    rule: batch size 用于调节训练速度/资源，不作为直接优化验证集表现的超参数
+    ref: 1.如何开始新项目.md#1.3
+  - id: P6
+    rule: 探索阶段用准随机搜索（companion_tool），开发阶段才换贝叶斯优化
+    ref: 5.常见问题FAQ.md
+
+# ---------------------------------------------------------------- 阶段定义
+phases:
+  setup:            {goal: 建立可运行的基线 pipeline, gate: checklist.before_first_run}
+  experiment_design: {goal: 围绕单一实验目标设计一组 study, gate: checklist.before_launch}
+  analysis:         {goal: 从结果提取见解并诊断问题, gate: checklist.after_study}
+  adoption:         {goal: 决定是否发布新配置, gate: checklist.before_release}
+
+# ---------------------------------------------------------------- 规则库
+rules:
+
+  # ---------- 阶段一：项目初始化 ----------
+  setup:
+    architecture:
+      - id: SU-1
+        rule: 优先复用已验证的开源架构；找到与当前任务最接近的论文并复制其模型作为起点
+        ref: 1.如何开始新项目.md#1.1
+    optimizer:
+      - id: SU-2
+        rule: 用当前任务类型最流行的优化器起步（SGD / Adam），不同时调整优化器超参数与其他超参数
+        ref: 1.如何开始新项目.md#1.2
+    batch_size:
+      - id: SU-3
+        rule: 在硬件允许范围内取尽量大的 batch size 以加速迭代；改变 batch size 后需重调优化器与正则化参数
+        ref: 1.如何开始新项目.md#1.3
+    initial_config:
+      - id: SU-4
+        rule: 初始配置要求：简单（不加尚未需要的复杂特性）、快速（低资源）、结果合理（优于随机）
+        ref: 1.如何开始新项目.md#1.4
+
+  # ---------- 阶段二：实验设计 ----------
+  experiment_design:
+
+    taxonomy:  # 每轮实验开始前必须完成的三分类
+      definitions:
+        scientific: 直接影响实验目标所衡量指标的参数——本轮要回答的问题
+        nuisance: 与目标无直接关系、但不优化就无法公平比较的参数（如学习率）
+        fixed: 本轮固定不动的参数（如随机种子）；固定即接受结论的适用范围收窄
+        conditional: 仅当其他参数取特定值时才存在的参数（如 Adam 的 beta1）
+      typical:  # 经验分类，agent 起草分类表后须与用户确认
+        optimizer_params: nuisance      # lr, momentum, schedule params, Adam betas
+        optimizer_choice: scientific | fixed
+        regularization_strength: nuisance  # 但「是否用正则化」本身是 scientific/fixed
+        architecture_params: scientific | fixed
+      rules:
+        - id: ED-1
+          rule: 每轮实验输出一张超参数三分类表（参数名 / scientific / nuisance / fixed），经确认后再设计 study
+          ref: 2.科学的调参方法.md#2.4.1
+        - id: ED-2
+          rule: 同名条件超参数在不同父取值下视为不同参数（Adam 的 lr ≠ SGD 的 lr），搜索空间必须分开设置
+          ref: 2.科学的调参方法.md#2.4.1
+        - id: ED-3
+          rule: 资源不足时宁可把部分 nuisance 参数固定，也不要在未调充分的情况下比较 scientific 参数
+          ref: 2.科学的调参方法.md#2.4.1
+
+    study:
+      - id: ED-4
+        rule: 用准随机搜索生成试验（companion_tool），搜索空间覆盖数量级（学习率等用 loguniform）
+        ref: 5.常见问题FAQ.md
+      - id: ED-5
+        rule: 预算分配三难（比较更多 scientific 取值 / 更宽搜索空间 / 更密采样）按任务权衡；报告须说明取舍
+        ref: 2.科学的调参方法.md#2.4.3
+      - id: ED-6
+        rule: 比较不同优化器等互斥配置时，为每个配置建独立 study 各自调好 nuisance 参数，再拿各自最佳比较
+        ref: 2.科学的调参方法.md#2.4.2
+
+    adam_budget:  # 试验次数预算 → 应调的 Adam 参数（FAQ 原文）
+      "<10":       [learning_rate]
+      "10-25":     [learning_rate, beta1]
+      ">25":       [learning_rate, beta1, epsilon]
+      ">>25":      [learning_rate, beta1, epsilon, beta2]
+      ref: 5.常见问题FAQ.md
+
+  # ---------- 阶段三：结果分析 ----------
+  analysis:
+
+    search_space_checks:
+      - id: AN-1
+        rule: 画出每个超参数的轴图（验证目标 vs 参数值）；最佳点贴近边界 → 扩大该维搜索空间重跑
+        ref: 2.科学的调参方法.md#识别错误的搜索空间边界
+      - id: AN-2
+        rule: 不可行试验（NaN / 损失极差 / 无法运行）占比大 → 收缩或重参数化搜索空间；大量不可行可能意味着训练代码有 bug
+        ref: 2.科学的调参方法.md#2.4.4
+
+    curve_diagnosis:  # 训练曲线模式 → 诊断 → 动作（best trial 必查）
+      - pattern: 验证错误中途开始上升
+        diagnosis: 病态过拟合（problematic overfitting）
+        actions: [增加正则化（dropout/权重衰减/标签平滑）, 重跑比较；不要直接选更小模型]
+        ref: 2.科学的调参方法.md#检查训练曲线
+      - pattern: 训练后期验证错误出现较大步进式尖峰
+        diagnosis: 步间方差过大
+        actions: [增大 batch size, 增加验证数据, 学习率衰减, Polyak 平均]
+      - pattern: 训练结束时训练/验证指标仍在改善
+        diagnosis: 计算受限（compute-bound）
+        actions: [增加训练步数, 调整学习率计划]
+      - pattern: 末段之前训练与验证均已饱和
+        diagnosis: 不受计算约束
+        actions: [减少训练步数]
+      - pattern: 训练损失上升或不降
+        diagnosis: pipeline bug 或优化不稳定
+        actions: [进入 instability 流程]
+
+    max_train_steps:
+      - id: AN-3
+        rule: 不要在 study 中调 max_train_steps——固定一个值跑所有试验，事后看最佳步数落点（总在前 10% → 调小；总贴末尾 → 延长并重调衰减）
+        ref: 3.如何决定每次训练运行数.md#3.1
+      - id: AN-4
+        rule: 初始候选值用「恒定学习率扫描中最快完美拟合训练集的试验步数」；拿不准时宁可训练更长（配合回溯最佳检查点）
+        ref: 3.如何决定每次训练运行数.md#3.1.1
+      - id: AN-5
+        rule: 计算受限的多轮调参：Round 1 短训练选模型/优化器超参，Round 2 延长训练；迁移可靠性排序 warmup/初始化 > 架构 > 优化器/增强/正则 > 学习率计划
+        ref: 3.如何决定每次训练运行数.md#3.2
+
+  # ---------- 优化失败排查（FAQ 蒸馏，按序执行） ----------
+  instability:
+
+    diagnosis:
+      - id: IN-1
+        rule: 学习率扫描找 lr*；若 >lr* 的试验损失上升，则存在可修复的不稳定，先修再调参
+        ref: 5.常见问题FAQ.md
+      - id: IN-2
+        rule: 记录全损失梯度 L2 范数；异常尖峰造成虚假不稳定，并用于选 clip 阈值
+      - id: IN-3
+        rule: 早期不稳定可被常规评估间隔掩盖——用 2×最佳学习率跑 ~500 步、每步评估来检测
+      - id: IN-4
+        rule: 不稳定只有在迫使我们用过小学习率时才是问题；否则不必处理
+
+    fix_ladder:  # 按序尝试，命中即止
+      - step: 1
+        fix: learning rate warmup
+        best_for: 早期不稳定
+        params: [warmup_steps, base_learning_rate]
+        detail: 目标峰值 ≥ 10×unstable_base_learning_rate；warmup_steps 在 [10,10³,10⁴,10⁵] 数量级扫描，可行上限 ≤ 10% max_train_steps；post_warmup_steps ≈ 2×warmup_steps
+      - step: 2
+        fix: gradient clipping
+        best_for: 早期与中期不稳定（含 warmup 修不了的坏初始化）
+        params: [clip_threshold]
+        detail: 阈值取未裁剪梯度范数分布的 p90；>50% 更新被裁剪视为过于激进 → 直接降学习率
+      - step: 3
+        fix: 更换优化器
+        best_for: Adam 不稳而 Momentum 稳之类的情形
+        params: []
+      - step: 4
+        fix: 架构最佳实践
+        best_for: 结构性不稳定
+        params: []
+        detail: 补残差连接与归一化；归一化必须是残差相加前最后一个操作（x + Norm(f(x))，而 Norm(x+f(x)) 会出问题）；残差分支可零初始化（ReZero）
+      - step: 5
+        fix: 降低学习率
+        best_for: 最后手段
+        params: [learning_rate]
+
+  # ---------- 阶段四：发布决策 ----------
+  adoption:
+    variance_sources:  # 区分三类波动，避免把噪声当改进
+      trial_variance: 同配置不同随机种子（初始化/数据顺序/dropout mask/并行归约顺序）
+      study_variance: 搜索程序本身（如准随机种子）导致的波动
+      data_variance: 训练/验证/测试划分及数据生成过程的波动
+    rules:
+      - id: AD-1
+        rule: 采纳前用 N 次重复最佳试验刻画 trial variance；改进幅度不超过该方差不发布
+        ref: 2.科学的调参方法.md#2.5
+      - id: AD-2
+        rule: 发布 = 新配置成为后续比较的 baseline；要求 P4（改进 > 复杂性）
+      - id: AD-3
+        rule: 探索结束（搜索空间已收窄到最佳区域）后：重定义局部搜索空间，切换贝叶斯优化做最终调优；此时才检查测试集
+        ref: 2.科学的调参方法.md#2.6
+
+# ---------------------------------------------------------------- 工程细节
+engineering:
+  evaluation:
+    - id: EN-1
+      rule: 评估 batch size ≥ 训练 batch size；按固定步数间隔（非时间间隔）评估
+      ref: 4.训练过程中的其他经验.md#4.2
+    - id: EN-2
+      rule: 定期评估用抽样集：与全量离线评估结论一致、小到易跑、大到不被标签噪声淹没；记录稀有类正确样本数
+  checkpointing:
+    - id: EN-3
+      rule: 固定步数训练 + 回溯最佳检查点选择，跟踪 top-N 检查点；early stopping 通常不必要
+      ref: 4.训练过程中的其他经验.md#4.3
+  experiment_tracking:
+    - id: EN-4
+      rule: 每项 study 记录：名称 / config 链接 / 简述 / 试验数 / 最佳 checkpoint 验证表现 / 复现命令
+      ref: 4.训练过程中的其他经验.md#4.4
+  multi_host:
+    - id: EN-5
+      rule: 日志与 checkpointing 只在一个主机；评估/存档前同步 BN 统计；初始化 seed 各主机相同、数据混洗 seed 各主机不同
+      ref: 4.训练过程中的其他经验.md#4.6
+
+# ---------------------------------------------------------------- 阶段闸门
+checklists:
+  before_first_run:
+    - 问题定义与数据清洗已投入足够时间
+    - 训练+验证 pipeline 可运行且产出可用结果
+    - 评估指标已确定并被认可
+    - 初始配置满足 SU-4（简单/快速/结果合理）
+  before_launch:
+    - 本轮实验目标是一句话可描述的单一问题（P3）
+    - 超参数三分类表已生成并确认（ED-1）
+    - 搜索空间无最佳点贴边预期、量级覆盖合理（学习率用 loguniform）
+    - 条件超参数已按父参数拆分（ED-2）
+    - max_train_steps 已固定、不在搜索空间内（AN-3）
+  after_study:
+    - 已画超参数轴图并检查边界（AN-1）
+    - 不可行试验占比已统计并归因（AN-2）
+    - best trial 的训练曲线已检查（curve_diagnosis 逐条过）
+    - 结论附带证据强度说明（trial variance 是否已知）
+  before_release:
+    - 改进幅度 > 已刻画的 trial variance（AD-1）
+    - 改进 > 引入的复杂性（P4）
+    - 新 baseline 已记录（EN-4），必要时重复试验数已定

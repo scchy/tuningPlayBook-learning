@@ -11,3 +11,7 @@ package-lock.json
 
 # 临时文件
 *.log
+
+# Python
+__pycache__/
+*.pyc
