@@ -1,0 +1,13 @@
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# docsify-cli 本地服务
+node_modules/
+package-lock.json
+
+# 临时文件
+*.log

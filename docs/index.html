@@ -1,74 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>DL tuning play book learning</title>
+  <title>Deep Learning Tuning Playbook 学习笔记</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="Description">
+  <meta name="description" content="《Deep Learning Tuning Playbook》中文学习笔记：系统的深度学习调参方法论，含术语中英对照表与个人实践经验批注（🤖）。">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <!-- Open Graph：社交平台分享卡片 -->
+  <meta property="og:title" content="Deep Learning Tuning Playbook 中文学习笔记" />
+  <meta property="og:description" content="如何科学地开始新项目、设计调参实验、决定训练步数，以及调试优化失败——系统梳理 Google 官方调参手册。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://scchy.github.io/tuningPlayBook-learning/" />
+  <meta name="theme-color" content="#42b983" />
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
-    <!-- 设置浏览器图标 -->
+  <!-- 侧边栏折叠插件样式 -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify-sidebar-collapse@1/dist/sidebar.min.css" />
+  <!-- 浏览器图标 -->
   <link rel="icon" href="./pic/onePurch.png" type="image/x-icon" />
   <link rel="shortcut icon" href="./pic/onePurch.png" type="image/x-icon" />
+  <!-- 主题引导：在首帧渲染前解析明暗主题，避免闪白（优先用户手动选择，其次跟随系统） -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tpb-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* localStorage 不可用时保持默认亮色 */ }
+    })();
+  </script>
+  <style>
+    /* ========== 中文正文字体优化 ========== */
+    body {
+      font-family: 'Source Sans Pro', 'Helvetica Neue', Arial,
+        'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+
+    /* ========== 明暗主题颜色变量 ========== */
+    :root {
+      --bg: #ffffff;
+      --fg: #34495e;
+      --heading: #2c3e50;
+      --muted: #858585;
+      --muted-2: #7f8c8d;
+      --sidebar-fg: #505d6b;
+      --sidebar-border: rgba(0, 0, 0, .07);
+      --sidebar-toggle-bg: hsla(0, 0%, 100%, .8);
+      --border: #ddd;
+      --row-alt: #f8f8f8;
+      --code-bg: #f8f8f8;
+      --code-fg: #e96900;
+      --pre-fg: #525252;
+      --input-bg: #ffffff;
+      --input-fg: #34495e;
+      --mask: rgba(255, 255, 255, .8);
+      --kbd-border: #ccc;
+      --hr: #eee;
+      --tip-code-bg: #efefef;
+    }
+    [data-theme="dark"] {
+      --bg: #12181f;
+      --fg: #c6d2df;
+      --heading: #e9eff6;
+      --muted: #96a0ac;
+      --muted-2: #8b98a5;
+      --sidebar-fg: #9aa7b6;
+      --sidebar-border: rgba(255, 255, 255, .08);
+      --sidebar-toggle-bg: hsla(215, 28%, 10%, .8);
+      --border: #2c3947;
+      --row-alt: #161d26;
+      --code-bg: #1a2230;
+      --code-fg: #e6a07c;
+      --pre-fg: #c9d4e3;
+      --input-bg: #1a2230;
+      --input-fg: #c6d2df;
+      --mask: rgba(18, 24, 31, .85);
+      --kbd-border: #3a4756;
+      --hr: #2a3441;
+      --tip-code-bg: #232d3b;
+    }
+
+    /* ========== 基于 docsify vue 主题的暗色覆盖 ========== */
+    body, .sidebar { background-color: var(--bg); }
+    body { color: var(--fg); }
+    .sidebar { color: var(--fg); border-right-color: var(--sidebar-border); }
+    .sidebar ul li a { color: var(--sidebar-fg); }
+    .sidebar-toggle { background-color: var(--sidebar-toggle-bg); }
+    .app-nav li ul { background-color: var(--bg); border-color: var(--border); }
+    .markdown-section { color: var(--fg); }
+    .markdown-section h1, .markdown-section h2, .markdown-section h3,
+    .markdown-section h4, .markdown-section strong { color: var(--heading); }
+    .markdown-section h6 { color: var(--muted-2); }
+    .markdown-section em { color: var(--muted-2); }
+    .markdown-section blockquote { color: var(--muted); }
+    .markdown-section hr { border-bottom-color: var(--hr); }
+    .markdown-section td, .markdown-section th { border-color: var(--border); }
+    .markdown-section tr { border-top-color: var(--border); }
+    .markdown-section tr:nth-child(2n) { background-color: var(--row-alt); }
+    .markdown-section code, .markdown-section pre { background-color: var(--code-bg); }
+    .markdown-section code { color: var(--code-fg); }
+    .markdown-section pre > code { color: var(--pre-fg); }
+    .markdown-section pre:after { color: var(--muted); }
+    .markdown-section output { border-color: var(--border); }
+    .markdown-section p.tip { background-color: var(--row-alt); }
+    .markdown-section p.tip code { background-color: var(--tip-code-bg); }
+    .markdown-section p.tip em { color: var(--fg); }
+    kbd { border-color: var(--kbd-border); color: var(--fg); background-color: var(--code-bg); }
+    .anchor span { color: var(--fg); }
+    section.cover.has-mask .mask { background-color: var(--bg); opacity: .85; }
+
+    /* 代码高亮 token：暗色下使用 one-dark 配色 */
+    [data-theme="dark"] .token.comment,
+    [data-theme="dark"] .token.cdata,
+    [data-theme="dark"] .token.doctype,
+    [data-theme="dark"] .token.prolog { color: #7f8c98; }
+    [data-theme="dark"] .token.punctuation { color: #abb2bf; }
+    [data-theme="dark"] .token.boolean,
+    [data-theme="dark"] .token.number { color: #d19a66; }
+    [data-theme="dark"] .token.property,
+    [data-theme="dark"] .token.tag { color: #e06c75; }
+    [data-theme="dark"] .token.function,
+    [data-theme="dark"] .token.keyword { color: #61afef; }
+    [data-theme="dark"] .token.selector,
+    [data-theme="dark"] .token.attr-name { color: #d19a66; }
+    [data-theme="dark"] .token.string { color: #98c379; }
+    [data-theme="dark"] .language-css .token.string,
+    [data-theme="dark"] .style .token.string,
+    [data-theme="dark"] .token.entity,
+    [data-theme="dark"] .token.url { color: #22a2c9; }
+    [data-theme="dark"] .token.atrule,
+    [data-theme="dark"] .token.regex,
+    [data-theme="dark"] .token.statement { color: #56b6c2; }
+    [data-theme="dark"] .token.placeholder,
+    [data-theme="dark"] .token.variable { color: #e06c75; }
+    [data-theme="dark"] .token.important { color: #e06c75; }
+
+    /* 搜索框（docsify search 插件） */
+    .search input { background-color: var(--input-bg); color: var(--input-fg); border-color: var(--border); }
+    .search input::placeholder { color: var(--muted); }
+    .search .clear-button svg { fill: var(--muted); }
+    .search-results-panel li { background-color: var(--bg); }
+    .search-results-panel li a { color: var(--fg); }
+    .search-results-panel li:hover { background-color: var(--row-alt); }
+
+    /* 分页（docsify-pagination 插件） */
+    .docsify-pagination-container { border-color: var(--border); }
+    .pagination-item { border-color: var(--border); }
+    .pagination-item:hover { background-color: var(--row-alt); }
+    .pagination-item .pagination-label { color: var(--muted); }
+    .pagination-item .pagination-title { color: var(--fg); }
+
+    /* ========== 右下角主题切换按钮 ========== */
+    #theme-toggle {
+      position: fixed; right: 20px; bottom: 20px; z-index: 99999;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      cursor: pointer; font-size: 17px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      opacity: .55; transition: opacity .2s, transform .2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      user-select: none;
+    }
+    #theme-toggle:hover { opacity: 1; transform: scale(1.1); }
+  </style>
 </head>
 <body>
   <div id="app"></div>
   <script>
+    // ============================================================
+    // 注意：window.$docsify 只能赋值一次！
+    // docsify 在初始化时读取的是 window.$docsify 的最终值，
+    // 分两段赋值会让第二段覆盖第一段（此前 search/pagination 配置因此失效）。
+    // ============================================================
     window.$docsify = {
-      // 项目名称
-      name: 'DL tuning play book learning',
-      // 仓库地址，点击右上角的Github章鱼猫头像会跳转到此地址
+      // 项目名称（显示在侧边栏顶部）
+      name: 'Tuning Playbook 学习笔记',
+      // 右上角 GitHub 图标跳转地址
       repo: 'https://github.com/scchy/tuningPlayBook-learning',
-      // 侧边栏支持，默认加载的是项目根目录下的_sidebar.md文件
+      // 侧边栏 / 导航栏 / 封面
       loadSidebar: true,
-      // 导航栏支持，默认加载的是项目根目录下的_navbar.md文件
       loadNavbar: true,
-      // 封面支持，默认加载的是项目根目录下的_coverpage.md文件
       coverpage: true,
       // 最大支持渲染的标题层级
       maxLevel: 3,
-      // 自定义侧边栏后默认不会再生成目录，设置生成目录的最大层级（建议配置为2-4）
+      // 自动生成目录的最大层级
       subMaxLevel: 4,
       // 小屏设备下合并导航栏到侧边栏
       mergeNavbar: true,
-    }
-  </script>
-  <script>
-    window.$docsify = {
-      // 搜索配置(url：https://docsify.js.org/#/zh-cn/plugins?id=%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2-search)
-      search:{
-        maxAge: 43200000,// 过期时间，单位毫秒，默认半天
-        paths: auto,// 注意：仅适用于 paths: 'auto' 模式
-        placeholder:'搜索',
-        noData:'找不到结果',
-        depth:6,
+      // 内容更新后自动回到顶部
+      auto2top: true,
+      // 侧边栏默认折叠深度
+      sidebarDisplayLevel: 1,
+      // 全文搜索配置（https://docsify.js.org/#/zh-cn/plugins?id=%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2-search）
+      search: {
+        maxAge: 43200000, // 搜索索引过期时间，单位毫秒，默认半天
+        paths: 'auto',    // 注意：必须是字符串 'auto'
+        placeholder: '搜索',
+        noData: '找不到结果',
+        depth: 6,
         hideOtherSidebarContent: true,
-        namespace: 'DL tuning play book learning'
+        namespace: 'tuningPlayBook-learning',
       },
-      pagination:{
-        previousText:'上一篇',
-        nextText:'下一篇'
-      }
+      // 上一篇 / 下一篇
+      pagination: {
+        previousText: '上一篇',
+        nextText: '下一篇',
+      },
+      // LaTeX 支持（docsify-latex）
+      latex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']], // 行内公式，默认
+        displayMath: [['$$', '$$']],              // 独立公式，默认
+      },
     }
   </script>
-<!-- docsify的js依赖 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-<!-- 下一页 -->
-<script src="//cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
-<!-- emoji表情支持 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
-<!-- 图片放大缩小支持 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/zoom-image.min.js"></script>
-<!-- 搜索功能支持 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-<!--在所有的代码块上添加一个简单的Click to copy按钮来允许用户从你的文档中轻易地复制代码-->
-<script src="//cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
-<!-- <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.js"></script> -->
-<script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
-<!-- LaTeX display engine -->
-<script src="//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<!--  docsify-latex plugin -->
-<script src="//cdn.jsdelivr.net/npm/docsify-latex@0"></script>
+  <!-- docsify 本体 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <!-- 上一篇/下一篇 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+  <!-- emoji 表情支持 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/emoji.min.js"></script>
+  <!-- 图片放大缩小支持 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+  <!-- 全文搜索 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <!-- 侧边栏折叠 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-sidebar-collapse@1/dist/docsify-sidebar-collapse.min.js"></script>
+  <!-- 代码块一键复制 -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@3/dist/docsify-copy-code.min.js"></script>
+  <!-- 代码高亮 -->
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <!-- LaTeX 渲染引擎 + docsify-latex 插件（顺序不能颠倒，插件依赖前两者） -->
+  <script src="//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/docsify-latex@0"></script>
+  <!-- 主题切换按钮 -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.createElement('button');
+      btn.id = 'theme-toggle';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', '切换明暗主题');
+      function paint() {
+        btn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+      }
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('tpb-theme', next); } catch (e) { /* ignore */ }
+        paint();
+      });
+      paint();
+      document.body.appendChild(btn);
+    })();
+  </script>
 </body>
 </html>
