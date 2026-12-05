@@ -79,7 +79,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </style>
 <div class="wrap">
 
-<h1>Autoresearch 运行图 <span class="chip"><span class="dot live"></span>主循环完成 · 对照运行中</span></h1>
+<h1>Autoresearch 运行图 <span class="chip"><span class="dot"></span>三臂全部完成</span></h1>
 <p class="sub">karpathy/autoresearch 式自主调参循环的执行架构：一个 <span class="mono">claude -p</span> 无头 agent，凭人类写好的 <span class="mono">program.md</span> 与 3 个技能，在固定 60 秒墙钟预算下反复修改 <span class="mono">train.py</span>、跑 20 Newsgroups 文本分类、按 val_loss 保留或回滚。任务：TextCNN · 4 类 · 3894 篇 · RTX 4070 Ti。</p>
 
 <section>
@@ -267,7 +267,15 @@ const RUNS = [
   },
   {
     id: "c", label: "C · 仅 fast-dl-training", color: "var(--good)",
-    data: [], pending: true
+    data: [
+      {id:"E0", metric:0.092531, keep:true,  note:"起点=A 臂最佳配置（设置瑕疵：train.py 在 A 完成后复制），自报末轮值"},
+      {id:"E1", metric:0.098334, keep:false, note:"退火+EMA+best追踪 harness，但换 AdamW 1e-3/wd1e-4：正则过弱（末值 0.162，best 追踪挽回至 0.098）→ 回滚"},
+      {id:"E2", metric:0.078958, keep:true,  note:"基线配方 + 退火 + EMA + best 追踪：best@ep118，此后缓慢过拟合"},
+      {id:"E3", metric:0.161602, keep:false, note:"4 成员集成但 loss/K：coupled-wd 有效正则 ×4 → 欠拟合（机制级归因）→ 回滚"},
+      {id:"E4", metric:0.062627, keep:true,  note:"K=4 集成修正版（loss 不除 K）+ 常数 LR + EMA + best 追踪"},
+      {id:"E5", metric:0.071106, keep:false, note:"K=3（成员 +33% 训练量）+ 45ms 细粒度评估：集成规模 > 成员质量 → 回滚"},
+      {id:"E6", metric:0.062498, keep:true,  note:"K=4 + 45ms 细粒度评估（25% 预算换 6× best 捕获密度）—— 最终 0.0625，acc 0.982"},
+    ]
   }
 ];
 const fmt = x => x == null ? "—" : x.toFixed(4);
