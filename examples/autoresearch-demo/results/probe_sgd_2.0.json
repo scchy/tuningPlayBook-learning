@@ -1,0 +1,27 @@
+{
+  "name": "probe_sgd_2.0",
+  "config": {
+    "optimizer": "sgd",
+    "lr": 2.0,
+    "momentum": 0.99,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "clip": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "hidden_dim": 64,
+    "seed": 42,
+    "eval_every": 0
+  },
+  "status": "ok",
+  "steps_done": 690,
+  "best_val_acc": 0.6667,
+  "best_step": 483,
+  "final_train_loss": 16.1975,
+  "grad_norm_p90": 4.678627629750231e+68,
+  "grad_norm_max": 2.5365527186981657e+76,
+  "seconds": 0.13
+}

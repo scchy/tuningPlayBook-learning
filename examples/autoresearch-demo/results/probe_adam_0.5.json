@@ -1,0 +1,27 @@
+{
+  "name": "probe_adam_0.5",
+  "config": {
+    "optimizer": "adam",
+    "lr": 0.5,
+    "momentum": 0.9,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "clip": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "hidden_dim": 64,
+    "seed": 42,
+    "eval_every": 23
+  },
+  "status": "ok",
+  "steps_done": 690,
+  "best_val_acc": 0.9722,
+  "best_step": 667,
+  "final_train_loss": -0.0,
+  "grad_norm_p90": 14.1837,
+  "grad_norm_max": 45.3047,
+  "seconds": 0.18
+}

@@ -1,0 +1,27 @@
+{
+  "name": "fix_warmup_150",
+  "config": {
+    "optimizer": "sgd",
+    "lr": 5.0,
+    "momentum": 0.99,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "warmup_steps": 150,
+    "clip": 0.0,
+    "batch_size": 64,
+    "epochs": 30,
+    "hidden_dim": 64,
+    "seed": 42,
+    "eval_every": 1
+  },
+  "status": "infeasible",
+  "steps_done": 524,
+  "best_val_acc": 0.85,
+  "best_step": 14,
+  "final_train_loss": NaN,
+  "grad_norm_p90": 3.4546278669423465e+135,
+  "grad_norm_max": 3.0442419260580064e+153,
+  "seconds": 0.2
+}

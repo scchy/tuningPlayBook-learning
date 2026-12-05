@@ -1,0 +1,28 @@
+{
+  "name": "r4_sgd_evaltest",
+  "config": {
+    "optimizer": "sgd",
+    "lr": 0.017549514609545645,
+    "momentum": 0.9283174996667771,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "clip": 0.0,
+    "batch_size": 64,
+    "epochs": 60,
+    "hidden_dim": 64,
+    "seed": 42,
+    "eval_every": 0
+  },
+  "status": "ok",
+  "steps_done": 1380,
+  "best_val_acc": 0.9611,
+  "best_step": 368,
+  "final_train_loss": 0.0018,
+  "grad_norm_p90": 0.2592,
+  "grad_norm_max": 2.5207,
+  "seconds": 0.26,
+  "test_acc": 0.9667
+}

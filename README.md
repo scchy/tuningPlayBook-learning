@@ -63,6 +63,8 @@ python3 -m http.server -d ./docs 8080
 | [`tools/quasi_random_search.py`](./tools/quasi_random_search.py) | 零依赖准随机搜索采样器（shifted Halton 序列）：JSON 定义搜索空间，输出 JSONL 试验配置，支持条件超参数 |
 | [`.claude/skills/tuning-playbook/SKILL.md`](./.claude/skills/tuning-playbook/SKILL.md) | Claude Code 技能入口：被调参/实验设计/训练诊断类请求触发，按协议四阶段执行 |
 
+**实战记录**：[`examples/autoresearch-demo/`](./examples/autoresearch-demo/) —— 一次真实执行的四阶段循环（含 AN-1 拦下贴边搜索空间、修复阶梯实战、AD-1 拒绝发布噪声级"提升"），`bash examples/autoresearch-demo/rerun.sh` 约 3 分钟一键复现，全过程见 [REPORT.md](./examples/autoresearch-demo/REPORT.md)。
+
 **在本仓库内**用 Claude Code：技能已内置，直接提"帮我设计调参实验"即可触发。
 
 **嵌入你自己的研究项目**（保持相对布局拷贝三处即可，无任何依赖）：

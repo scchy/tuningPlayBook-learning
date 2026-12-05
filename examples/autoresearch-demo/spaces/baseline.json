@@ -1,0 +1,1 @@
+{"optimizer": "adam", "lr": 0.001, "hidden_dim": 64, "epochs": 60, "batch_size": 64, "seed": 42}

@@ -12,6 +12,7 @@
 | `agents/tuning-protocol.yaml` | 知识本体：33 条带 ID 规则、4 道阶段闸门、不稳定修复阶梯、Adam 调参预算表 |
 | `.claude/skills/tuning-playbook/SKILL.md` | Claude Code 入口：四阶段执行流程 |
 | `tools/quasi_random_search.py` | 零依赖准随机搜索采样器（shifted Halton），生成 JSONL 试验配置 |
+| `examples/autoresearch-demo/` | 端到端实战记录：四阶段完整循环 + 可一键复现的 rerun.sh（先读其 REPORT.md 学习预期输出格式） |
 
 最小复用方式（拷入用户项目根目录，保持相对布局）：
 
