@@ -1,0 +1,5 @@
+{
+  "lr":            {"type": "loguniform", "low": 3e-4, "high": 3e-3},
+  "dropout":       {"type": "uniform",    "low": 0.1, "high": 0.6},
+  "weight_decay":  {"type": "loguniform", "low": 1e-5, "high": 3e-2}
+}

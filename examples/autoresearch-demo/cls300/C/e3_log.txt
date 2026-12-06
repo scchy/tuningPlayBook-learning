@@ -1,0 +1,121 @@
+[m00] epoch 1: val_loss=1.1019 (0.8s)
+[m00] epoch 2: val_loss=0.8359 (0.9s)
+[m00] epoch 50: val_loss=0.0967 (5.0s)
+[m00] epoch 100: val_loss=0.1085 (9.4s)
+[m00] done: epochs=137 steps=13346 val_loss=0.1095 slice=12.0s
+[m01] epoch 1: val_loss=1.1311 (12.6s)
+[m01] epoch 2: val_loss=0.8230 (12.6s)
+[m01] epoch 50: val_loss=0.0548 (16.8s)
+[m01] epoch 100: val_loss=0.0697 (21.1s)
+[m01] done: epochs=140 steps=13647 val_loss=0.0704 slice=12.0s
+[m02] epoch 1: val_loss=1.0838 (24.6s)
+[m02] epoch 2: val_loss=0.7771 (24.7s)
+[m02] epoch 50: val_loss=0.1288 (28.8s)
+[m02] epoch 100: val_loss=0.1352 (33.1s)
+[m02] done: epochs=140 steps=13689 val_loss=0.1367 slice=12.0s
+[m03] epoch 1: val_loss=1.1151 (36.6s)
+[m03] epoch 2: val_loss=0.8039 (36.7s)
+[m03] epoch 50: val_loss=0.0941 (40.8s)
+[m03] epoch 100: val_loss=0.1072 (45.1s)
+[m03] done: epochs=139 steps=13613 val_loss=0.1103 slice=12.0s
+[m04] epoch 1: val_loss=1.0855 (48.6s)
+[m04] epoch 2: val_loss=0.7948 (48.7s)
+[m04] epoch 50: val_loss=0.0903 (52.9s)
+[m04] epoch 100: val_loss=0.1109 (57.2s)
+[m04] done: epochs=139 steps=13577 val_loss=0.1127 slice=12.0s
+[m05] epoch 1: val_loss=1.1263 (60.6s)
+[m05] epoch 2: val_loss=0.8887 (60.7s)
+[m05] epoch 50: val_loss=0.1178 (64.9s)
+[m05] epoch 100: val_loss=0.1194 (69.2s)
+[m05] done: epochs=138 steps=13516 val_loss=0.1211 slice=12.0s
+[m06] epoch 1: val_loss=1.1543 (72.6s)
+[m06] epoch 2: val_loss=0.8722 (72.7s)
+[m06] epoch 50: val_loss=0.1201 (76.9s)
+[m06] epoch 100: val_loss=0.1149 (81.3s)
+[m06] done: epochs=138 steps=13509 val_loss=0.1160 slice=12.0s
+[m07] epoch 1: val_loss=1.1083 (84.6s)
+[m07] epoch 2: val_loss=0.7743 (84.7s)
+[m07] epoch 50: val_loss=0.0789 (88.9s)
+[m07] epoch 100: val_loss=0.0862 (93.3s)
+[m07] done: epochs=138 steps=13523 val_loss=0.0882 slice=12.0s
+[m08] epoch 1: val_loss=1.1098 (96.6s)
+[m08] epoch 2: val_loss=0.8324 (96.7s)
+[m08] epoch 50: val_loss=0.1123 (101.0s)
+[m08] epoch 100: val_loss=0.1166 (105.4s)
+[m08] done: epochs=137 steps=13405 val_loss=0.1151 slice=12.0s
+[m09] epoch 1: val_loss=1.0846 (108.7s)
+[m09] epoch 2: val_loss=0.7503 (108.7s)
+[m09] epoch 50: val_loss=0.1006 (113.0s)
+[m09] epoch 100: val_loss=0.1087 (117.4s)
+[m09] done: epochs=136 steps=13328 val_loss=0.1094 slice=12.0s
+[m10] epoch 1: val_loss=1.0893 (120.7s)
+[m10] epoch 2: val_loss=0.8166 (120.8s)
+[m10] epoch 50: val_loss=0.0923 (125.0s)
+[m10] epoch 100: val_loss=0.0960 (129.3s)
+[m10] done: epochs=138 steps=13432 val_loss=0.1002 slice=12.0s
+[m11] epoch 1: val_loss=1.1169 (132.7s)
+[m11] epoch 2: val_loss=0.7919 (132.8s)
+[m11] epoch 50: val_loss=0.0874 (137.0s)
+[m11] epoch 100: val_loss=0.1144 (141.3s)
+[m11] done: epochs=138 steps=13445 val_loss=0.1164 slice=12.0s
+[m12] epoch 1: val_loss=1.0913 (144.7s)
+[m12] epoch 2: val_loss=0.8185 (144.8s)
+[m12] epoch 50: val_loss=0.1176 (149.0s)
+[m12] epoch 100: val_loss=0.1083 (153.4s)
+[m12] done: epochs=137 steps=13423 val_loss=0.1130 slice=12.0s
+[m13] epoch 1: val_loss=1.1371 (156.7s)
+[m13] epoch 2: val_loss=0.7287 (156.8s)
+[m13] epoch 50: val_loss=0.0816 (161.0s)
+[m13] epoch 100: val_loss=0.0854 (165.4s)
+[m13] done: epochs=137 steps=13390 val_loss=0.0885 slice=12.0s
+[m14] epoch 1: val_loss=1.1087 (168.7s)
+[m14] epoch 2: val_loss=0.8725 (168.8s)
+[m14] epoch 50: val_loss=0.0826 (173.1s)
+[m14] epoch 100: val_loss=0.0726 (177.4s)
+[m14] done: epochs=136 steps=13315 val_loss=0.0701 slice=12.0s
+[m15] epoch 1: val_loss=1.1141 (180.7s)
+[m15] epoch 2: val_loss=0.8408 (180.8s)
+[m15] epoch 50: val_loss=0.0835 (185.0s)
+[m15] epoch 100: val_loss=0.0984 (189.4s)
+[m15] done: epochs=137 steps=13381 val_loss=0.0999 slice=12.0s
+[m16] epoch 1: val_loss=1.0760 (192.7s)
+[m16] epoch 2: val_loss=0.7677 (192.8s)
+[m16] epoch 50: val_loss=0.0955 (197.0s)
+[m16] epoch 100: val_loss=0.1094 (201.5s)
+[m16] done: epochs=136 steps=13304 val_loss=0.1070 slice=12.0s
+[m17] epoch 1: val_loss=1.0763 (204.8s)
+[m17] epoch 2: val_loss=0.7436 (204.8s)
+[m17] epoch 50: val_loss=0.0876 (209.0s)
+[m17] epoch 100: val_loss=0.1001 (213.4s)
+[m17] done: epochs=137 steps=13413 val_loss=0.1036 slice=12.0s
+[m18] epoch 1: val_loss=1.1056 (216.8s)
+[m18] epoch 2: val_loss=0.7617 (216.9s)
+[m18] epoch 50: val_loss=0.0987 (221.0s)
+[m18] epoch 100: val_loss=0.1188 (225.4s)
+[m18] done: epochs=138 steps=13454 val_loss=0.1193 slice=12.0s
+[m19] epoch 1: val_loss=1.0648 (228.8s)
+[m19] epoch 2: val_loss=0.7305 (228.9s)
+[m19] epoch 50: val_loss=0.0786 (233.1s)
+[m19] epoch 100: val_loss=0.0962 (237.5s)
+[m19] done: epochs=137 steps=13380 val_loss=0.0954 slice=12.0s
+[m20] epoch 1: val_loss=1.1217 (240.8s)
+[m20] epoch 2: val_loss=0.8195 (240.9s)
+[m20] epoch 50: val_loss=0.0613 (245.1s)
+[m20] epoch 100: val_loss=0.0637 (249.5s)
+[m20] done: epochs=138 steps=13446 val_loss=0.0650 slice=12.0s
+[m21] epoch 1: val_loss=1.1297 (252.8s)
+[m21] epoch 2: val_loss=0.8397 (252.9s)
+[m21] epoch 50: val_loss=0.1168 (257.1s)
+[m21] epoch 100: val_loss=0.1259 (261.5s)
+[m21] done: epochs=137 steps=13426 val_loss=0.1306 slice=12.0s
+[m22] epoch 1: val_loss=1.1212 (264.8s)
+[m22] epoch 2: val_loss=0.8434 (264.9s)
+[m22] epoch 50: val_loss=0.0962 (269.1s)
+[m22] epoch 100: val_loss=0.1156 (273.5s)
+[m22] done: epochs=137 steps=13351 val_loss=0.1131 slice=12.0s
+[m23] epoch 1: val_loss=1.1326 (276.8s)
+[m23] epoch 2: val_loss=0.8432 (276.9s)
+[m23] epoch 50: val_loss=0.0808 (281.1s)
+[m23] epoch 100: val_loss=0.0806 (285.5s)
+[m23] done: epochs=138 steps=13449 val_loss=0.0807 slice=12.0s
+{"val_loss": 0.054021, "val_acc": 0.9923, "member_val_loss": [0.1095, 0.0704, 0.1367, 0.1103, 0.1127, 0.1211, 0.116, 0.0882, 0.1151, 0.1094, 0.1002, 0.1164, 0.113, 0.0885, 0.0701, 0.0999, 0.107, 0.1036, 0.1193, 0.0954, 0.065, 0.1306, 0.1131, 0.0807], "epochs": 3303, "steps": 322762, "members": 24, "seconds": 288.8, "device": "cuda"}

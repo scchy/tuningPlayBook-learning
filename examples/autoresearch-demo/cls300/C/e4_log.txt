@@ -1,0 +1,19 @@
+[m00] epoch 1: val_loss=1.1124 (0.8s)
+[m00] epoch 2: val_loss=0.8512 (0.9s)
+[m00] epoch 50: val_loss=0.1503 (5.3s)
+[m00] epoch 100: val_loss=0.1567 (9.9s)
+[m00] done: epochs=129 steps=12613 val_loss=0.1587 slice=12.0s
+[m01] epoch 1: val_loss=1.1366 (12.6s)
+[m01] epoch 2: val_loss=0.8457 (12.7s)
+[m01] epoch 50: val_loss=0.1303 (17.0s)
+[m01] epoch 100: val_loss=0.1305 (21.6s)
+[m01] done: epochs=133 steps=12951 val_loss=0.1320 slice=12.0s
+[m02] epoch 1: val_loss=1.0896 (24.6s)
+[m02] epoch 2: val_loss=0.8025 (24.7s)
+[m02] epoch 50: val_loss=0.1518 (29.0s)
+[m02] epoch 100: val_loss=0.1486 (33.6s)
+[m02] done: epochs=132 steps=12908 val_loss=0.1503 slice=12.0s
+[m03] epoch 1: val_loss=1.1205 (36.6s)
+[m03] epoch 2: val_loss=0.8225 (36.7s)
+[m03] epoch 50: val_loss=0.1377 (41.0s)
+[m03] epoch 100: val_loss=0.1437 (45.5s)

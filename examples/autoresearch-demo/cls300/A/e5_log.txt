@@ -1,0 +1,11 @@
+member 0: best=0.0412 @ep23 (29.4s, 205 epochs)
+member 1: best=0.0686 @ep22 (29.4s, 206 epochs)
+member 2: best=0.0565 @ep27 (29.4s, 205 epochs)
+member 3: best=0.0457 @ep25 (29.4s, 204 epochs)
+member 4: best=0.0453 @ep39 (29.4s, 198 epochs)
+member 5: best=0.0645 @ep20 (29.4s, 205 epochs)
+member 6: best=0.0568 @ep30 (29.4s, 206 epochs)
+member 7: best=0.0613 @ep20 (29.4s, 204 epochs)
+member 8: best=0.0530 @ep29 (29.4s, 204 epochs)
+member 9: best=0.0269 @ep35 (29.4s, 200 epochs)
+{"val_loss": 0.037438, "val_acc": 0.9923, "val_loss_final": 0.193426, "val_acc_final": 0.9871, "member_best_mean": 0.05198, "n_members": 10, "seconds": 294.8, "device": "cuda"}

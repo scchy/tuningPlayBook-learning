@@ -1,0 +1,15 @@
+{"arm":"A","run":1,"val_loss": 0.0739, "val_acc": 0.9923, "test_loss": 0.0285, "test_acc": 0.9949}
+{"arm":"A","run":2,"val_loss": 0.0808, "val_acc": 0.9923, "test_loss": 0.0306, "test_acc": 0.9949}
+{"arm":"A","run":3,"val_loss": 0.0885, "val_acc": 0.9923, "test_loss": 0.033, "test_acc": 0.9923}
+{"arm":"A","run":4,"val_loss": 0.0759, "val_acc": 0.9923, "test_loss": 0.0275, "test_acc": 0.9949}
+{"arm":"A","run":5,"val_loss": 0.0776, "val_acc": 0.9923, "test_loss": 0.0296, "test_acc": 0.9923}
+{"arm":"B","run":1,"val_loss": 0.0387, "val_acc": 0.9897, "test_loss": 0.0502, "test_acc": 0.9897}
+{"arm":"B","run":2,"val_loss": 0.0385, "val_acc": 0.9897, "test_loss": 0.0503, "test_acc": 0.9897}
+{"arm":"B","run":3,"val_loss": 0.0395, "val_acc": 0.9897, "test_loss": 0.048, "test_acc": 0.9897}
+{"arm":"B","run":4,"val_loss": 0.0395, "val_acc": 0.9897, "test_loss": 0.0471, "test_acc": 0.9897}
+{"arm":"B","run":5,"val_loss": 0.0388, "val_acc": 0.9897, "test_loss": 0.05, "test_acc": 0.9897}
+{"arm":"C","run":1,"val_loss": 0.0522, "val_acc": 0.9923, "test_loss": 0.0407, "test_acc": 0.9897}
+{"arm":"C","run":2,"val_loss": 0.0536, "val_acc": 0.9923, "test_loss": 0.0392, "test_acc": 0.9872}
+{"arm":"C","run":3,"val_loss": 0.053, "val_acc": 0.9923, "test_loss": 0.04, "test_acc": 0.9872}
+{"arm":"C","run":4,"val_loss": 0.0537, "val_acc": 0.9923, "test_loss": 0.0415, "test_acc": 0.9872}
+{"arm":"C","run":5,"val_loss": 0.0517, "val_acc": 0.9923, "test_loss": 0.04, "test_acc": 0.9897}
