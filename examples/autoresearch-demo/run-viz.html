@@ -224,13 +224,15 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </section>
 
 <section>
-<h2>三、对照版（规划中）</h2>
-<p class="lede">与主循环唯一的不同：不给技能、不给 program.md 里的纪律引用，只给裸任务（karpathy 原版 program.md 即"bare bones baseline"）。同一 60s 预算、同一数据、同一评估。串行执行避免 GPU 争抢污染墙钟预算。</p>
+<h2>三、统一口径复测（test 集，各 5 次）</h2>
+<p class="lede">test 集（390 样本）全程未被任何臂触碰——这是唯一无选择偏差的比较口径。val 数字的水分在此现形。</p>
 <div class="tiles">
-  <div class="tile"><div class="k">对照 · 技能</div><div class="v">0 个</div><div class="s">Skill 工具从 allowedTools 中移除</div></div>
-  <div class="tile"><div class="k">对照 · 程序</div><div class="v">裸任务书</div><div class="s">无三分类/门槛/日志纪律要求</div></div>
-  <div class="tile"><div class="k">状态</div><div class="v" id="t-ctl">排队中</div><div class="s">主循环完成后串行发射</div></div>
+  <div class="tile"><div class="k">A′（更新程序 · 纪律型）</div><div class="v mono">0.1095<span style="font-size:13px;color:var(--muted)"> ±0.0008</span></div><div class="s">test 方差全场最小（硬冻结消除了震荡区截断）</div></div>
+  <div class="tile"><div class="k">B 无选择（集成系统）</div><div class="v mono" style="color:var(--accent-2)">0.0467<span style="font-size:13px;color:var(--muted)"> ±0.0041</span></div><div class="s">12 独立成员 + word-dropout + bagging —— 真实优势</div></div>
+  <div class="tile"><div class="k">B 选择扫描的"收益"</div><div class="v mono" style="color:var(--bad)">−1.7%</div><div class="s">val 上 −22%，test 上消失 —— 纯验证集噪声拟合</div></div>
+  <div class="tile"><div class="k">C（4 成员联合训练）</div><div class="v mono" style="color:var(--good)">0.0857<span style="font-size:13px;color:var(--muted)"> ±0.0022</span></div><div class="s">联合训练去相关不足，介于单模型与独立集成之间</div></div>
 </div>
+<p class="note">口径越自由，val 越漂亮，test 还债越多：A 系（终值）+23~28% &lt; C（best）+37% &lt; B（选择扫描）+57%。完整分析见 <span class="mono">REPORT.md §5</span>。</p>
 </section>
 
 </div>

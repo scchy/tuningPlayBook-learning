@@ -1,121 +1,113 @@
-# AGENT_LOG — ar20ng_textcnn 自主研究循环
+# AGENT_LOG — ar20ng_textcnn 自主研究循环（run2）
 
-依据 `program.md` 执行；规则 ID 引用 `agents/tuning-protocol.yaml`（tuning-playbook 技能）。
-预算：每次实验 60s 墙钟；指标：最终 val_loss（越低越好）；keep 阈值：比当前最佳低 ≥ 0.002。
+日期：2026-12-06 · 遵循 `program.md`（定界期单变量 → 复合期声明式多变量）
+指标口径：**预算末值 val_loss**（train.py 最后一行 JSON），从基线轮贯穿全程未切换（EN-6）。
+keep 阈值：比当前最佳低 ≥ 0.002。训练命令（仓库根目录）：
+`/home/scc/anaconda3/envs/LLM/bin/python -I examples/autoresearch-demo/train.py`
+日志：每次实验前查 review-experiment journal（exp001 规划时脚本查询，其后依据本次会话内
+已登记的 9 条记录决策；收尾时 `get_history --limit 20` 全量核对）。原始曲线存
+`working/logs/expNNN.log`。
 
-## EDA（prepare.py + 补充统计）
+## 预检 + EDA
 
-- 任务：4 类 20newsgroups 文本分类（comp.graphics / rec.sport.baseball / sci.space / talk.politics.mideast）
-- 规模：3894 docs，train/val/test = 3115/389/390，类别均衡（各 ~25%），均匀猜测 CE = ln4 ≈ 1.386
-- 长度：mean≈180 tokens，**35% 文档截断到 MAX_LEN=256 上限**；`<unk>` 占比 ~3.8%，`<pad>` 占比 ~30%
-- 词表：20000（min_freq=2，仅用 train 统计）
-- 硬件：RTX 4070 Ti 12GB；batch=32 时 60s 可跑 ~700 epochs（68k 步）→ **大量过训练空间，最终 val_loss 由过拟合程度主导**
-- 约束确认：`prepare.py` 未动；评估口径 = `prepare.evaluate`（val 划分，batch 512）
+- `train.py` 与 `baseline_train.py` 逐字节一致（确为基线）；GPU RTX 4070 Ti 空闲。
+- 数据：3894 docs、4 类均衡（train [0.253,0.253,0.250,0.243]）、固定划分 3115/389/390、
+  vocab=20000、unk 占 token 3.9%、**35% 文档截断于 MAX_LEN=256**（`prepare.py` 固定，不可改）。
+  类均衡 → CE 无需类加权；基线满足 SU-4。
+- 先验：`run1/`（同实验室上轮）结论 wd=1e-3、lr=3e-4 有效；dropout/emb128/k=2 无效。
+  本轮用作方向先验，所有结论仍以本轮实验为准。
 
-## exp000 — 基线（keep，成为初始最佳）
+## 步骤 0 — 基线（exp000）
 
-- **改动**：无（仓库给定 TextCNN：emb 64 / filters 50×{3,4,5} / dropout 0.0 + Adam lr=1e-3 / batch 32）
-- **预期**：SU-4 检查——简单、快速、远优于随机（CE 1.386）
-- **结果**：`val_loss=0.304326, val_acc=0.9589, epochs=698, steps=68386, seconds=60.0`
-- **决策**：keep（基线即最佳 0.304326）
-- **曲线解读（curve_diagnosis）**：训练后期 val_loss 从 ~0.294 缓慢爬升至 0.304（acc 稳定在 0.959）→
-  「验证错误中途开始上升 → 病态过拟合」→ 动作：**增加正则化（dropout/权重衰减）**，
-  而非缩小模型。这是下一轮实验方向。
-- 登记：review-experiment `exp000`，tags `[baseline, textcnn]`
+- 结果：**val_loss 0.291778** / acc 0.9589 / 643ep / 62969 steps / 60.0s。
+- 曲线诊断（tuning-playbook curve_diagnosis）：best 0.1069@ep71 后持续上升至 0.2918
+  （末段 − best = +0.19）→ **病态过拟合**，协议动作 = 增加正则化。
+- 快照 `snapshots/exp000_baseline.py`；journal 登记（tags: baseline, textcnn）。
 
-## exp001 — dropout 0.0 → 0.5（discard）
+## 步骤 1 — 实验循环（8 次，全部 60.0s 预算，无 bug/OOM）
 
-- **改动**：`HIDDEN["dropout"] 0.0 → 0.5`（单变量）
-- **预期**：依据 curve_diagnosis（过拟合 → 增加正则化），Kim 2014 默认 0.5；期望最终 val_loss 下降 ≥ 0.002
-- **结果**：`val_loss=0.304622, val_acc=0.9640, epochs=679`——val_acc +0.005 但 val_loss 反升 0.0003
-- **决策**：discard（阈值未达），从 exp000 快照回滚
-- **发现**：~700 epochs 长训练下 dropout 无法阻止记忆化；acc 与 loss 出现分化（conf 锐度问题而非错误分类问题）。正则化阶梯下一步：weight_decay
-- 登记：`exp001`，tags `[dropout]`，parent `exp000`
+本轮 study 三分类（ED-1）：scientific = 正则化与 lr 日程；nuisance = lr（正则到位后单独细化）；
+fixed = 架构 TextCNN(emb64/50f/(3,4,5))、batch 32、seed 42、划分、预算、末值口径。
+单一目标（P3）：消除病态过拟合并压低预算末值 val_loss。
 
-## exp002 — weight_decay 0.0 → 1e-3（keep，新最佳 0.106369）
+### exp001 — weight_decay 0 → 1e-3【KEEP】
+- 改动：`OPTIM.weight_decay = 1e-3`（单变量）。
+- 预期：抑制 embedding（91% 参数）记忆化，消除尾部爬升。
+- 结果：**0.107711**（−0.184）acc 0.9563；曲线 best 0.0833@ep40，末段−best 收敛 +0.024
+  （基线为 +0.19）→ 过拟合大体修复，残留慢漂移。
+- 决策：KEEP，快照 `exp001_wd1e-3.py`。复现 run1 最大收益轴（−0.198），跨运行一致。
+- 规则：curve_diagnosis（验证损失中途上升 → 加正则）。
 
-- **改动**：`OPTIM["weight_decay"] 0.0 → 1e-3`（单变量，从基线出发）
-- **预期**：正则化阶梯第二档；对 embedding（1.28M/1.41M 参数）施加持续收缩，压制 700-epoch 记忆化
-- **结果**：`val_loss=0.106369, val_acc=0.9614, epochs=688`——比基线降 **0.198**；曲线尾部平稳（0.106±0.001），过拟合爬升消失
-- **决策**：keep，快照 `exp002_wd1e-3.py`，新最佳 0.106369
-- **解读**：curve_diagnosis 的正则化动作命中；wd 对该任务的收益比 dropout 大两个数量级。
-  依据 AN-1 思路，wd 轴尚未知边界——下一步沿对数轴探 1e-2
-- 登记：`exp002`，tags `[weight_decay]`，parent `exp000`
+### exp002 — lr 1e-3 → 3e-4（wd 1e-3）【KEEP】
+- 改动：`OPTIM.lr = 3e-4`（单变量，nuisance 细化）。
+- 预期：正则到位后降 lr → 均衡态更平滑。
+- 结果：**0.092497**（−0.0152）acc 0.9666；与 run1 同配置 0.090947 差 0.0015 ≈ 噪声地板。
+- 决策：KEEP，快照 `exp002_lr3e-4.py`。
+- 发现：曲线 best 0.0808@**ep118**——恒定 lr 下也存在「甜点后回升」，末值≈0.0925 与
+  甜点差 ~0.012，成为后续实验的靶子。
 
-## exp003 — weight_decay 1e-3 → 1e-2（discard）
+### exp003 — label smoothing 0 → 0.05【DISCARD】
+- 改动：`CrossEntropyLoss(label_smoothing=0.05)`（单变量，新轴：校准正则，run1 建议 #2）。
+- 预期：acc 已 96.7% 而 loss 0.09，val_loss 由过度自信主导，LS 直接压置信度。
+- 结果：**0.125104**（+0.0326）但 acc 升至 0.9692——LS 把目标分布平滑后模型置信度封顶
+  ~0.96，在**未平滑 val CE** 记分下为每个正确预测缴校准税。
+- 决策：DISCARD，回滚 exp002。教训：记分指标为 unsmoothed CE 时，LS 与记分规则相悖
+  （与 run1 的 bigram 教训同构：改善边界 ≠ 改善校准指标）；LS 轴放弃。
 
-- **改动**：`OPTIM["weight_decay"] 1e-3 → 1e-2`（单变量）
-- **预期**：AN-1 对数轴向上探边界
-- **结果**：`val_loss=0.228908, val_acc=0.9434`——比 exp002 差 0.122，acc 明显受损
-- **决策**：discard，回滚到 exp002
-- **解读**：过度正则化。wd 轴当前三点：0 → 0.304，1e-3 → 0.106，1e-2 → 0.229；
-  谷底在 1e-3 与 1e-2 之间偏 1e-3 一侧，或 1e-3 以下。下一步试对数中点 3e-3 定界
-- 登记：`exp003`，tags `[weight_decay]`，parent `exp002`
+### exp004 — lr schedule: constant → cosine-to-zero（墙钟锚定，整程）【KEEP】
+- 改动：新增 `LR_SCHEDULE="cosine"`（单变量：lr 日程）。
+- 预期：退火使预算**末**模型本身接近最优（末值口径下逼近 EN-3 的 best-checkpoint 收益
+  而不切口径，EN-6）。
+- 结果：**0.089996**（−0.0025，贴阈值）acc 0.9692；末段 std=0.00004（极稳），
+  best 0.0821@ep118。
+- 决策：KEEP（越过 0.002 阈值），快照 `exp004_cosine.py`。
+- 规则：EN-6（口径不切换）、AD-4（预算内效率杠杆）。
 
-## exp004 — weight_decay 1e-3 → 3e-3（discard）
+### exp005 — 退火地平线 100% → 20% 预算【DISCARD】
+- 改动：`ANNEAL_FRAC=0.2`（单变量：退火地平线）。
+- 预期：把权重冻结在甜点（ep~118 ≈ 18.3% 预算）附近，末值=冻结值≈甜点水平。
+- 结果：**0.165999**（+0.076）——冻结机制生效（ep135 后 val_loss 逐字不变），但压缩退火的
+  有效 lr 积分（≈64 个满 lr epoch）低于甜点所需（≈118 个），冻结在欠训练点。
+- 决策：DISCARD，回滚 exp004。教训：**甜点是 epoch 计的**，压缩退火必须保住有效 lr 积分。
 
-- **改动**：`OPTIM["weight_decay"] 1e-3 → 3e-3`（单变量）
-- **预期**：对数中点定界
-- **结果**：`val_loss=0.113315, val_acc=0.9589`——比 exp002 差 0.007
-- **决策**：discard，回滚到 exp002
-- **解读**：wd 轴四点：0→0.304，1e-3→0.106，3e-3→0.113，1e-2→0.229。1e-3 近似最优，
-  继续加密 wd 采样预期收益 < 0.01。依据 `adam_budget`（试验 <10 次优先调 learning_rate），
-  下一轮转 lr 轴（nuisance 参数重调，配合已定界的 wd）
-- 登记：`exp004`，tags `[weight_decay]`，parent `exp002`
+### exp006 — 退火地平线 20% → 40%【DISCARD】
+- 改动：`ANNEAL_FRAC=0.4`（积分≈129 满 lr epoch，覆盖甜点需求）。
+- 预期：到达甜点质量后冻结，且下降沿低 lr 抑制回升。
+- 结果：**0.094617**（+0.0046）；best 0.0831@ep142，但 **lr 降至 0.1-0.3×peak 期间 val 仍
+  爬升 +0.011**（ep142→258），冻结点落在回升段之后。
+- 决策：DISCARD，回滚 exp004。教训：退火下降沿本身助推记忆化；甜点窗口极窄，
+  「缓降」方案结构性劣于「瞬时停」。
 
-## exp005 — lr 1e-3 → 3e-4（keep，新最佳 0.090947）
+### exp007 — 硬冻结：满 lr 至 18% 预算，一步置 0【KEEP，本轮最佳】
+- 改动：`LR_SCHEDULE="freeze", FREEZE_FRAC=0.18`（单变量：日程形状 cosine→freeze）。
+- 预期：恒定 lr 相位使甜点稳定在 ep~118（=18.3% 预算）；瞬时冻结（3e-4→0 一步）无下降沿，
+  精确停在甜点；甜点区陡峭，取 0.18 略偏早更安全。
+- 结果：**0.082446**（−0.0075）**acc 0.9794 全轮最高**；ep117 冻结，之后逐 epoch 不变。
+- 决策：KEEP，快照 `exp007_freeze18.py`。
+- 规则依据：curve_diagnosis「末段前饱和/回升 → 不受计算约束 → **减少训练步数**」的
+  日程化实现；AD-4（预算内步数分配是自由度）。诚实披露：预算后 82% 空转；
+  甜点尖锐（±0.002/epoch）是复现方差源，收尾以 AD-1 刻画。
 
-- **改动**：`OPTIM["lr"] 1e-3 → 3e-4`（单变量，wd 1e-3 固定）
-- **预期**：adam_budget 指向 lr；更低 lr → 训练后期权重噪声更小、均衡态更平滑
-- **结果**：`val_loss=0.090947, val_acc=0.9692, epochs=636`——比 exp002 降 0.0154，acc 同步上升
-- **决策**：keep，快照 `exp005_lr3e-4.py`，新最佳 0.090947
-- **解读**：lr 轴两点：1e-3→0.106，3e-4→0.091，方向向下。依据 AN-1 继续下探 1e-4
-  （注意：预算固定 60s，lr 再低有欠训练风险——626 epochs 应仍充足）
-- 登记：`exp005`，tags `[lr]`，parent `exp002`
+### exp008 — 复合期（AD-5 首次启用）：emb wd ×3 + freeze 0.18→0.22【DISCARD】
+- 变量清单：(a) 参数组分离，embedding wd 3e-3 / 头部 1e-3——预期加重 embedding 收缩使
+  甜点更晚更深；(b) FREEZE_FRAC 0.18→0.22——预期对齐推迟后的新甜点。回滚点 = exp007。
+- 结果：**0.091941**（+0.0095）；甜点未推迟（ep121）且更浅（best 0.0864），冻结点（ep136）
+  落在回升段。run1 全局 wd 3e-3 的负结果在参数组分离版下复现 → **wd 轴 1e-3 附近即最优，
+  甜点深度不可由 emb-wd 改善**。
+- 决策：DISCARD，回滚 exp007（= 最终最佳）。
 
-## exp006 — lr 3e-4 → 1e-4（discard）
+## 步骤 2 — 收尾
 
-- **改动**：`OPTIM["lr"] 3e-4 → 1e-4`（单变量）
-- **预期**：lr 轴继续下探；636 epochs 应仍够收敛
-- **结果**：`val_loss=0.090221, val_acc=0.9692`——改善仅 0.0007，**低于 0.002 keep 阈值**
-- **决策**：discard（规则 4 严格执行），回滚到 exp005
-- **解读**：lr 轴三点 1e-3/3e-4/1e-4 = 0.1064/0.0909/0.0902，已平坦，3e-4 足够；
-  再降 lr 无收益（亦排除欠训练方向）。正则与 lr 均已到位，最后一搏方向：**容量↑**（emb_dim 加倍，
-  由 wd 控制过拟合）——P4 权衡：若收益 < 0.002 则不保留
-- 登记：`exp006`，tags `[lr]`，parent `exp005`
+- train.py 与 `snapshots/exp007_freeze18.py` diff 为空（最佳态确认）。
+- 复跑 2 次（AD-1）：0.082446 / 0.083650 / 0.082117（极差 0.0015），acc 三次完全一致
+  0.9794。改进幅度（−0.0075 vs exp004）≈ 方差 5 倍 → 发布成立。
+- `get_history --limit 20` 全量核对 9 条记录无误；产出 `SUMMARY.md`。
 
-## exp007 — emb_dim 64 → 128（discard）
+## 技能使用记录
 
-- **改动**：`HIDDEN["emb_dim"] 64 → 128`（单变量）
-- **预期**：正则到位后容量↑可能降 val_loss（经典容量-正则组合）；风险：小数据 + 参数翻倍
-- **结果**：`val_loss=0.122226, val_acc=0.9589, epochs=558`——比 exp005 差 0.031
-- **决策**：discard，回滚到 exp005
-- **解读**：3115 训练文档撑不起 2.56M embedding 参数；wd 1e-3 不足以抵消容量翻倍的过拟合，
-  且单 epoch 变慢（636→558 epochs）损失了有效步数。容量轴结论：**emb 64 为宜**。
-  最后一次实验换架构轴：加 k=2 bigram 卷积核（+6.4k 参数，几乎不影响速度）
-- 登记：`exp007`，tags `[capacity, emb_dim]`，parent `exp005`
-
-## exp008 — kernel_sizes (3,4,5) → (2,3,4,5)（discard，实验循环结束）
-
-- **改动**：`HIDDEN["kernel_sizes"] (3,4,5) → (2,3,4,5)`（单变量）
-- **预期**：bigram 通道捕捉短语线索，参数代价极小
-- **结果**：`val_loss=0.091712, val_acc=0.9743, epochs=559`——val_loss +0.0008（未达阈值），val_acc +0.005
-- **决策**：discard，回滚到 exp005（最终最佳）
-- **解读**：bigram 特征改善分类边界（acc↑）但不改善概率校准（val_loss 持平略差）——
-  本实验指标是 val_loss，两者冲突时服从指标。acc/loss 分化再次出现（同 exp001），提示
-  最终模型选择若以 acc 为目标，最优点会不同
-- 登记：`exp008`，tags `[kernel_sizes, architecture]`，parent `exp005`
-
-## 循环总结
-
-8 次实验（exp001–exp008），2 keep / 6 discard。val_loss：0.3043 → **0.0909**（-70%）。
-有效轴：weight_decay（贡献 -0.198）≫ lr（-0.015）。
-无效轴：dropout（单独）、wd≥3e-3、lr≤1e-4（趋平）、emb_dim 128（过拟合）、bigram 通道（loss 不变）。
-
-
-
-
-
-
-
-
+- tuning-playbook：ED-1 三分类、curve_diagnosis（基线/各 keep 实验）、AN-1/AN-2 意识
+  （wd/lr 轴不贴边）、AD-1（复跑刻画方差）、AD-4/AD-5、EN-6（口径纪律）。
+- review-experiment：每次实验后 submit（9 条），规划前查历史。
+- fast-dl-training：**未调用**——本轮无吞吐类改动，所有实验 epochs 稳定在 621-646，
+  无性能回归可追（AD-4 的评估密度权衡做了内联分析：每 epoch 评估开销 ~4% 预算，
+  换取曲线诊断能力，保留）。

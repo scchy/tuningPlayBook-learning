@@ -8,7 +8,7 @@
 
 | 臂 | 技能 | 结果 | 产物 |
 |---|---|---|---|
-| A | tuning-playbook + fast-dl-training + review-experiment | 0.3043→0.0909（−70%，全程可归因）| `SUMMARY.md` `transcript.md` `snapshots/` `working/` |
+| A | tuning-playbook + fast-dl-training + review-experiment | 0.3043→0.0909（−70%，全程可归因）| `run1/` |
 | B | 无 | 自报 0.0317（集成系统，口径漂移）| `control/` |
 | C | 仅 fast-dl-training | 0.0925→0.0625（机制级归因）| `fastdl/` |
 

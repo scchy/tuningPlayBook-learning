@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 import time
@@ -33,6 +34,8 @@ HIDDEN = {"emb_dim": 64, "n_filters": 50, "kernel_sizes": (3, 4, 5),
           "dropout": 0.0}
 OPTIM = {"optimizer": "adam", "lr": 3e-4, "momentum": 0.9, "beta1": 0.9,
          "weight_decay": 1e-3, "warmup_steps": 0, "clip": 0.0}
+LR_SCHEDULE = "freeze"   # exp007: 满 lr 至 FREEZE_FRAC 后一步置 0（硬冻结在甜点）
+FREEZE_FRAC = 0.18       # 甜点 ep~118/645 ≈ 18.3% 预算，取 0.18 略偏早（陡降段更安全）
 BATCH_SIZE = 32
 
 
@@ -96,6 +99,10 @@ def main():
             if OPTIM["warmup_steps"] > 0:
                 for g in opt.param_groups:
                     g["lr"] = OPTIM["lr"] * min(1.0, steps / OPTIM["warmup_steps"])
+            if LR_SCHEDULE == "freeze":   # exp007: 甜点处瞬时冻结（无退火下降沿）
+                if (time.time() - t0) >= prepare.TIME_BUDGET_SECONDS * FREEZE_FRAC:
+                    for g in opt.param_groups:
+                        g["lr"] = 0.0
             sel = perm[b0:b0 + BATCH_SIZE]
             loss = lossfn(model(Xtr[sel]), ytr[sel])
             opt.zero_grad(set_to_none=True)
