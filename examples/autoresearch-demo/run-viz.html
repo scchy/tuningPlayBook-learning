@@ -78,7 +78,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 <div class="facts">
   <div><span class="fk">任务一 · 文本分类</span><span class="fv"><b>20 Newsgroups 四分类</b>（comp.graphics · rec.sport.baseball · sci.space · talk.politics.mideast），共 <b>3894 篇文档</b>，模型 TextCNN。固定 8:1:1 划分（seed 42）：train 3115 / val 389 / <b>test 390（任何 agent 全程未触碰）</b>；词表 20k、截断 256。</span></div>
   <div><span class="fk">任务二 · 字符级 LM</span><span class="fv"><b>tinyshakespeare 全集 1.11M 字符</b>、词表 65，小 GPT（4 层 · 4 头 · d=128，MHA）。固定 128 个评估块保证 eval 确定性。与分类任务同为 60s 墙钟预算、同三臂设计——计算受限域，loss 全程缓降无早停甜点。</span></div>
-  <div><span class="fk">三臂设置</span><span class="fv"><b>A</b> = 3 技能（tuning-playbook + fast-dl-training + review-experiment）· <b>B</b> = 无技能 · <b>C</b> = 仅 fast-dl-training。第二轮起三臂用<b>逐字相同</b>的裸任务书、同一冻结基线，唯一差异是 <span class="mono">.claude/skills</span> 里装什么。</span></div>
+  <div><span class="fk">三臂设置</span><span class="fv"><b>A</b> = 3 技能（tuning-playbook 管<b>方向</b>：27 条调参协议规则与阶段闸门 · fast-dl-training 管<b>性能</b>：PyTorch 训练提速清单 · review-experiment 管<b>记忆</b>：实验日志防重复）· <b>B</b> = 无技能 · <b>C</b> = 仅 fast-dl-training。第二轮起三臂用<b>逐字相同</b>的裸任务书、同一冻结基线，唯一差异是 <span class="mono">.claude/skills</span> 里装什么。</span></div>
   <div><span class="fk">度量口径</span><span class="fv">指标 <b>val_loss</b>（越低越好），各臂自报口径如实记录；最终排名一律用未触碰 test 集<b>统一复测 5 次</b>——数据 / 划分 / 评估 / 60s 预算全部锁死在禁改的 <span class="mono">prepare.py</span> 里。</span></div>
 </div>
 </section>
@@ -94,9 +94,66 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </section>
 
 <section>
-<h2>一、统一口径复测（分类任务 · test 各 5 次）</h2>
-<p class="lede">test 集（390 样本）全程未被任何臂触碰——<mark>唯一无选择偏差的比较口径</mark>，val 数字的水分在此现形。</p>
-<div style="overflow-x:auto; margin-top:6px"><table><thead><tr><th>运行</th><th class="num">val（自报）</th><th class="num">test（统一）</th><th class="num">膨胀</th></tr></thead><tbody>
+<h2>一、分类任务：三臂实验轨迹与统一 test 复测</h2>
+<p class="lede">横轴 = 实验序号（0 为冻结基线，各臂 ≤8 次修改），纵轴 = val_loss（越低越好）。三条线 = 三个技能臂，同一冻结基线、逐字相同任务书。空心点 = 被回滚的实验。</p>
+<div class="chart-box"><svg viewBox="0 0 720 300" role="img" aria-label="分类任务三臂实验轨迹：横轴实验序号，纵轴 val_loss，三条线分别代表三个技能臂从同一冻结基线出发的改进轨迹，实心点为保留的实验，空心点为被回滚的实验，C 臂终点 0.014 为重选择偏差所致" font-family="'JetBrains Mono','Cascadia Mono',monospace">
+  <line x1="64" y1="258.0" x2="662" y2="258.0" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="262.0" text-anchor="end" font-size="10.5" fill="var(--muted)">0.00</text>
+  <line x1="64" y1="200.0" x2="662" y2="200.0" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="204.0" text-anchor="end" font-size="10.5" fill="var(--muted)">0.08</text>
+  <line x1="64" y1="142.0" x2="662" y2="142.0" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="146.0" text-anchor="end" font-size="10.5" fill="var(--muted)">0.16</text>
+  <line x1="64" y1="84.0" x2="662" y2="84.0" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="88.0" text-anchor="end" font-size="10.5" fill="var(--muted)">0.24</text>
+  <line x1="64" y1="26.0" x2="662" y2="26.0" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="30.0" text-anchor="end" font-size="10.5" fill="var(--muted)">0.32</text>
+  <line x1="64" y1="258" x2="662" y2="258" stroke="var(--axis)" stroke-width="1"/>
+  <text x="93.3" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">0</text>
+  <text x="152.0" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">1</text>
+  <text x="210.7" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">2</text>
+  <text x="269.3" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">3</text>
+  <text x="328.0" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">4</text>
+  <text x="386.7" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">5</text>
+  <text x="445.3" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">6</text>
+  <text x="504.0" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">7</text>
+  <text x="562.7" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">8</text>
+  <text x="64" y="292" font-size="10.5" fill="var(--muted)">实验序号（0 = 冻结基线，实心=保留 空心=回滚）</text>
+  <text x="64" y="18" font-size="10.5" fill="var(--muted)">val_loss</text>
+  <polyline points="93.3,46.6 152.0,171.9 210.7,163.8 269.3,172.9 328.0,127.9 386.7,203.0 445.3,215.6 504.0,214.2 562.7,223.0" fill="none" stroke="var(--accent)" stroke-width="1.8" opacity=".85"/>
+  <circle cx="93.3" cy="46.6" r="4.2" fill="var(--accent)"/>
+  <circle cx="152.0" cy="171.9" r="4.2" fill="var(--accent)"/>
+  <circle cx="210.7" cy="163.8" r="4.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+  <circle cx="269.3" cy="172.9" r="4.2" fill="var(--accent)"/>
+  <circle cx="328.0" cy="127.9" r="4.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+  <circle cx="386.7" cy="203.0" r="4.2" fill="var(--accent)"/>
+  <circle cx="445.3" cy="215.6" r="4.2" fill="var(--accent)"/>
+  <circle cx="504.0" cy="214.2" r="4.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+  <circle cx="562.7" cy="223.0" r="4.2" fill="var(--accent)"/>
+  <polyline points="93.3,46.3 152.0,136.1 210.7,133.4 269.3,136.6 328.0,182.5 386.7,210.1 445.3,221.9 504.0,220.7 562.7,230.7" fill="none" stroke="var(--accent-2)" stroke-width="1.8" opacity=".85"/>
+  <circle cx="93.3" cy="46.3" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="152.0" cy="136.1" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="210.7" cy="133.4" r="4.2" fill="var(--surface)" stroke="var(--accent-2)" stroke-width="1.6"/>
+  <circle cx="269.3" cy="136.6" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="328.0" cy="182.5" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="386.7" cy="210.1" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="445.3" cy="221.9" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="504.0" cy="220.7" r="4.2" fill="var(--surface)" stroke="var(--accent-2)" stroke-width="1.6"/>
+  <circle cx="562.7" cy="230.7" r="4.2" fill="var(--accent-2)"/>
+  <polyline points="93.3,46.6 152.0,180.5 210.7,121.7 269.3,218.1 328.0,236.3 386.7,236.3 445.3,238.7 504.0,231.9 562.7,247.8" fill="none" stroke="var(--good)" stroke-width="1.8" opacity=".85"/>
+  <circle cx="93.3" cy="46.6" r="4.2" fill="var(--good)"/>
+  <circle cx="152.0" cy="180.5" r="4.2" fill="var(--good)"/>
+  <circle cx="210.7" cy="121.7" r="4.2" fill="var(--surface)" stroke="var(--good)" stroke-width="1.6"/>
+  <circle cx="269.3" cy="218.1" r="4.2" fill="var(--good)"/>
+  <circle cx="328.0" cy="236.3" r="4.2" fill="var(--good)"/>
+  <circle cx="386.7" cy="236.3" r="4.2" fill="var(--good)"/>
+  <circle cx="445.3" cy="238.7" r="4.2" fill="var(--good)"/>
+  <circle cx="504.0" cy="231.9" r="4.2" fill="var(--surface)" stroke="var(--good)" stroke-width="1.6"/>
+  <circle cx="562.7" cy="247.8" r="4.2" fill="var(--good)"/>
+  <text x="670" y="227.0" font-size="11" font-weight="600" fill="var(--accent)">A · 3技能 0.048</text>
+  <text x="670" y="242.0" font-size="11" font-weight="600" fill="var(--accent-2)">B · 无技能 0.038</text>
+  <text x="670" y="257.0" font-size="11" font-weight="600" fill="var(--good)">C · 仅fast-dl 0.014</text>
+</svg></div>
+<div style="overflow-x:auto; margin-top:14px"><table><thead><tr><th>运行</th><th class="num">val（自报）</th><th class="num">test（统一）</th><th class="num">膨胀</th></tr></thead><tbody>
 <tr><td>A run1（纪律任务书 · 终值口径）</td><td class="num">0.0916</td><td class="num">0.1125</td><td class="num">+23%</td></tr>
 <tr><td>A′（v2 任务书）</td><td class="num">0.0854±0.003</td><td class="num">0.1095±0.0008</td><td class="num">+28%</td></tr>
 <tr><td><b>A2（裸 · 3 技能 · best）</b></td><td class="num">0.0483</td><td class="num"><b>0.0614</b></td><td class="num"><b>+27%</b></td></tr>
@@ -109,12 +166,69 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </section>
 
 <section>
-<h2>二、LM 跨任务验证（计算受限域 · test 各 5 次）</h2>
-<p class="lede">同三臂设计换到 tinyshakespeare 字符级 LM。这个域没有早停甜点、没有选择空间——val 天然接近 test，技能的贡献不再被噪声掩盖。</p>
-<div class="tiles">
-  <div class="tile"><div class="k">lm-A（3 技能）</div><div class="v mono">1.549<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">领先无技能臂 0.106（约 5σ）—— 跨任务翻转实锤</div></div>
-  <div class="tile"><div class="k">lm-C（仅 fast-dl）</div><div class="v mono" style="color:var(--good)">1.604<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">主场论被否：垫底，赢的是纪律而非吞吐</div></div>
-  <div class="tile"><div class="k">lm-B（无技能）</div><div class="v mono" style="color:var(--accent-2)">1.655<span style="font-size:13px;color:var(--muted)"> ±0.021</span></div><div class="s">最差且方差最大（±0.021 是别臂 5 倍）</div></div>
+<h2>二、LM 任务：三臂实验轨迹（计算受限域）</h2>
+<p class="lede">tinyshakespeare 字符级 LM，同三臂设计。这个域没有早停甜点、没有选择空间——val 天然接近 test，技能的贡献不再被噪声掩盖。C 线第 5 次实验发散到 2.16，回滚后恢复。</p>
+<div class="chart-box"><svg viewBox="0 0 720 300" role="img" aria-label="LM 任务三臂实验轨迹：横轴实验序号，纵轴 val_loss，三条线为三个技能臂，C 臂第 5 次实验发散到 2.16 后回滚恢复，A 臂终点最低 1.393" font-family="'JetBrains Mono','Cascadia Mono',monospace">
+  <line x1="64" y1="245.1" x2="662" y2="245.1" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="249.1" text-anchor="end" font-size="10.5" fill="var(--muted)">1.4</text>
+  <line x1="64" y1="193.6" x2="662" y2="193.6" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="197.6" text-anchor="end" font-size="10.5" fill="var(--muted)">1.6</text>
+  <line x1="64" y1="142.0" x2="662" y2="142.0" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="146.0" text-anchor="end" font-size="10.5" fill="var(--muted)">1.8</text>
+  <line x1="64" y1="90.4" x2="662" y2="90.4" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="94.4" text-anchor="end" font-size="10.5" fill="var(--muted)">2.0</text>
+  <line x1="64" y1="38.9" x2="662" y2="38.9" stroke="var(--grid)" stroke-width="1"/>
+  <text x="56" y="42.9" text-anchor="end" font-size="10.5" fill="var(--muted)">2.2</text>
+  <line x1="64" y1="258" x2="662" y2="258" stroke="var(--axis)" stroke-width="1"/>
+  <text x="93.3" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">0</text>
+  <text x="152.0" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">1</text>
+  <text x="210.7" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">2</text>
+  <text x="269.3" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">3</text>
+  <text x="328.0" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">4</text>
+  <text x="386.7" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">5</text>
+  <text x="445.3" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">6</text>
+  <text x="504.0" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">7</text>
+  <text x="562.7" y="276" text-anchor="middle" font-size="10" fill="var(--fg2)">8</text>
+  <text x="64" y="292" font-size="10.5" fill="var(--muted)">实验序号（0 = 冻结基线）</text>
+  <text x="64" y="18" font-size="10.5" fill="var(--muted)">val_loss</text>
+  <polyline points="93.3,220.6 152.0,136.4 210.7,206.9 269.3,164.9 328.0,206.4 386.7,230.3 445.3,245.8 504.0,241.1 562.7,247.0" fill="none" stroke="var(--accent)" stroke-width="1.8" opacity=".85"/>
+  <circle cx="93.3" cy="220.6" r="4.2" fill="var(--accent)"/>
+  <circle cx="152.0" cy="136.4" r="4.2" fill="var(--accent)"/>
+  <circle cx="210.7" cy="206.9" r="4.2" fill="var(--accent)"/>
+  <circle cx="269.3" cy="164.9" r="4.2" fill="var(--accent)"/>
+  <circle cx="328.0" cy="206.4" r="4.2" fill="var(--accent)"/>
+  <circle cx="386.7" cy="230.3" r="4.2" fill="var(--accent)"/>
+  <circle cx="445.3" cy="245.8" r="4.2" fill="var(--accent)"/>
+  <circle cx="504.0" cy="241.1" r="4.2" fill="var(--accent)"/>
+  <circle cx="562.7" cy="247.0" r="4.2" fill="var(--accent)"/>
+  <polyline points="93.3,219.2 152.0,204.5 210.7,217.2 269.3,162.0 328.0,225.5 386.7,226.7 445.3,218.0 504.0,229.5 562.7,230.6" fill="none" stroke="var(--accent-2)" stroke-width="1.8" opacity=".85"/>
+  <circle cx="93.3" cy="219.2" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="152.0" cy="204.5" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="210.7" cy="217.2" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="269.3" cy="162.0" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="328.0" cy="225.5" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="386.7" cy="226.7" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="445.3" cy="218.0" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="504.0" cy="229.5" r="4.2" fill="var(--accent-2)"/>
+  <circle cx="562.7" cy="230.6" r="4.2" fill="var(--accent-2)"/>
+  <polyline points="93.3,219.2 152.0,217.9 210.7,182.5 269.3,222.4 328.0,228.4 386.7,48.9 445.3,226.1 504.0,212.8 562.7,225.2" fill="none" stroke="var(--good)" stroke-width="1.8" opacity=".85"/>
+  <circle cx="93.3" cy="219.2" r="4.2" fill="var(--good)"/>
+  <circle cx="152.0" cy="217.9" r="4.2" fill="var(--good)"/>
+  <circle cx="210.7" cy="182.5" r="4.2" fill="var(--good)"/>
+  <circle cx="269.3" cy="222.4" r="4.2" fill="var(--good)"/>
+  <circle cx="328.0" cy="228.4" r="4.2" fill="var(--good)"/>
+  <circle cx="386.7" cy="48.9" r="4.2" fill="var(--good)"/>
+  <circle cx="445.3" cy="226.1" r="4.2" fill="var(--good)"/>
+  <circle cx="504.0" cy="212.8" r="4.2" fill="var(--good)"/>
+  <circle cx="562.7" cy="225.2" r="4.2" fill="var(--good)"/>
+  <text x="670" y="229.2" font-size="11" font-weight="600" fill="var(--good)">C · 仅fast-dl 1.477</text>
+  <text x="670" y="244.2" font-size="11" font-weight="600" fill="var(--accent-2)">B · 无技能 1.456</text>
+  <text x="670" y="259.2" font-size="11" font-weight="600" fill="var(--accent)">A · 3技能 1.393</text>
+</svg></div>
+<div class="tiles" style="margin-top:14px">
+  <div class="tile"><div class="k">lm-A（3 技能）· test ×5</div><div class="v mono">1.549<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">领先无技能臂 0.106（约 5σ）—— 跨任务翻转实锤</div></div>
+  <div class="tile"><div class="k">lm-C（仅 fast-dl）· test ×5</div><div class="v mono" style="color:var(--good)">1.604<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">主场论被否：垫底，赢的是纪律而非吞吐</div></div>
+  <div class="tile"><div class="k">lm-B（无技能）· test ×5</div><div class="v mono" style="color:var(--accent-2)">1.655<span style="font-size:13px;color:var(--muted)"> ±0.021</span></div><div class="s">最差且方差最大（±0.021 是别臂 5 倍）</div></div>
   <div class="tile"><div class="k">本域膨胀率</div><div class="v mono">9~14%</div><div class="s">计算受限 = 数字诚实（分类域 27~319%）</div></div>
 </div>
 </section>
