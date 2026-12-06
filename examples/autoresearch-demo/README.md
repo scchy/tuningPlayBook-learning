@@ -12,7 +12,7 @@
 | B | 无 | 自报 0.0317（集成系统，口径漂移）| `control/` |
 | C | 仅 fast-dl-training | 0.0925→0.0625（机制级归因）| `fastdl/` |
 
-- 可视化（浏览器本地打开）：`run-viz.html`（三臂指标对比）
+- 可视化（浏览器本地打开）：`run-viz.html`（任务与数据说明 + 核心结论 + 关键图表）
 - 交互流程图：`diagrams/autoresearch-loop.html`（archify 渲染）
 - 复现 A 臂：`bash rerun.sh`（发射新的无头 agent）
 

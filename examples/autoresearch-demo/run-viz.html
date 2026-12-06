@@ -1,9 +1,9 @@
-<title>Autoresearch 运行图</title>
+<title>Autoresearch 消融实验结论</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<!-- 字体走系统栈：Noto Sans SC（CJK）+ 系统等宽；不引外部样式，保证离线/无外网环境渲染一致 -->
 <style>
-/* 设计方案：工程文档气质 —— 蓝(主循环)/橙(对照)双色系，Noto Sans SC 正文 +
-   JetBrains Mono 数据；布局为单栏：流程图 → 指标 → 对照说明。 */
+/* 设计方案：工程文档气质 —— 蓝(A/主)/橙(B)/绿(C) 三臂色系，Noto Sans SC 正文 +
+   JetBrains Mono 数据；结论优先：任务与数据 → 核心结论 → 关键图表。 */
 :root {
   --bg: #f9f9f7; --surface: #fcfcfb; --fg: #0b0b0b; --fg2: #52514e; --muted: #898781;
   --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
@@ -30,12 +30,12 @@
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
-  font-family: "Noto Sans SC", system-ui, sans-serif; font-size: 15px; line-height: 1.65;
+  font-family: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif; font-size: 15px; line-height: 1.65;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 48px; }
-.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.mono { font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; text-wrap: balance; }
 .sub { color: var(--fg2); margin: 0 0 18px; max-width: 70ch; }
 .chip {
@@ -44,15 +44,15 @@ h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; text-wrap: balance; }
   border-radius: 999px; padding: 3px 12px; vertical-align: 2px;
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.dot.live { animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .35; } }
 section { margin-top: 34px; }
 h2 { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
 .lede { color: var(--fg2); font-size: 13.5px; margin: 0 0 14px; max-width: 72ch; }
-.fig-scroll { overflow-x: auto; border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); }
-.fig-scroll svg { display: block; min-width: 880px; width: 100%; height: auto; }
-figure { margin: 0; }
-figcaption { font-size: 12.5px; color: var(--fg2); margin-top: 8px; max-width: 72ch; }
+.facts { border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); padding: 4px 16px; }
+.facts > div { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--grid); }
+.facts > div:last-child { border-bottom: none; }
+.facts .fk { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .04em; padding-top: 2px; }
+.facts .fv { font-size: 13.5px; color: var(--fg2); min-width: 0; }
+.facts .fv b { color: var(--fg); }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .tile { border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); padding: 12px 14px; }
 .tile .k { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
@@ -62,183 +62,41 @@ table { border-collapse: collapse; width: 100%; font-size: 13px; }
 th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; letter-spacing: .04em; }
 th, td { padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
 td.num { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-.verdict { font-weight: 600; white-space: nowrap; }
-.verdict.keep { color: var(--good); }
-.verdict.reject { color: var(--muted); }
-.verdict.bug { color: var(--bad); }
 .chart-box { border: 1px solid var(--ring); border-radius: 10px; background: var(--surface); padding: 14px 10px 6px; position: relative; }
 .chart-box svg { display: block; width: 100%; height: auto; }
-#tip {
-  position: fixed; pointer-events: none; z-index: 30; background: var(--surface);
-  border: 1px solid var(--ring); border-radius: 8px; padding: 7px 10px; font-size: 12.5px;
-  color: var(--fg); box-shadow: 0 4px 14px rgba(0,0,0,.14); max-width: 260px; display: none;
-}
-#tip .t { font-weight: 600; margin-bottom: 2px; }
 mark { background: none; color: var(--accent); font-weight: 600; }
 .note { border-left: 3px solid var(--accent); background: var(--chip-bg); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 13.5px; color: var(--fg2); }
+@media (max-width: 560px) { .facts > div { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 <div class="wrap">
 
-<h1>Autoresearch 运行图 <span class="chip"><span class="dot"></span>两任务 × 13 次 agent 运行 · n=2 复制完成</span></h1>
-<p class="sub">karpathy/autoresearch 式自主调参循环的执行架构：一个 <span class="mono">claude -p</span> 无头 agent，凭人类写好的 <span class="mono">program.md</span> 与 3 个技能，在固定 60 秒墙钟预算下反复修改 <span class="mono">train.py</span>、跑 20 Newsgroups 文本分类、按 val_loss 保留或回滚。任务：TextCNN · 4 类 · 3894 篇 · RTX 4070 Ti。</p>
+<h1>Autoresearch 消融实验结论 <span class="chip"><span class="dot"></span>两任务 × 13 次 agent 运行 · n=2 复制完成</span></h1>
+<p class="sub">karpathy/autoresearch 式实验室：<span class="mono">claude -p</span> 无头 agent 在 60 秒墙钟预算下自主修改 <span class="mono">train.py</span> 调参。本页只放核心结论与关键数据；13 次运行的逐实验过程见 <span class="mono">REPORT.md</span>。</p>
 
 <section>
-<h2>一、循环如何跑</h2>
-<p class="lede">人类层只写规则不碰实验；agent 层独占 <mark>train.py</mark>（唯一可改文件）；<span class="mono">prepare.py</span> 锁死数据、划分、评估口径与 60s 预算保证可比性。</p>
-<div class="fig-scroll">
-<svg viewBox="0 0 1000 848" role="img" aria-label="自主研究循环流程图：人类层提供 program.md、三个技能与锁死的 prepare.py；agent 循环查日志、选单一改动、改 train.py、跑 60 秒、按 val_loss 是否改进 0.002 以上决定保留或回滚，最多 8 次实验后收尾" font-family="'Noto Sans SC',sans-serif">
-  <defs>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
-    </marker>
-    <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-    </marker>
-  </defs>
-  <g fill="none" stroke="currentColor" stroke-width="1.3">
-    <!-- ================= 人类层 ================= -->
-    <rect x="30" y="18" width="940" height="120" rx="10" stroke-dasharray="5 4" stroke="var(--muted)"/>
-    <text x="48" y="42" font-size="12" fill="var(--muted)" letter-spacing="2">人类层（实验开始前就固定）</text>
-    <rect x="60" y="58" width="250" height="62" rx="8"/>
-    <text x="76" y="82" font-size="13.5" font-weight="600" fill="currentColor">program.md</text>
-    <text x="76" y="102" font-size="11.5" fill="var(--fg2)">研究组织代码：循环规则 / 预算 / 门槛</text>
-    <rect x="350" y="58" width="290" height="62" rx="8"/>
-    <text x="366" y="82" font-size="13.5" font-weight="600" fill="currentColor">3 × 技能（.claude/skills/）</text>
-    <text x="366" y="102" font-size="11.5" fill="var(--fg2)">tuning-playbook · fast-dl-training · review-experiment</text>
-    <rect x="680" y="58" width="260" height="62" rx="8" stroke="var(--muted)" stroke-width="1.8"/>
-    <text x="696" y="82" font-size="13.5" font-weight="600" fill="currentColor">prepare.py 🔒禁改</text>
-    <text x="696" y="102" font-size="11.5" fill="var(--fg2)">数据 / 8:1:1 划分 / 评估口径 / 60s 预算</text>
-    <!-- 人类层 -> agent 的三根供给线 -->
-    <line x1="185" y1="120" x2="185" y2="196" marker-end="url(#ar)"/>
-    <text x="120" y="152" font-size="11" fill="var(--fg2)">怎么跑</text>
-    <line x1="495" y1="120" x2="495" y2="196" marker-end="url(#ar)"/>
-    <text x="432" y="152" font-size="11" fill="var(--fg2)">怎么想</text>
-    <line x1="810" y1="120" x2="810" y2="196" marker-end="url(#ar)"/>
-    <text x="748" y="152" font-size="11" fill="var(--fg2)">数据&amp;口径</text>
-
-    <!-- ================= 步骤0 基线 ================= -->
-    <rect x="230" y="200" width="540" height="54" rx="8"/>
-    <text x="250" y="222" font-size="13" font-weight="600" fill="currentColor">步骤 0 · 基线：跑一次 train.py → val_loss → 快照 exp000</text>
-    <text x="250" y="242" font-size="11.5" fill="var(--fg2)">journal submit（review-experiment）登记 metric 与 tags</text>
-
-    <!-- ================= 实验循环 ================= -->
-    <rect x="60" y="292" width="880" height="404" rx="12" stroke-dasharray="7 5"/>
-    <text x="78" y="316" font-size="12" fill="var(--muted)" letter-spacing="2">实验循环 × ≤8（每次 = train.py 的一处修改）</text>
-
-    <rect x="100" y="336" width="230" height="66" rx="8"/>
-    <text x="116" y="360" font-size="13" font-weight="600" fill="currentColor">① 查历史 get_history</text>
-    <text x="116" y="380" font-size="11.5" fill="var(--fg2)">避免重复；找当前最佳 parent</text>
-
-    <rect x="380" y="336" width="250" height="66" rx="8"/>
-    <text x="396" y="360" font-size="13" font-weight="600" fill="currentColor">② 选定单一改动</text>
-    <text x="396" y="380" font-size="11.5" fill="var(--fg2)">tuning-playbook：三分类 / 贴边 / 发散规则</text>
-
-    <rect x="690" y="336" width="220" height="66" rx="8" stroke="var(--accent)" stroke-width="2"/>
-    <text x="706" y="360" font-size="13" font-weight="700" fill="var(--accent)">③ Edit train.py</text>
-    <text x="706" y="380" font-size="11.5" fill="var(--fg2)">唯一可改文件：模型/优化器/超参</text>
-
-    <rect x="690" y="452" width="220" height="66" rx="8"/>
-    <text x="706" y="476" font-size="13" font-weight="600" fill="currentColor">④ 运行 60s 墙钟</text>
-    <text x="706" y="496" font-size="11.5" fill="var(--fg2)">预算耗尽即停 → 末行 JSON</text>
-
-    <rect x="380" y="452" width="250" height="66" rx="8"/>
-    <text x="396" y="476" font-size="13" font-weight="600" fill="currentColor">⑤ 登记 submit_review</text>
-    <text x="396" y="496" font-size="11.5" fill="var(--fg2)">metric + 摘要 + parent_id；bug 则 is_bug</text>
-
-    <!-- 判定菱形 -->
-    <path d="M 250 505 L 330 560 L 250 615 L 170 560 Z"/>
-    <text x="250" y="553" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">val_loss &lt;</text>
-    <text x="250" y="572" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">best − 0.002 ?</text>
-
-    <!-- keep 分支 -->
-    <rect x="356" y="520" width="230" height="80" rx="8" stroke="var(--accent)" stroke-width="1.8"/>
-    <text x="372" y="545" font-size="13" font-weight="700" fill="var(--good)">✓ keep：保留</text>
-    <text x="372" y="566" font-size="11.5" fill="var(--fg2)">快照 snapshots/expNNN_*.py</text>
-    <text x="372" y="584" font-size="11.5" fill="var(--fg2)">成为新的 best baseline</text>
-
-    <!-- discard 分支 -->
-    <rect x="100" y="640" width="0" height="0"/>
-    <text x="96" y="642" font-size="11.5" fill="var(--fg2)"> </text>
-    <rect x="356" y="628" width="230" height="52" rx="8" stroke="var(--muted)"/>
-    <text x="372" y="650" font-size="13" font-weight="700" fill="var(--muted)">✕ discard：回滚</text>
-    <text x="372" y="669" font-size="11.5" fill="var(--fg2)">从最近最佳快照恢复 train.py</text>
-
-    <!-- AGENT_LOG -->
-    <rect x="660" y="628" width="250" height="52" rx="8"/>
-    <text x="676" y="650" font-size="13" font-weight="600" fill="currentColor">⑥ AGENT_LOG.md 追加</text>
-    <text x="676" y="669" font-size="11.5" fill="var(--fg2)">改动 / 预期 / 结果 / 决策 / 规则引用</text>
-
-    <!-- 循环回边 -->
-    <path d="M 800 402 L 800 428 L 800 452" marker-end="url(#arA)"/>
-    <path d="M 330 369 L 380 369" marker-end="url(#ar)"/>
-    <path d="M 630 369 L 690 369" marker-end="url(#ar)"/>
-    <path d="M 800 518 L 800 545 L 610 545 L 586 545" marker-end="url(#arA)"/>
-    <text x="640" y="538" font-size="11" fill="var(--fg2)">keep</text>
-    <path d="M 380 485 L 330 485 L 250 485 L 250 505" marker-end="url(#ar)"/>
-    <path d="M 250 615 L 250 654 L 356 654" marker-end="url(#ar)"/>
-    <text x="278" y="645" font-size="11" fill="var(--fg2)">否</text>
-    <path d="M 505 520 L 505 500 L 505 485 L 505 472 L 505 402" fill="none" marker-end="url(#ar)"/>
-    <path d="M 470 560 L 356 560" marker-end="url(#ar)"/>
-    <text x="422" y="553" font-size="11" fill="var(--fg2)">是</text>
-    <!-- 回到①的循环箭头 -->
-    <path d="M 910 485 C 962 485 962 369 910 369" fill="none" marker-end="url(#ar)"/>
-    <text x="920" y="432" font-size="11" fill="var(--fg2)" transform="rotate(90 936 430)">下一轮</text>
-    <!-- discard 后回到循环 -->
-    <path d="M 586 654 L 620 654 L 620 700 L 500 700 L 215 700 L 215 696 L 215 402" fill="none" stroke="var(--muted)" marker-end="url(#ar)"/>
-    <text x="316" y="714" font-size="11" fill="var(--fg2)">回滚后进入下一轮（≤8 次）</text>
-    <!-- AGENT_LOG -> 循环 -->
-    <path d="M 785 654 L 810 654 L 810 700 L 810 712" fill="none" stroke="var(--muted)"/>
-
-    <!-- ================= 收尾 ================= -->
-    <rect x="230" y="728" width="540" height="64" rx="8"/>
-    <text x="250" y="751" font-size="13" font-weight="600" fill="currentColor">步骤 2 · 收尾：最佳配置复跑 ×2 确认可复现</text>
-    <text x="250" y="771" font-size="11.5" fill="var(--fg2)">写 SUMMARY.md：实验表 / 最佳代码摘录 / get_history / 诚实结论</text>
-    <path d="M 500 696 L 500 728" marker-end="url(#ar)"/>
-    <text x="512" y="716" font-size="11" fill="var(--fg2)">8 次后</text>
-
-    <!-- fast-dl-training 侧挂 -->
-    <path d="M 910 485 L 955 485" stroke="none"/>
-    <text x="735" y="618" font-size="10.5" fill="var(--muted)">性能相关改动 → fast-dl-training 检查清单</text>
-  </g>
-</svg>
+<h2>任务与数据</h2>
+<div class="facts">
+  <div><span class="fk">任务一 · 文本分类</span><span class="fv"><b>20 Newsgroups 四分类</b>（comp.graphics · rec.sport.baseball · sci.space · talk.politics.mideast），共 <b>3894 篇文档</b>，模型 TextCNN。固定 8:1:1 划分（seed 42）：train 3115 / val 389 / <b>test 390（任何 agent 全程未触碰）</b>；词表 20k、截断 256。</span></div>
+  <div><span class="fk">任务二 · 字符级 LM</span><span class="fv"><b>tinyshakespeare 全集 1.11M 字符</b>、词表 65，小 GPT（4 层 · 4 头 · d=128，MHA）。固定 128 个评估块保证 eval 确定性。与分类任务同为 60s 墙钟预算、同三臂设计——计算受限域，loss 全程缓降无早停甜点。</span></div>
+  <div><span class="fk">三臂设置</span><span class="fv"><b>A</b> = 3 技能（tuning-playbook + fast-dl-training + review-experiment）· <b>B</b> = 无技能 · <b>C</b> = 仅 fast-dl-training。第二轮起三臂用<b>逐字相同</b>的裸任务书、同一冻结基线，唯一差异是 <span class="mono">.claude/skills</span> 里装什么。</span></div>
+  <div><span class="fk">度量口径</span><span class="fv">指标 <b>val_loss</b>（越低越好），各臂自报口径如实记录；最终排名一律用未触碰 test 集<b>统一复测 5 次</b>——数据 / 划分 / 评估 / 60s 预算全部锁死在禁改的 <span class="mono">prepare.py</span> 里。</span></div>
 </div>
-<figure>
-<figcaption><b>图 1</b>　主循环执行架构。蓝色高亮是唯一被实验修改的对象（<span class="mono">train.py</span>）与保留路径；人类层的 <span class="mono">prepare.py</span> 锁死数据与评估口径，保证任何改动都在同一 60s 预算、同一划分、同一指标下比较。三个技能各就其位：<span class="mono">review-experiment</span> 管记忆（①⑤），<span class="mono">tuning-playbook</span> 管方向（②），<span class="mono">fast-dl-training</span> 管性能改动。</figcaption>
-</figure>
 </section>
 
 <section>
-<h2>二、第一轮：三臂指标（任务书未拉齐——A 用纪律版，B/C 用裸版）</h2>
-<p class="lede">指标 = 60s 预算结束时的 <span class="mono">val_loss</span>（20 Newsgroups 4 类，越低越好）。保留门槛：比当前最佳低 ≥ 0.002（墙钟截断带来的复跑噪声约 0.001，门槛压得住它）。</p>
-<div class="tiles" id="tiles-row"></div>
-<div class="chart-box" style="margin-top:12px">
-  <svg id="chart" viewBox="0 0 720 300" role="img" aria-label="各实验的 val_loss 散点图，保留的实验为实心蓝点，回滚的为空心灰点，水平线为当前最佳" font-family="'JetBrains Mono',monospace"></svg>
-</div>
-<div style="overflow-x:auto; margin-top:14px">
-<table id="tbl">
-<thead><tr><th>ID</th><th>改动</th><th class="num">val_loss</th><th class="num">判定</th></tr></thead>
-<tbody></tbody>
-</table>
-</div>
-<p class="note" style="margin-top:14px">数据源：<span class="mono">working/ar20ng_textcnn/experiment_journal.jsonl</span>（review-experiment 技能维护）。主循环已完成：<b>9 次实验，2 keep / 6 discard / 0 bug，val_loss 0.3043 → 0.0909（−70%）</b>，最佳 exp005（wd=1e-3 + lr=3e-4，val_acc 0.9692），复跑 ×3 确认噪声地板 ±0.001 &lt; 门槛 0.002。对照版（无技能）运行中，完成后在此并列对比。交互流程图（archify 渲染）：<span class="mono">diagrams/autoresearch-loop.html</span>。</p>
-</section>
-
-<section>
-<h2>三、第二轮：纯净消融（任务书逐字一致，仅技能不同）</h2>
-<p class="lede">修正第一轮的混杂变量：三臂同一冻结基线、逐字相同的裸任务书，唯一差异是 .claude/skills 里装了什么。val 数字出自各臂自报口径。</p>
-<div class="chart-box"><svg id="chart2" viewBox="0 0 720 310" role="img" aria-label="第二轮三臂实验序列图" font-family="'JetBrains Mono',monospace"></svg></div>
-<div style="overflow-x:auto; margin-top:14px"><table id="tbl2"><thead><tr><th>ID</th><th>改动</th><th class="num">val_loss</th><th class="num">判定</th></tr></thead><tbody></tbody></table></div>
-</section>
-<section>
-<h2>四、统一口径复测（test 集，各 5 次）</h2>
-<p class="lede">test 集（390 样本）全程未被任何臂触碰——这是唯一无选择偏差的比较口径。val 数字的水分在此现形。</p>
+<h2>核心结论</h2>
 <div class="tiles">
-  <div class="tile"><div class="k">A′（更新程序 · 纪律型）</div><div class="v mono">0.1095<span style="font-size:13px;color:var(--muted)"> ±0.0008</span></div><div class="s">test 方差全场最小（硬冻结消除了震荡区截断）</div></div>
-  <div class="tile"><div class="k">B 无选择（集成系统）</div><div class="v mono" style="color:var(--accent-2)">0.0467<span style="font-size:13px;color:var(--muted)"> ±0.0041</span></div><div class="s">12 独立成员 + word-dropout + bagging —— 真实优势</div></div>
-  <div class="tile"><div class="k">B 选择扫描的"收益"</div><div class="v mono" style="color:var(--bad)">−1.7%</div><div class="s">val 上 −22%，test 上消失 —— 纯验证集噪声拟合</div></div>
-  <div class="tile"><div class="k">C（4 成员联合训练）</div><div class="v mono" style="color:var(--good)">0.0857<span style="font-size:13px;color:var(--muted)"> ±0.0022</span></div><div class="s">联合训练去相关不足，介于单模型与独立集成之间</div></div>
+  <div class="tile"><div class="k">分类域 · 技能中性</div><div class="v mono">0.059–0.068</div><div class="s">三臂 test 差距在一个标准差量级，n=2 复制后为稳健结论</div></div>
+  <div class="tile"><div class="k">LM 域 · 技能有效</div><div class="v mono" style="color:var(--good)">≈5σ</div><div class="s">3 技能臂 1.549 领先无技能臂 1.655，方差还小 5 倍</div></div>
+  <div class="tile"><div class="k">val 的水分</div><div class="v mono" style="color:var(--bad)">+27→319%</div><div class="s">验证集上选择机制越重，val 越漂亮，test 还债越多</div></div>
+  <div class="tile"><div class="k">人工经验三用法</div><div class="v" style="font-size:16px; line-height:1.5">禁令=负债<br>基建=资产<br>技能=看任务</div><div class="s">纪律任务书代价 2.2–2.4×；可比性契约与统一复测不可替代</div></div>
 </div>
-<div style="overflow-x:auto; margin-top:14px"><table><thead><tr><th>运行</th><th class="num">val（自报）</th><th class="num">test（统一）</th><th class="num">膨胀</th></tr></thead><tbody>
+</section>
+
+<section>
+<h2>一、统一口径复测（分类任务 · test 各 5 次）</h2>
+<p class="lede">test 集（390 样本）全程未被任何臂触碰——<mark>唯一无选择偏差的比较口径</mark>，val 数字的水分在此现形。</p>
+<div style="overflow-x:auto; margin-top:6px"><table><thead><tr><th>运行</th><th class="num">val（自报）</th><th class="num">test（统一）</th><th class="num">膨胀</th></tr></thead><tbody>
 <tr><td>A run1（纪律任务书 · 终值口径）</td><td class="num">0.0916</td><td class="num">0.1125</td><td class="num">+23%</td></tr>
 <tr><td>A′（v2 任务书）</td><td class="num">0.0854±0.003</td><td class="num">0.1095±0.0008</td><td class="num">+28%</td></tr>
 <tr><td><b>A2（裸 · 3 技能 · best）</b></td><td class="num">0.0483</td><td class="num"><b>0.0614</b></td><td class="num"><b>+27%</b></td></tr>
@@ -247,11 +105,12 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 <tr><td>B1 选择后 / 无选择</td><td class="num">0.0292 / 0.0375</td><td class="num">0.0459 / 0.0467</td><td class="num">+57% / +25%</td></tr>
 <tr><td>C1（best 密集选择）</td><td class="num">0.0625±0.001</td><td class="num">0.0857±0.002</td><td class="num">+37%</td></tr>
 </tbody></table></div>
-<p class="note">第二轮排名洗牌：C2 的 val「碾压」（0.0140）在 test 上膨胀 4.2 倍只剩边际优势（0.0587 vs A2 的 0.0614）；<b>挂技能的 A2 拥有裸奔臂中最小的 val-test 落差（+27%）</b>——技能买到的是口径诚实，不是跑分。膨胀率规律：选择机制越重，val 越漂亮，test 还债越多。</p>
+<p class="note">C2 的 val「碾压」（0.0140）在 test 上膨胀 4.2 倍，只剩 0.0027 的边际领先；<b>挂技能的 A2 拥有最小的 val-test 落差（+27%）</b>——技能买到的是口径诚实，不是跑分。</p>
 </section>
+
 <section>
-<h2>五、LM 跨任务验证（计算受限域，test 各 5 次）</h2>
-<p class="lede">tinyshakespeare 字符级 LM，同三臂设计。这个域没有早停甜点、没有选择空间——val 天然接近 test，技能的贡献不再被噪声掩盖。</p>
+<h2>二、LM 跨任务验证（计算受限域 · test 各 5 次）</h2>
+<p class="lede">同三臂设计换到 tinyshakespeare 字符级 LM。这个域没有早停甜点、没有选择空间——val 天然接近 test，技能的贡献不再被噪声掩盖。</p>
 <div class="tiles">
   <div class="tile"><div class="k">lm-A（3 技能）</div><div class="v mono">1.549<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">领先无技能臂 0.106（约 5σ）—— 跨任务翻转实锤</div></div>
   <div class="tile"><div class="k">lm-C（仅 fast-dl）</div><div class="v mono" style="color:var(--good)">1.604<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">主场论被否：垫底，赢的是纪律而非吞吐</div></div>
@@ -259,8 +118,9 @@ mark { background: none; color: var(--accent); font-weight: 600; }
   <div class="tile"><div class="k">本域膨胀率</div><div class="v mono">9~14%</div><div class="s">计算受限 = 数字诚实（分类域 27~319%）</div></div>
 </div>
 </section>
+
 <section>
-<h2>六、n=2 独立复制：离群值坍缩，中性结论坐实</h2>
+<h2>三、n=2 独立复制：离群值坍缩，中性结论坐实</h2>
 <p class="lede">同一实验室、同一冻结基线、同一任务书，三臂各再跑一次完整 agent 运行。第二次运行全部落进 0.0435–0.0484 的主流带（图中灰色竖带）。</p>
 <div class="chart-box"><svg viewBox="0 0 720 240" role="img" aria-label="n=2 复制收敛图：三臂第一次与第二次运行的 val_loss 对比，空心点为第一次运行，实心点为第二次运行，箭头指向第二次；三臂第二次运行全部落入 0.0435 到 0.0484 的灰色主流带，C 臂第一次的 0.0140 远在带外左侧" font-family="'JetBrains Mono',monospace">
   <rect x="568" y="28" width="57" height="182" fill="var(--chip-bg)" stroke="var(--ring)" stroke-dasharray="3 3" rx="3"/>
@@ -293,178 +153,13 @@ mark { background: none; color: var(--accent); font-weight: 600; }
   <text x="643" y="228" font-size="10.5" fill="var(--muted)">0.05</text>
   <text x="700" y="228" text-anchor="end" font-size="10.5" fill="var(--muted)">val_loss</text>
 </svg></div>
-<div class="tiles">
+<div class="tiles" style="margin-top:12px">
   <div class="tile"><div class="k">三臂第二次运行</div><div class="v mono">0.0435–0.0484</div><div class="s">全部落入同一主流带——分类域「技能中性」从猜测升级为稳健结论</div></div>
   <div class="tile"><div class="k">C 的 0.0140</div><div class="v mono" style="color:var(--bad)">未复现</div><div class="s">第二次 0.0435，落回主流带——重选择路线的产物是离群值，不是真实优势</div></div>
   <div class="tile"><div class="k">3 技能臂两次差</div><div class="v mono" style="color:var(--good)">0.0001</div><div class="s">几乎逐位一致</div></div>
   <div class="tile"><div class="k">无技能臂两次差</div><div class="v mono">0.0095</div><div class="s">加 LM 域 5 倍方差——技能的第三个贡献是可复现性</div></div>
 </div>
-<p class="note">结论的稳健性边界：任务书主导、选择偏差规律、杠杆收敛、LM 域技能有效、分类域技能中性——在 n=2 下全部成立。整体实验架构（人类层基建 → 三臂实验室 → 产物反哺）见 <span class="mono">diagrams/ablation-architecture.html</span>。</p>
+<p class="note" style="margin-top:14px">跑分看任务，诚实看口径，稳定是白送的。过程细节：13 次运行逐实验记录与全部分析见 <span class="mono">REPORT.md</span>；执行架构见 <span class="mono">diagrams/autoresearch-loop.html</span>，消融总架构见 <span class="mono">diagrams/ablation-architecture.html</span>。</p>
 </section>
 
-
 </div>
-<div id="tip"></div>
-<script>
-const RUNS2 = [
-  {id:"A2", label:"A2 · 3技能", color:"var(--accent)", data:[
-    {id:"e0", metric:0.291533, keep:true, note:"冻结基线"},
-    {id:"e1", metric:0.118750, keep:true, note:"5变量复合(emb128/f100×k2-5+drop+ls+AdamW+bs128)+best追踪"},
-    {id:"e2", metric:0.129952, keep:false, note:"EMA 滞后拖累 → 回滚"},
-    {id:"e3", metric:0.117416, keep:true, note:"4 成员集成（独立初始化，logits 均值）"},
-    {id:"e4", metric:0.179456, keep:false, note:"label_smoothing 0.1 过强"},
-    {id:"e5", metric:0.075844, keep:true, note:"ls 0.05"},
-    {id:"e6", metric:0.058538, keep:true, note:"ls 0.02"},
-    {id:"e7", metric:0.060352, keep:false, note:"8 成员欠训练 → 回滚 4"},
-    {id:"e8", metric:0.048261, keep:true, note:"ls 0.005 —— 最终（确定性复现）"}]},
-  {id:"B2", label:"B2 · 无技能", color:"var(--accent-2)", data:[
-    {id:"e0", metric:0.2920, keep:true, note:"冻结基线"},
-    {id:"e1", metric:0.1682, keep:true, note:"6变量复合+best-ckpt"},
-    {id:"e2", metric:0.1718, keep:false, note:"3 集成欠训练 → 回滚"},
-    {id:"e3", metric:0.1675, keep:true, note:"EMA 双评估"},
-    {id:"e4", metric:0.1042, keep:true, note:"ls 0.05"},
-    {id:"e5", metric:0.0660, keep:true, note:"ls 0.02"},
-    {id:"e6", metric:0.0498, keep:true, note:"ls 0.01"},
-    {id:"e7", metric:0.0514, keep:false, note:"2 成员顺序集成不敌单成员 → 回滚"},
-    {id:"e8", metric:0.0376, keep:true, note:"ls 0.005 —— 最终"}]},
-  {id:"C2", label:"C2 · 仅fast-dl", color:"var(--good)", data:[
-    {id:"e0", metric:0.29155, keep:true, note:"冻结基线"},
-    {id:"e1", metric:0.10694, keep:true, note:"best-checkpoint 早停"},
-    {id:"e2", metric:0.18806, keep:false, note:"dropout+ls+AdamW 复合过强 → 回滚"},
-    {id:"e3", metric:0.05505, keep:true, note:"轻正则+EMA 双评估"},
-    {id:"e4", metric:0.02987, keep:true, note:"K=6 顺序集成+前缀选择"},
-    {id:"e5", metric:0.02987, keep:true, note:"去 patience（写法保留）"},
-    {id:"e6", metric:0.02665, keep:true, note:"Caruana 贪心集成选择+温度校准"},
-    {id:"e7", metric:0.03597, keep:false, note:"快照循环集成+架构交替 → 回滚"},
-    {id:"e8", metric:0.01402, keep:true, note:"词 dropout 0.15 —— 最终（val，重选择偏差）"}]}
-];
-const RUNS = [
-  {
-    id: "main", label: "A · 主循环（3 技能）", color: "var(--accent)",
-    data: [
-      {id:"exp000", metric:0.304326, keep:true,  note:"基线 TextCNN+Adam(1e-3)，698 epochs，val_acc 0.9589"},
-      {id:"exp001", metric:0.304622, keep:false, note:"dropout 0→0.5：val_loss 持平（+0.0003），未达门槛 → 回滚"},
-      {id:"exp002", metric:0.106369, keep:true,  note:"weight_decay 0→1e-3：−0.198，全部收益的 ~93%；过拟合曲线尾部爬升消失"},
-      {id:"exp003", metric:0.228908, keep:false, note:"wd 1e-3→1e-2：+0.122，过度正则化 → 回滚"},
-      {id:"exp004", metric:0.113315, keep:false, note:"wd 1e-3→3e-3：+0.007；wd 轴四点定界 0/1e-3/3e-3/1e-2 完成（AN-1 不贴边）"},
-      {id:"exp005", metric:0.090947, keep:true,  note:"lr 1e-3→3e-4（wd=1e-3）：−0.015，val_acc 0.9692 —— 最终最佳"},
-      {id:"exp006", metric:0.090221, keep:false, note:"lr 3e-4→1e-4：−0.0007 < 0.002 门槛，噪声级改进不保留"},
-      {id:"exp007", metric:0.122226, keep:false, note:"emb_dim 64→128：+0.031，小数据下更大 embedding 更难过拟合 → 回滚"},
-      {id:"exp008", metric:0.091712, keep:false, note:"kernel_sizes (3,4,5)→(2,3,4,5)：+0.0008，无改进 → 回滚"},
-    ]
-  },
-  {
-    id: "ctl", label: "B · 对照（无技能）", color: "var(--accent-2)",
-    data: [
-      {id:"exp0", metric:0.229593, keep:true,  note:"自定义基线：直接以 wd=1e-2 版本起步（起点漂移，非原始基线 0.3043）"},
-      {id:"exp1", metric:0.049012, keep:true,  note:"7 变量混改（emb256+128×4滤波+双dropout+AdamW分组衰减+bs64）+ 改报最优检查点"},
-      {id:"exp2", metric:0.061325, keep:false, note:"时间基余弦退火：退火把过度自信锁死 → 回滚"},
-      {id:"exp3", metric:0.042454, keep:true,  note:"时间分片集成：60s 切 10 片训 10 个独立 TextCNN，log_softmax 几何平均"},
-      {id:"exp4", metric:0.039029, keep:true,  note:"成员选择 top-M × 温度校准（网格用 prepare.evaluate 实测）"},
-      {id:"exp5", metric:0.036254, keep:true,  note:"K=14 统一结构成员"},
-      {id:"exp6", metric:0.032118, keep:true,  note:"word-dropout 8% + 每成员 bootstrap bagging"},
-      {id:"exp7", metric:0.031918, keep:false, note:"word-dropout→0.12 过强（成员均值恶化），赢在噪声内 → 回滚增强"},
-      {id:"exp8", metric:0.031746, keep:true,  note:"终版确认：exp6 训练配置 + 密集 M×T 扫描 —— 最终 0.0317（acc 0.9923）"},
-    ]
-  },
-  {
-    id: "c", label: "C · 仅 fast-dl-training", color: "var(--good)",
-    data: [
-      {id:"E0", metric:0.092531, keep:true,  note:"起点=A 臂最佳配置（设置瑕疵：train.py 在 A 完成后复制），自报末轮值"},
-      {id:"E1", metric:0.098334, keep:false, note:"退火+EMA+best追踪 harness，但换 AdamW 1e-3/wd1e-4：正则过弱（末值 0.162，best 追踪挽回至 0.098）→ 回滚"},
-      {id:"E2", metric:0.078958, keep:true,  note:"基线配方 + 退火 + EMA + best 追踪：best@ep118，此后缓慢过拟合"},
-      {id:"E3", metric:0.161602, keep:false, note:"4 成员集成但 loss/K：coupled-wd 有效正则 ×4 → 欠拟合（机制级归因）→ 回滚"},
-      {id:"E4", metric:0.062627, keep:true,  note:"K=4 集成修正版（loss 不除 K）+ 常数 LR + EMA + best 追踪"},
-      {id:"E5", metric:0.071106, keep:false, note:"K=3（成员 +33% 训练量）+ 45ms 细粒度评估：集成规模 > 成员质量 → 回滚"},
-      {id:"E6", metric:0.062498, keep:true,  note:"K=4 + 45ms 细粒度评估（25% 预算换 6× best 捕获密度）—— 最终 0.0625，acc 0.982"},
-    ]
-  }
-];
-const fmt = x => x == null ? "—" : x.toFixed(4);
-function bestOf(d){ let b=null; for(const r of d) if(r.metric!=null && (b==null || r.metric<b.metric)) b=r; return b; }
-function activeRuns(){ return RUNS.filter(r => r.data.length); }
-
-function fillTiles(){
-  const rows = activeRuns().map(r => {
-    const best = bestOf(r.data);
-    return `<div class="tile"><div class="k">${r.label}</div>` +
-      `<div class="v mono" style="color:${r.color}">${fmt(best.metric)}</div>` +
-      `<div class="s">${r.data.length} 次实验 · 最佳 ${best.id}</div></div>`;
-  }).join("");
-  document.getElementById("tiles-row").innerHTML = rows;
-  const pending = RUNS.filter(r => r.pending).length;
-  const el = document.getElementById("t-ctl");
-  if (el) el.textContent = pending ? "运行中" : "已完成";
-}
-
-function drawChart(svgId="chart", RS=RUNS){
-  const svg = document.getElementById(svgId), NS = "http://www.w3.org/2000/svg";
-  const W=720, H=310, L=58, R=128, T=26, B=40;
-  svg.innerHTML = "";
-  const runs = RS.filter(r => r.data.length);
-  const all = runs.flatMap(r => r.data.filter(x=>x.metric!=null));
-  if(!all.length) return;
-  const lo = Math.min(...all.map(r=>r.metric)), hi = Math.max(...all.map(r=>r.metric));
-  const pad = Math.max((hi-lo)*0.25, 0.004);
-  const yMin = lo-pad, yMax = hi+pad;
-  const x = (i,n) => L + (i+0.5)*(W-L-R)/Math.max(n, 4);
-  const y = v => T + (yMax-v)/(yMax-yMin)*(H-T-B);
-  const el = (t,a)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); svg.appendChild(e); return e;};
-
-  for(let g=0; g<=4; g++){
-    const v = yMin + (yMax-yMin)*g/4, yy = y(v);
-    el("line",{x1:L,y1:yy,x2:W-R,y2:yy,stroke:"var(--grid)","stroke-width":1});
-    const t=el("text",{x:L-8,y:yy+4,"text-anchor":"end","font-size":11,fill:"var(--muted)"}); t.textContent=v.toFixed(3);
-  }
-  el("line",{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:"var(--axis)","stroke-width":1});
-
-  const tip = document.getElementById("tip");
-  runs.forEach(r=>{
-    const n = r.data.length;
-    const pts = r.data.map((d,i)=>`${x(i,n)},${y(d.metric)}`).join(" ");
-    el("polyline",{points:pts,fill:"none",stroke:r.color,"stroke-width":1.6,opacity:.8});
-    const best = bestOf(r.data), by = y(best.metric);
-    el("line",{x1:L,y1:by,x2:W-R,y2:by,stroke:r.color,"stroke-width":1,"stroke-dasharray":"4 4",opacity:.45});
-    r.data.forEach((d,i)=>{
-      const kept = d.keep;
-      el("circle",{cx:x(i,n),cy:y(d.metric),r:kept?6:5,
-        fill:kept?r.color:"var(--surface)", stroke:kept?r.color:"var(--muted)","stroke-width":1.8});
-      const hit = el("circle",{cx:x(i,n),cy:y(d.metric),r:15,fill:"transparent",style:"cursor:pointer"});
-      const xt=el("text",{x:x(i,n),y:H-B+18,"text-anchor":"middle","font-size":9.5,fill:"var(--fg2)"});
-      xt.textContent=d.id;
-      hit.addEventListener("mousemove",ev=>{
-        tip.style.display="block";
-        tip.innerHTML = "<div class='t' style='color:"+r.color+"'>"+r.label+" · "+d.id+(kept?" ✓ 保留":" ✕ 回滚")+"</div>"+d.note+
-          "<div class='mono' style='margin-top:3px;color:var(--fg2)'>val_loss "+fmt(d.metric)+"</div>";
-        tip.style.left=Math.min(ev.clientX+14, innerWidth-300)+"px";
-        tip.style.top=(ev.clientY+14)+"px";
-      });
-      hit.addEventListener("mouseleave",()=>{ tip.style.display="none"; });
-    });
-    const last = r.data[r.data.length-1];
-    const lt=el("text",{x:W-R+8,y:y(last.metric)+4,"font-size":10.5,fill:r.color});
-    lt.textContent = r.label.replace(" · ", "\u00b7");
-  });
-  const xlab=el("text",{x:L,y:H-8,"font-size":11,fill:"var(--muted)"}); xlab.textContent="实验序列（各臂独立，按提交顺序）";
-  const ylab=el("text",{x:12,y:T+4,"font-size":11,fill:"var(--muted)"}); ylab.textContent="val_loss";
-}
-
-function fillTable(sel="#tbl tbody", RS=RUNS){
-  const tb = document.querySelector(sel); tb.innerHTML="";
-  for(const r of [...RS.filter(x=>x.data.length)].reverse()){
-    const tr=document.createElement("tr");
-    tr.innerHTML = "<td colspan='4' style='color:"+r.color+";font-weight:600'>"+r.label+"</td>";
-    tb.appendChild(tr);
-    for(const d of [...r.data].reverse()){
-      const tr=document.createElement("tr");
-      tr.innerHTML = "<td class='num'>"+d.id+"</td><td style='min-width:0'>"+d.note+"</td>"+
-        "<td class='num'>"+fmt(d.metric)+"</td>"+
-        "<td class='num verdict "+(d.keep?"keep":"reject")+"'>"+(d.keep?"保留":"回滚")+"</td>";
-      tb.appendChild(tr);
-    }
-  }
-}
-fillTiles(); drawChart(); fillTable();
-drawChart('chart2', RUNS2); fillTable('#tbl2 tbody', RUNS2);
-addEventListener("resize", ()=>{ drawChart(); });
-</script>

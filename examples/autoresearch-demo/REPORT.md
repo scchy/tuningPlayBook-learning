@@ -15,7 +15,7 @@
 
 - 交互式流程图（archify 渲染）：[`diagrams/autoresearch-loop.html`](./diagrams/autoresearch-loop.html)
 - 消融实验总架构图（archify 渲染，三区域：人类层基建 / 三臂实验室 / 产物反哺）：[`diagrams/ablation-architecture.html`](./diagrams/ablation-architecture.html)（静态导出 `ablation-architecture-{light,dark}.svg`，源 `ablation-architecture.candidate.json`）
-- 三臂指标可视化：[`run-viz.html`](./run-viz.html)（浏览器本地打开）
+- 结论速览页（任务/数据/核心结论/关键图表）：[`run-viz.html`](./run-viz.html)（浏览器本地打开）
 - 发射方式：`claude -p` 无头 agent，stream-json 全程录制；`rerun.sh` 一键复现
   （**每次从冻结基线 `baseline_train.py` 重置**——多臂可比性的教训）
 
@@ -149,7 +149,7 @@
 
 ```
 examples/autoresearch-demo/
-├── REPORT.md          ← 本报告          ├── run-viz.html       ← 三臂指标可视化
+├── REPORT.md          ← 本报告          ├── run-viz.html       ← 结论速览页
 ├── diagrams/          ← archify 交互流程图
 ├── program.md         ← v2 任务书（两阶段纪律+口径条款）
 ├── prepare.py / train.py（= A′ 最佳 exp007）/ baseline_train.py（冻结起点）
