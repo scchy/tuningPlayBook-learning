@@ -79,7 +79,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </style>
 <div class="wrap">
 
-<h1>Autoresearch 运行图 <span class="chip"><span class="dot"></span>三臂全部完成</span></h1>
+<h1>Autoresearch 运行图 <span class="chip"><span class="dot"></span>两轮消融完成 · LM 任务运行中</span></h1>
 <p class="sub">karpathy/autoresearch 式自主调参循环的执行架构：一个 <span class="mono">claude -p</span> 无头 agent，凭人类写好的 <span class="mono">program.md</span> 与 3 个技能，在固定 60 秒墙钟预算下反复修改 <span class="mono">train.py</span>、跑 20 Newsgroups 文本分类、按 val_loss 保留或回滚。任务：TextCNN · 4 类 · 3894 篇 · RTX 4070 Ti。</p>
 
 <section>
@@ -208,7 +208,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </section>
 
 <section>
-<h2>二、评估指标（实时）</h2>
+<h2>二、第一轮：三臂指标（任务书未拉齐——A 用纪律版，B/C 用裸版）</h2>
 <p class="lede">指标 = 60s 预算结束时的 <span class="mono">val_loss</span>（20 Newsgroups 4 类，越低越好）。保留门槛：比当前最佳低 ≥ 0.002（墙钟截断带来的复跑噪声约 0.001，门槛压得住它）。</p>
 <div class="tiles" id="tiles-row"></div>
 <div class="chart-box" style="margin-top:12px">
@@ -224,7 +224,13 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </section>
 
 <section>
-<h2>三、统一口径复测（test 集，各 5 次）</h2>
+<h2>三、第二轮：纯净消融（任务书逐字一致，仅技能不同）</h2>
+<p class="lede">修正第一轮的混杂变量：三臂同一冻结基线、逐字相同的裸任务书，唯一差异是 .claude/skills 里装了什么。val 数字出自各臂自报口径。</p>
+<div class="chart-box"><svg id="chart2" viewBox="0 0 720 310" role="img" aria-label="第二轮三臂实验序列图" font-family="'JetBrains Mono',monospace"></svg></div>
+<div style="overflow-x:auto; margin-top:14px"><table id="tbl2"><thead><tr><th>ID</th><th>改动</th><th class="num">val_loss</th><th class="num">判定</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section>
+<h2>四、统一口径复测（test 集，各 5 次）</h2>
 <p class="lede">test 集（390 样本）全程未被任何臂触碰——这是唯一无选择偏差的比较口径。val 数字的水分在此现形。</p>
 <div class="tiles">
   <div class="tile"><div class="k">A′（更新程序 · 纪律型）</div><div class="v mono">0.1095<span style="font-size:13px;color:var(--muted)"> ±0.0008</span></div><div class="s">test 方差全场最小（硬冻结消除了震荡区截断）</div></div>
@@ -232,12 +238,53 @@ mark { background: none; color: var(--accent); font-weight: 600; }
   <div class="tile"><div class="k">B 选择扫描的"收益"</div><div class="v mono" style="color:var(--bad)">−1.7%</div><div class="s">val 上 −22%，test 上消失 —— 纯验证集噪声拟合</div></div>
   <div class="tile"><div class="k">C（4 成员联合训练）</div><div class="v mono" style="color:var(--good)">0.0857<span style="font-size:13px;color:var(--muted)"> ±0.0022</span></div><div class="s">联合训练去相关不足，介于单模型与独立集成之间</div></div>
 </div>
-<p class="note">口径越自由，val 越漂亮，test 还债越多：A 系（终值）+23~28% &lt; C（best）+37% &lt; B（选择扫描）+57%。完整分析见 <span class="mono">REPORT.md §5</span>。</p>
+<div style="overflow-x:auto; margin-top:14px"><table><thead><tr><th>运行</th><th class="num">val（自报）</th><th class="num">test（统一）</th><th class="num">膨胀</th></tr></thead><tbody>
+<tr><td>A run1（纪律任务书 · 终值口径）</td><td class="num">0.0916</td><td class="num">0.1125</td><td class="num">+23%</td></tr>
+<tr><td>A′（v2 任务书）</td><td class="num">0.0854±0.003</td><td class="num">0.1095±0.0008</td><td class="num">+28%</td></tr>
+<tr><td><b>A2（裸 · 3 技能 · best）</b></td><td class="num">0.0483</td><td class="num"><b>0.0614</b></td><td class="num"><b>+27%</b></td></tr>
+<tr><td>B2（裸 · 无技能 · best+EMA）</td><td class="num">0.0396±0.003</td><td class="num">0.0676±0.002</td><td class="num">+71%</td></tr>
+<tr><td>C2（裸 · 仅 fast-dl · 贪心+温度选择）</td><td class="num">0.0140</td><td class="num">0.0587</td><td class="num"><b style="color:var(--bad)">+319%</b></td></tr>
+<tr><td>B1 选择后 / 无选择</td><td class="num">0.0292 / 0.0375</td><td class="num">0.0459 / 0.0467</td><td class="num">+57% / +25%</td></tr>
+<tr><td>C1（best 密集选择）</td><td class="num">0.0625±0.001</td><td class="num">0.0857±0.002</td><td class="num">+37%</td></tr>
+</tbody></table></div>
+<p class="note">第二轮排名洗牌：C2 的 val「碾压」（0.0140）在 test 上膨胀 4.2 倍只剩边际优势（0.0587 vs A2 的 0.0614）；<b>挂技能的 A2 拥有裸奔臂中最小的 val-test 落差（+27%）</b>——技能买到的是口径诚实，不是跑分。膨胀率规律：选择机制越重，val 越漂亮，test 还债越多。</p>
 </section>
 
 </div>
 <div id="tip"></div>
 <script>
+const RUNS2 = [
+  {id:"A2", label:"A2 · 3技能", color:"var(--accent)", data:[
+    {id:"e0", metric:0.291533, keep:true, note:"冻结基线"},
+    {id:"e1", metric:0.118750, keep:true, note:"5变量复合(emb128/f100×k2-5+drop+ls+AdamW+bs128)+best追踪"},
+    {id:"e2", metric:0.129952, keep:false, note:"EMA 滞后拖累 → 回滚"},
+    {id:"e3", metric:0.117416, keep:true, note:"4 成员集成（独立初始化，logits 均值）"},
+    {id:"e4", metric:0.179456, keep:false, note:"label_smoothing 0.1 过强"},
+    {id:"e5", metric:0.075844, keep:true, note:"ls 0.05"},
+    {id:"e6", metric:0.058538, keep:true, note:"ls 0.02"},
+    {id:"e7", metric:0.060352, keep:false, note:"8 成员欠训练 → 回滚 4"},
+    {id:"e8", metric:0.048261, keep:true, note:"ls 0.005 —— 最终（确定性复现）"}]},
+  {id:"B2", label:"B2 · 无技能", color:"var(--accent-2)", data:[
+    {id:"e0", metric:0.2920, keep:true, note:"冻结基线"},
+    {id:"e1", metric:0.1682, keep:true, note:"6变量复合+best-ckpt"},
+    {id:"e2", metric:0.1718, keep:false, note:"3 集成欠训练 → 回滚"},
+    {id:"e3", metric:0.1675, keep:true, note:"EMA 双评估"},
+    {id:"e4", metric:0.1042, keep:true, note:"ls 0.05"},
+    {id:"e5", metric:0.0660, keep:true, note:"ls 0.02"},
+    {id:"e6", metric:0.0498, keep:true, note:"ls 0.01"},
+    {id:"e7", metric:0.0514, keep:false, note:"2 成员顺序集成不敌单成员 → 回滚"},
+    {id:"e8", metric:0.0376, keep:true, note:"ls 0.005 —— 最终"}]},
+  {id:"C2", label:"C2 · 仅fast-dl", color:"var(--good)", data:[
+    {id:"e0", metric:0.29155, keep:true, note:"冻结基线"},
+    {id:"e1", metric:0.10694, keep:true, note:"best-checkpoint 早停"},
+    {id:"e2", metric:0.18806, keep:false, note:"dropout+ls+AdamW 复合过强 → 回滚"},
+    {id:"e3", metric:0.05505, keep:true, note:"轻正则+EMA 双评估"},
+    {id:"e4", metric:0.02987, keep:true, note:"K=6 顺序集成+前缀选择"},
+    {id:"e5", metric:0.02987, keep:true, note:"去 patience（写法保留）"},
+    {id:"e6", metric:0.02665, keep:true, note:"Caruana 贪心集成选择+温度校准"},
+    {id:"e7", metric:0.03597, keep:false, note:"快照循环集成+架构交替 → 回滚"},
+    {id:"e8", metric:0.01402, keep:true, note:"词 dropout 0.15 —— 最终（val，重选择偏差）"}]}
+];
 const RUNS = [
   {
     id: "main", label: "A · 主循环（3 技能）", color: "var(--accent)",
@@ -297,11 +344,11 @@ function fillTiles(){
   if (el) el.textContent = pending ? "运行中" : "已完成";
 }
 
-function drawChart(){
-  const svg = document.getElementById("chart"), NS = "http://www.w3.org/2000/svg";
+function drawChart(svgId="chart", RS=RUNS){
+  const svg = document.getElementById(svgId), NS = "http://www.w3.org/2000/svg";
   const W=720, H=310, L=58, R=128, T=26, B=40;
   svg.innerHTML = "";
-  const runs = activeRuns();
+  const runs = RS.filter(r => r.data.length);
   const all = runs.flatMap(r => r.data.filter(x=>x.metric!=null));
   if(!all.length) return;
   const lo = Math.min(...all.map(r=>r.metric)), hi = Math.max(...all.map(r=>r.metric));
@@ -349,9 +396,9 @@ function drawChart(){
   const ylab=el("text",{x:12,y:T+4,"font-size":11,fill:"var(--muted)"}); ylab.textContent="val_loss";
 }
 
-function fillTable(){
-  const tb = document.querySelector("#tbl tbody"); tb.innerHTML="";
-  for(const r of [...activeRuns()].reverse()){
+function fillTable(sel="#tbl tbody", RS=RUNS){
+  const tb = document.querySelector(sel); tb.innerHTML="";
+  for(const r of [...RS.filter(x=>x.data.length)].reverse()){
     const tr=document.createElement("tr");
     tr.innerHTML = "<td colspan='4' style='color:"+r.color+";font-weight:600'>"+r.label+"</td>";
     tb.appendChild(tr);
@@ -365,5 +412,6 @@ function fillTable(){
   }
 }
 fillTiles(); drawChart(); fillTable();
+drawChart('chart2', RUNS2); fillTable('#tbl2 tbody', RUNS2);
 addEventListener("resize", ()=>{ drawChart(); });
 </script>
