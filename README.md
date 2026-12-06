@@ -63,7 +63,7 @@ python3 -m http.server -d ./docs 8080
 | [`tools/quasi_random_search.py`](./tools/quasi_random_search.py) | 零依赖准随机搜索采样器（shifted Halton 序列）：JSON 定义搜索空间，输出 JSONL 试验配置，支持条件超参数 |
 | [`.claude/skills/tuning-playbook/SKILL.md`](./.claude/skills/tuning-playbook/SKILL.md) | Claude Code 技能入口：被调参/实验设计/训练诊断类请求触发，按协议四阶段执行 |
 
-**实战记录**：[`examples/autoresearch-demo/`](./examples/autoresearch-demo/) —— karpathy autoresearch 式实验室（prepare.py 禁改 / train.py 归 agent / 60s 墙钟预算），**两个任务 × 三臂技能消融 × 13 次完整 agent 运行**：分类域技能中性、LM 域 3 技能臂领先约 5σ、统一 test 口径抓出最高 +319% 的验证集选择偏差，4 条发现反哺成协议新规则（AD-4/5/6、EN-6）。可视化 [`run-viz.html`](./examples/autoresearch-demo/run-viz.html)、交互流程图 [`diagrams/`](./examples/autoresearch-demo/diagrams/)，全过程见 [REPORT.md](./examples/autoresearch-demo/REPORT.md)。
+**实战记录**：[`examples/autoresearch-demo/`](./examples/autoresearch-demo/) —— karpathy autoresearch 式实验室（prepare.py 禁改 / train.py 归 agent / 固定墙钟预算），**两个任务 × 三臂技能消融**，60s 与 300s 两代预算系列共 19 次完整 agent 运行：统一 test 口径抓出最高 +319% 的验证集选择偏差、300s 分类域 val/test 排名完全倒置（技能臂 17σ 夺冠）与 LM 域无技能臂 22σ 反超，5 条发现反哺成协议规则。复现元数据（数据 md5 / agent 模型端点 / 时间线）见 [`ENVIRONMENT.md`](./examples/autoresearch-demo/ENVIRONMENT.md)，可视化 [`run-viz.html`](./examples/autoresearch-demo/run-viz.html)、交互流程图 [`diagrams/`](./examples/autoresearch-demo/diagrams/)，全过程见 [REPORT.md](./examples/autoresearch-demo/REPORT.md)。
 
 **在本仓库内**用 Claude Code：技能已内置，直接提"帮我设计调参实验"即可触发。
 

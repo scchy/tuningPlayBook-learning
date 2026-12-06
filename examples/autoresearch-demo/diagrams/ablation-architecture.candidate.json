@@ -24,7 +24,7 @@
       "id": "human_prep",
       "type": "security",
       "label": "prepare.py",
-      "sublabel": "禁改：数据/划分/口径/60s"
+      "sublabel": "禁改：数据/划分/口径/预算"
     },
     {
       "id": "launcher",
@@ -54,7 +54,7 @@
       "id": "loop",
       "type": "frontend",
       "label": "keep/discard 循环",
-      "sublabel": "改 train.py → 60s → 保留或回滚 ≤8 次"
+      "sublabel": "改 train.py → 固定预算 → 保留或回滚 ≤8 次"
     },
     {
       "id": "artifacts",

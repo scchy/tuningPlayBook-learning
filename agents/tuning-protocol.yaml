@@ -230,7 +230,7 @@ engineering:
     - id: EN-6
       rule: 报 best-checkpoint 口径时必须双数披露（best 与预算末值同报）；口径一经选定从基线轮贯穿全程，禁止中途切换
       ref: 4.训练过程中的其他经验.md#4.3
-      note: 双数披露与口径贯穿条款为扩展规则，证据来自本仓库 autoresearch 消融实验（B/C 臂的中途口径漂移；选择机制越重 val-test 膨胀越大，+27%→+319%）
+      note: 双数披露与口径贯穿条款为扩展规则，证据来自本仓库 autoresearch 消融实验（B/C 臂的中途口径漂移；选择机制越重 val-test 膨胀越大）。300s 系列补充：近饱和精度下膨胀率的符号本身是选择机制的探测器——无选择机制的臂 test 可优于 val（划分难例主导 val_loss），唯一做选择的臂 val 优于 test（cls300：A −62%/C −24% vs B +26%）
   experiment_tracking:
     - id: EN-4
       rule: 每项 study 记录：名称 / config 链接 / 简述 / 试验数 / 最佳 checkpoint 验证表现 / 复现命令

@@ -275,6 +275,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
   <div class="tile"><div class="k">无技能臂两次差</div><div class="v mono">0.0095</div><div class="s">加 LM 域 5 倍方差——技能的第三个贡献是可复现性</div></div>
 </div>
 <p class="note" style="margin-top:14px">跑分看任务，诚实看口径，稳定是白送的。过程细节：13 次运行逐实验记录与全部分析见 <span class="mono">REPORT.md</span>；执行架构见 <span class="mono">diagrams/autoresearch-loop.html</span>，消融总架构见 <span class="mono">diagrams/ablation-architecture.html</span>。</p>
+<p class="note" style="margin-top:10px; border-left-color:var(--accent-2)">本页数据为 60 秒预算系列。<b>300 秒预算系列</b>（同构实验室，2026-12-07）：分类域 val/test 排名完全倒置、3 技能臂 test 夺冠 ≈17σ；LM 域无技能臂靠时间分片集成反超 ≈22σ——终表见 <span class="mono">cls300/RESULTS.md</span> 与 <span class="mono">lm300/RESULTS.md</span>，环境元数据见 <span class="mono">ENVIRONMENT.md</span>。</p>
 </section>
 
 </div>
