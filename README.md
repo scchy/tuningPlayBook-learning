@@ -59,11 +59,11 @@ python3 -m http.server -d ./docs 8080
 
 | 路径 | 是什么 |
 | --- | --- |
-| [`agents/tuning-protocol.yaml`](./agents/tuning-protocol.yaml) | 知识本体：33 条带 ID 的规则、4 道阶段闸门（setup → design → analysis → adoption）、优化不稳定修复阶梯、Adam 调参预算表 |
+| [`agents/tuning-protocol.yaml`](./agents/tuning-protocol.yaml) | 知识本体：31 条带 ID 的规则（27 条 Playbook 蒸馏 + 4 条消融实验反哺）、4 道阶段闸门（setup → design → analysis → adoption）、优化不稳定修复阶梯、Adam 调参预算表 |
 | [`tools/quasi_random_search.py`](./tools/quasi_random_search.py) | 零依赖准随机搜索采样器（shifted Halton 序列）：JSON 定义搜索空间，输出 JSONL 试验配置，支持条件超参数 |
 | [`.claude/skills/tuning-playbook/SKILL.md`](./.claude/skills/tuning-playbook/SKILL.md) | Claude Code 技能入口：被调参/实验设计/训练诊断类请求触发，按协议四阶段执行 |
 
-**实战记录**：[`examples/autoresearch-demo/`](./examples/autoresearch-demo/) —— 一次真实执行的四阶段循环（含 AN-1 拦下贴边搜索空间、修复阶梯实战、AD-1 拒绝发布噪声级"提升"），`bash examples/autoresearch-demo/rerun.sh` 约 3 分钟一键复现，全过程见 [REPORT.md](./examples/autoresearch-demo/REPORT.md)。
+**实战记录**：[`examples/autoresearch-demo/`](./examples/autoresearch-demo/) —— karpathy autoresearch 式实验室（prepare.py 禁改 / train.py 归 agent / 60s 墙钟预算），**两个任务 × 三臂技能消融 × 13 次完整 agent 运行**：分类域技能中性、LM 域 3 技能臂领先约 5σ、统一 test 口径抓出最高 +319% 的验证集选择偏差，4 条发现反哺成协议新规则（AD-4/5/6、EN-6）。可视化 [`run-viz.html`](./examples/autoresearch-demo/run-viz.html)、交互流程图 [`diagrams/`](./examples/autoresearch-demo/diagrams/)，全过程见 [REPORT.md](./examples/autoresearch-demo/REPORT.md)。
 
 **在本仓库内**用 Claude Code：技能已内置，直接提"帮我设计调参实验"即可触发。
 
@@ -116,7 +116,7 @@ agent 使用协议的约定与验证命令见 [`AGENTS.md`](./AGENTS.md)。
 
 Chinese study notes for the [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook) by Google Research & DeepMind — not a literal translation, but a systematic reorganization with personal annotations (marked with 🤖), a bilingual glossary, and the original figures. Topics covered: starting a new ML project, scientific tuning strategy (scientific / nuisance / fixed hyperparameters), deciding how long to train, and practical engineering tips (profiling, periodic evaluation, checkpointing, batch norm details, multi-host pipelines), plus an FAQ on debugging optimization failures.
 
-**Agent-native**: the methodology is also distilled into a machine-readable protocol (`agents/tuning-protocol.yaml`, 33 IDed rules + phase gates), a zero-dependency shifted-Halton quasi-random search sampler (`tools/quasi_random_search.py`), and a Claude Code skill (`.claude/skills/tuning-playbook/`) — copy the three paths into any research project to drive autoresearch tuning loops. See [AGENTS.md](./AGENTS.md).
+**Agent-native**: the methodology is also distilled into a machine-readable protocol (`agents/tuning-protocol.yaml`, 31 IDed rules — 27 distilled from the playbook + 4 backflowed from our own ablation experiments — plus phase gates), a zero-dependency shifted-Halton quasi-random search sampler (`tools/quasi_random_search.py`), and a Claude Code skill (`.claude/skills/tuning-playbook/`) — copy the three paths into any research project to drive autoresearch tuning loops. See [AGENTS.md](./AGENTS.md).
 
 **[Read online](https://scchy.github.io/tuningPlayBook-learning/) · [Original playbook](https://github.com/google-research/tuning_playbook)**
 

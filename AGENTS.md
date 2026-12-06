@@ -9,10 +9,11 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `agents/tuning-protocol.yaml` | 知识本体：33 条带 ID 规则、4 道阶段闸门、不稳定修复阶梯、Adam 调参预算表 |
+| `agents/tuning-protocol.yaml` | 知识本体：31 条带 ID 规则（27 条 Playbook 蒸馏 + 4 条消融实验反哺）、4 道阶段闸门、不稳定修复阶梯、Adam 调参预算表 |
 | `.claude/skills/tuning-playbook/SKILL.md` | Claude Code 入口：四阶段执行流程 |
 | `tools/quasi_random_search.py` | 零依赖准随机搜索采样器（shifted Halton），生成 JSONL 试验配置 |
-| `examples/autoresearch-demo/` | 端到端实战记录：四阶段完整循环 + 可一键复现的 rerun.sh（先读其 REPORT.md 学习预期输出格式） |
+| `examples/autoresearch-demo/` | 端到端实战记录：三臂技能消融（2 任务 × 13 次 agent 运行）+ 可一键复现的 rerun.sh（先读其 REPORT.md 学习预期输出格式） |
+| `.claude/skills/{fast-dl-training,review-experiment}` | 消融实验引入的另两个技能（训练性能 / 实验日志），与本协议技能组合使用 |
 
 最小复用方式（拷入用户项目根目录，保持相对布局）：
 

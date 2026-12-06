@@ -1,5 +1,10 @@
 # 我把 Google 调参手册做成了 agent 协议，然后被它拦下了四次
 
+> [!WARNING] 已过时（phase 1 归档）
+> 本稿写于旧版 numpy-MLP demo 时期，其引用的 `examples/autoresearch-demo/plots/` 产物已随
+> karpathy 式实验室重构删除。现行文章为 `writing/drafts/mother-draft.md`（两任务 × 三臂消融）。
+> 保留仅供选题参考，数字与产物路径不再核对。
+
 > 适合发 CSDN / 知乎 / 掘金。发布前把链接换成自己的、图用 examples/autoresearch-demo/plots/ 里的。
 > 标签建议：`深度学习` `调参` `AI-Agent` `autoresearch` `机器学习`
 
@@ -9,7 +14,7 @@
 
 我把它读了两遍，整理成中文笔记（[仓库在这](https://github.com/scchy/tuningPlayBook-learning)）。但 2026 年再只发一份"翻译笔记"就没意思了——**agent 时代，知识应该长成 agent 能直接执行的东西**。所以我把整本手册蒸馏成了三件套：
 
-1. `agents/tuning-protocol.yaml` —— 33 条带 ID 的规则 + 4 道阶段闸门（机器可读）
+1. `agents/tuning-protocol.yaml` —— 31 条带 ID 的规则（27 条 Playbook 蒸馏 + 4 条实验反哺）+ 4 道阶段闸门（机器可读）
 2. `tools/quasi_random_search.py` —— 零依赖准随机搜索采样器（手册钦点的探索阶段算法）
 3. `.claude/skills/tuning-playbook/` —— Claude Code 技能入口
 

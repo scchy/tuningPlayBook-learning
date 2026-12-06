@@ -5,7 +5,7 @@
 
 ## 三个技能，全场最差
 
-我干了一件听起来很稳的事：把 Google 的《Deep Learning Tuning Playbook》蒸馏成 33 条带编号的规则，配上一个零依赖的准随机搜索采样器，做成三个 Claude Code 技能，然后照 karpathy 的 autoresearch 路子搭了个实验室——一个无头 agent，60 秒墙钟预算，自主改 `train.py` 调一个文本分类模型，改好了保留，改坏了回滚。
+我干了一件听起来很稳的事：把 Google 的《Deep Learning Tuning Playbook》蒸馏成 27 条带编号的规则，配上一个零依赖的准随机搜索采样器，做成三个 Claude Code 技能，然后照 karpathy 的 autoresearch 路子搭了个实验室——一个无头 agent，60 秒墙钟预算，自主改 `train.py` 调一个文本分类模型，改好了保留，改坏了回滚。
 
 任务不大：20 Newsgroups 四分类，3894 篇文档，TextCNN，一块 4070 Ti。指标是 val_loss。
 

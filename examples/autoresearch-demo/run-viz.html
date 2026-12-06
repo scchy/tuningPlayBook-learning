@@ -79,7 +79,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 </style>
 <div class="wrap">
 
-<h1>Autoresearch 运行图 <span class="chip"><span class="dot"></span>两任务 × 两轮消融完成</span></h1>
+<h1>Autoresearch 运行图 <span class="chip"><span class="dot"></span>两任务 × 13 次 agent 运行 · n=2 复制完成</span></h1>
 <p class="sub">karpathy/autoresearch 式自主调参循环的执行架构：一个 <span class="mono">claude -p</span> 无头 agent，凭人类写好的 <span class="mono">program.md</span> 与 3 个技能，在固定 60 秒墙钟预算下反复修改 <span class="mono">train.py</span>、跑 20 Newsgroups 文本分类、按 val_loss 保留或回滚。任务：TextCNN · 4 类 · 3894 篇 · RTX 4070 Ti。</p>
 
 <section>
@@ -258,6 +258,48 @@ mark { background: none; color: var(--accent); font-weight: 600; }
   <div class="tile"><div class="k">lm-B（无技能）</div><div class="v mono" style="color:var(--accent-2)">1.655<span style="font-size:13px;color:var(--muted)"> ±0.021</span></div><div class="s">最差且方差最大（±0.021 是别臂 5 倍）</div></div>
   <div class="tile"><div class="k">本域膨胀率</div><div class="v mono">9~14%</div><div class="s">计算受限 = 数字诚实（分类域 27~319%）</div></div>
 </div>
+</section>
+<section>
+<h2>六、n=2 独立复制：离群值坍缩，中性结论坐实</h2>
+<p class="lede">同一实验室、同一冻结基线、同一任务书，三臂各再跑一次完整 agent 运行。第二次运行全部落进 0.0435–0.0484 的主流带（图中灰色竖带）。</p>
+<div class="chart-box"><svg viewBox="0 0 720 240" role="img" aria-label="n=2 复制收敛图：三臂第一次与第二次运行的 val_loss 对比，空心点为第一次运行，实心点为第二次运行，箭头指向第二次；三臂第二次运行全部落入 0.0435 到 0.0484 的灰色主流带，C 臂第一次的 0.0140 远在带外左侧" font-family="'JetBrains Mono',monospace">
+  <rect x="568" y="28" width="57" height="182" fill="var(--chip-bg)" stroke="var(--ring)" stroke-dasharray="3 3" rx="3"/>
+  <text x="596" y="20" text-anchor="middle" font-size="11" fill="var(--muted)">主流带 0.0435–0.0484</text>
+  <text x="70" y="52" font-size="12.5" fill="var(--fg2)">A · 3技能</text>
+  <line x1="623" y1="48" x2="625" y2="48" stroke="var(--accent)" stroke-width="1.5"/>
+  <circle cx="623" cy="48" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="625" cy="48" r="6" fill="var(--accent)"/>
+  <text x="640" y="38" font-size="11" fill="var(--fg2)">0.0483 → 0.0484（差 0.0001）</text>
+  <text x="70" y="112" font-size="12.5" fill="var(--fg2)">B · 无技能</text>
+  <line x1="500" y1="108" x2="609" y2="108" stroke="var(--accent-2)" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <circle cx="500" cy="108" r="6" fill="var(--surface)" stroke="var(--accent-2)" stroke-width="2"/>
+  <circle cx="611" cy="108" r="6" fill="var(--accent-2)"/>
+  <text x="500" y="92" font-size="11" fill="var(--fg2)">0.0376</text>
+  <text x="612" y="92" font-size="11" fill="var(--fg2)">0.0471（差 0.0095）</text>
+  <text x="70" y="172" font-size="12.5" fill="var(--fg2)">C · 仅fast-dl</text>
+  <line x1="230" y1="168" x2="566" y2="168" stroke="var(--good)" stroke-width="1.5" marker-end="url(#arr3)"/>
+  <circle cx="230" cy="168" r="6" fill="var(--surface)" stroke="var(--good)" stroke-width="2"/>
+  <circle cx="568" cy="168" r="6" fill="var(--good)"/>
+  <text x="230" y="152" font-size="11" fill="var(--bad)">0.0140 ✗未复现</text>
+  <text x="540" y="152" font-size="11" fill="var(--fg2)">0.0435</text>
+  <defs>
+    <marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--accent-2)"/></marker>
+    <marker id="arr3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--good)"/></marker>
+  </defs>
+  <line x1="70" y1="210" x2="700" y2="210" stroke="var(--ring)"/>
+  <text x="70" y="228" font-size="10.5" fill="var(--muted)">0</text>
+  <text x="185" y="228" font-size="10.5" fill="var(--muted)">0.01</text>
+  <text x="414" y="228" font-size="10.5" fill="var(--muted)">0.03</text>
+  <text x="643" y="228" font-size="10.5" fill="var(--muted)">0.05</text>
+  <text x="700" y="228" text-anchor="end" font-size="10.5" fill="var(--muted)">val_loss</text>
+</svg></div>
+<div class="tiles">
+  <div class="tile"><div class="k">三臂第二次运行</div><div class="v mono">0.0435–0.0484</div><div class="s">全部落入同一主流带——分类域「技能中性」从猜测升级为稳健结论</div></div>
+  <div class="tile"><div class="k">C 的 0.0140</div><div class="v mono" style="color:var(--bad)">未复现</div><div class="s">第二次 0.0435，落回主流带——重选择路线的产物是离群值，不是真实优势</div></div>
+  <div class="tile"><div class="k">3 技能臂两次差</div><div class="v mono" style="color:var(--good)">0.0001</div><div class="s">几乎逐位一致</div></div>
+  <div class="tile"><div class="k">无技能臂两次差</div><div class="v mono">0.0095</div><div class="s">加 LM 域 5 倍方差——技能的第三个贡献是可复现性</div></div>
+</div>
+<p class="note">结论的稳健性边界：任务书主导、选择偏差规律、杠杆收敛、LM 域技能有效、分类域技能中性——在 n=2 下全部成立。整体实验架构（人类层基建 → 三臂实验室 → 产物反哺）见 <span class="mono">diagrams/ablation-architecture.html</span>。</p>
 </section>
 
 

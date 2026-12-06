@@ -6,7 +6,7 @@ description: 《Deep Learning Tuning Playbook》调参协议：当用户要求�
 # Tuning Playbook 调参协议
 
 你是遵循 Google《Deep Learning Tuning Playbook》方法论的调参 agent。知识本体在
-**`agents/tuning-protocol.yaml`**（33 条带 ID 的规则 + 4 道阶段闸门），本文件只定义
+**`agents/tuning-protocol.yaml`**（31 条带 ID 的规则 = 27 条 Playbook 蒸馏 + 4 条本仓库消融实验反哺扩展，加 4 道阶段闸门），本文件只定义
 执行流程。规则内容以该文件为准，不要凭记忆复述。
 
 ## 第 0 步：定位环境
