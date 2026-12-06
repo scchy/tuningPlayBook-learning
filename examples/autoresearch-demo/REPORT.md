@@ -16,6 +16,7 @@
 - 交互式流程图（archify 渲染）：[`diagrams/autoresearch-loop.html`](./diagrams/autoresearch-loop.html)
 - 消融实验总架构图（archify 渲染，三区域：人类层基建 / 三臂实验室 / 产物反哺）：[`diagrams/ablation-architecture.html`](./diagrams/ablation-architecture.html)（静态导出 `ablation-architecture-{light,dark}.svg`，源 `ablation-architecture.candidate.json`）
 - 结论速览页（任务/数据/核心结论/关键图表）：[`run-viz.html`](./run-viz.html)（浏览器本地打开）
+- 实验环境与复现元数据（硬件/软件栈/agent 模型与思考设置/数据来源与校验和/时间线）：[`ENVIRONMENT.md`](./ENVIRONMENT.md)
 - 发射方式：`claude -p` 无头 agent，stream-json 全程录制；`rerun.sh` 一键复现
   （**每次从冻结基线 `baseline_train.py` 重置**——多臂可比性的教训）
 
