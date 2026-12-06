@@ -86,11 +86,12 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 <section>
 <h2>核心结论</h2>
 <div class="tiles">
-  <div class="tile"><div class="k">分类域 · 技能中性</div><div class="v mono">0.059–0.068</div><div class="s">三臂 test 差距在一个标准差量级，n=2 复制后为稳健结论</div></div>
-  <div class="tile"><div class="k">LM 域 · 技能有效</div><div class="v mono" style="color:var(--good)">≈5σ</div><div class="s">3 技能臂 1.549 领先无技能臂 1.655，方差还小 5 倍</div></div>
+  <div class="tile"><div class="k">分类域 · 技能中性（过拟合主导）</div><div class="v mono">0.059–0.068</div><div class="s">60s 跑 ~650 epochs、算力充裕，赢分杠杆一目了然——agent 自带方法论就够，技能边际价值 ≈ 0</div></div>
+  <div class="tile"><div class="k">LM 域 · 技能有效（计算受限）</div><div class="v mono" style="color:var(--good)">≈5σ</div><div class="s">60s 仅数千步、需逐步归因（bf16 有损即退回 fp32 单独验证）——技能的纪律行为在这里兑现</div></div>
   <div class="tile"><div class="k">val 的水分</div><div class="v mono" style="color:var(--bad)">+27→319%</div><div class="s">验证集上选择机制越重，val 越漂亮，test 还债越多</div></div>
   <div class="tile"><div class="k">人工经验三用法</div><div class="v" style="font-size:16px; line-height:1.5">禁令=负债<br>基建=资产<br>技能=看任务</div><div class="s">纪律任务书代价 2.2–2.4×；可比性契约与统一复测不可替代</div></div>
 </div>
+<p class="note" style="margin-top:14px">前两张卡结论相反，这不是矛盾，是本实验最硬的发现：同一套技能，两个域两种命运。技能是<b>软知识</b>，不是普适加速器——过拟合主导、赢分路径一目了然的分类任务里被模型自带的方法论淹没；计算受限、每步改动都要归因的 LM 任务里直接兑现成 5 个标准差。<b>给技能找匹配的任务，比给技能加规则重要。</b></p>
 </section>
 
 <section>
@@ -167,7 +168,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 
 <section>
 <h2>二、LM 任务：三臂实验轨迹（计算受限域）</h2>
-<p class="lede">tinyshakespeare 字符级 LM，同三臂设计。这个域没有早停甜点、没有选择空间——val 天然接近 test，技能的贡献不再被噪声掩盖。C 线第 5 次实验发散到 2.16，回滚后恢复。</p>
+<p class="lede">tinyshakespeare 字符级 LM，同三臂设计——但这个域的结论与任务一相反。没有早停甜点、没有选择空间，val 天然接近 test；计算受限加上每步都要归因，技能的贡献不再被噪声掩盖。C 线第 5 次实验发散到 2.16，回滚后恢复。</p>
 <div class="chart-box"><svg viewBox="0 0 720 300" role="img" aria-label="LM 任务三臂实验轨迹：横轴实验序号，纵轴 val_loss，三条线为三个技能臂，C 臂第 5 次实验发散到 2.16 后回滚恢复，A 臂终点最低 1.393" font-family="'JetBrains Mono','Cascadia Mono',monospace">
   <line x1="64" y1="245.1" x2="662" y2="245.1" stroke="var(--grid)" stroke-width="1"/>
   <text x="56" y="249.1" text-anchor="end" font-size="10.5" fill="var(--muted)">1.4</text>
