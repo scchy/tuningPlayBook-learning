@@ -253,7 +253,7 @@ mark { background: none; color: var(--accent); font-weight: 600; }
 <h2>五、LM 跨任务验证（计算受限域，test 各 5 次）</h2>
 <p class="lede">tinyshakespeare 字符级 LM，同三臂设计。这个域没有早停甜点、没有选择空间——val 天然接近 test，技能的贡献不再被噪声掩盖。</p>
 <div class="tiles">
-  <div class="tile"><div class="k">lm-A（3 技能）</div><div class="v mono">1.549<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">领先无技能臂 0.106 ≈ 25σ —— 跨任务翻转实锤</div></div>
+  <div class="tile"><div class="k">lm-A（3 技能）</div><div class="v mono">1.549<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">领先无技能臂 0.106（约 5σ）—— 跨任务翻转实锤</div></div>
   <div class="tile"><div class="k">lm-C（仅 fast-dl）</div><div class="v mono" style="color:var(--good)">1.604<span style="font-size:13px;color:var(--muted)"> ±0.004</span></div><div class="s">主场论被否：垫底，赢的是纪律而非吞吐</div></div>
   <div class="tile"><div class="k">lm-B（无技能）</div><div class="v mono" style="color:var(--accent-2)">1.655<span style="font-size:13px;color:var(--muted)"> ±0.021</span></div><div class="s">最差且方差最大（±0.021 是别臂 5 倍）</div></div>
   <div class="tile"><div class="k">本域膨胀率</div><div class="v mono">9~14%</div><div class="s">计算受限 = 数字诚实（分类域 27~319%）</div></div>
