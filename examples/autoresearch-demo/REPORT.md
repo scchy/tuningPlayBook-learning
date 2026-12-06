@@ -14,6 +14,7 @@
 | `program.md` | 研究组织代码（循环规则、门槛、预算） | ✍️ 仅人类 |
 
 - 交互式流程图（archify 渲染）：[`diagrams/autoresearch-loop.html`](./diagrams/autoresearch-loop.html)
+- 消融实验总架构图（archify 渲染，三区域：人类层基建 / 三臂实验室 / 产物反哺）：[`diagrams/ablation-architecture.html`](./diagrams/ablation-architecture.html)（静态导出 `ablation-architecture-{light,dark}.svg`，源 `ablation-architecture.candidate.json`）
 - 三臂指标可视化：[`run-viz.html`](./run-viz.html)（浏览器本地打开）
 - 发射方式：`claude -p` 无头 agent，stream-json 全程录制；`rerun.sh` 一键复现
   （**每次从冻结基线 `baseline_train.py` 重置**——多臂可比性的教训）

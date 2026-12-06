@@ -40,4 +40,6 @@
 全部开源：两个实验室 + 13 次 agent 运行 transcript/快照 + 一键复现 + archify 流程图。
 稳健性：分类域已补 n=2 独立复制——三臂第二次全部落在 0.0435-0.0484，「技能中性」升级为稳健结论；C 臂的 0.0140 确认是选择机制的不可复现离群值。3 技能臂两次运行差 0.0001，逐位复现。
 
+[图 3：消融实验架构图（writing/assets/ablation-architecture.png，可选配此推）]
+
 github.com/scchy/tuningPlayBook-learning

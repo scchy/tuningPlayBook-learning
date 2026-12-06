@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Autoresearch 消融实验架构",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "ablation-architecture.html"
+  },
+  "components": [
+    {
+      "id": "human_base",
+      "type": "external",
+      "label": "baseline_train.py",
+      "sublabel": "冻结起点 · 每臂重置"
+    },
+    {
+      "id": "human_prog",
+      "type": "external",
+      "label": "program.md",
+      "sublabel": "逐字相同的裸任务书"
+    },
+    {
+      "id": "human_prep",
+      "type": "security",
+      "label": "prepare.py",
+      "sublabel": "禁改：数据/划分/口径/60s"
+    },
+    {
+      "id": "launcher",
+      "type": "messagebus",
+      "label": "claude -p 发射器",
+      "sublabel": "无头 agent · 全程录制"
+    },
+    {
+      "id": "armA",
+      "type": "backend",
+      "label": "A 臂 · 3 技能",
+      "sublabel": "playbook+fast-dl+review"
+    },
+    {
+      "id": "armB",
+      "type": "backend",
+      "label": "B 臂 · 0 技能",
+      "sublabel": "空 skills 目录"
+    },
+    {
+      "id": "armC",
+      "type": "backend",
+      "label": "C 臂 · 仅 fast-dl",
+      "sublabel": "唯一变量"
+    },
+    {
+      "id": "loop",
+      "type": "frontend",
+      "label": "keep/discard 循环",
+      "sublabel": "改 train.py → 60s → 保留或回滚 ≤8 次"
+    },
+    {
+      "id": "artifacts",
+      "type": "database",
+      "label": "EXPERIMENTS/SUMMARY",
+      "sublabel": "transcript + 快照"
+    },
+    {
+      "id": "testeval",
+      "type": "security",
+      "label": "统一口径评测",
+      "sublabel": "无人碰过的 test 集 · 各 5 次"
+    },
+    {
+      "id": "protocol",
+      "type": "backend",
+      "label": "tuning-protocol.yaml",
+      "sublabel": "规则反哺 EN-6/AD-4/5/6"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "人类层 · 基建（无人可绕过）",
+      "wraps": [
+        "human_base",
+        "human_prog",
+        "human_prep",
+        "testeval"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "三臂实验室 ×2 任务（分类 / LM）",
+      "wraps": [
+        "armA",
+        "armB",
+        "armC"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "产物与反哺",
+      "wraps": [
+        "artifacts",
+        "protocol"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "human_base",
+      "to": "armA",
+      "label": "重置"
+    },
+    {
+      "id": "c2",
+      "from": "human_base",
+      "to": "armB",
+      "label": "重置"
+    },
+    {
+      "id": "c3",
+      "from": "human_base",
+      "to": "armC",
+      "label": "重置"
+    },
+    {
+      "id": "c4",
+      "from": "human_prog",
+      "to": "armB",
+      "label": "同一规则"
+    },
+    {
+      "id": "c5",
+      "from": "human_prep",
+      "to": "loop",
+      "label": "口径+预算",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c6",
+      "from": "launcher",
+      "to": "armB",
+      "label": "发射"
+    },
+    {
+      "id": "c7",
+      "from": "armA",
+      "to": "loop"
+    },
+    {
+      "id": "c8",
+      "from": "armB",
+      "to": "loop"
+    },
+    {
+      "id": "c9",
+      "from": "armC",
+      "to": "loop"
+    },
+    {
+      "id": "c10",
+      "from": "loop",
+      "to": "artifacts",
+      "label": "终版+记录"
+    },
+    {
+      "id": "c11",
+      "from": "artifacts",
+      "to": "testeval",
+      "label": "终版 ×5",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c12",
+      "from": "testeval",
+      "to": "protocol",
+      "label": "发现反哺",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "纯净消融",
+      "items": [
+        "三臂：逐字相同的裸任务书 + 同一冻结基线",
+        "唯一差异：.claude/skills 目录内容",
+        "两任务：20ng 分类（过拟合域）/ tinyshakespeare LM（计算受限域）"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "统一口径的裁决",
+      "items": [
+        "test 集写在禁改的 prepare.py，agent 全程不可见",
+        "val 自报 0.0140 → test 0.0587（+319% 选择偏差）",
+        "LM 域 3 技能臂领先约 5σ —— 跨任务翻转"
+      ]
+    }
+  ],
+  "layout": {
+    "mode": "auto"
+  }
+}
