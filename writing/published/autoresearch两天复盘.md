@@ -23,14 +23,25 @@
 
 照 karpathy 的 autoresearch 路子搭的实验室：`prepare.py` 锁死数据、划分、评估口径和墙钟预算，agent 唯一能改的是 `train.py`；改好了快照保留，改坏了回滚，最多 8 次实验。人类写的 `program.md` 只有裸的目标、预算和保留底线，三臂逐字相同，唯一差异是 `.claude/skills` 目录里装什么——A 三个技能全挂（调参协议、训练性能、实验日志），B 空目录，C 只放训练性能技能。
 
-【图 0 位置：消融实验架构图（archify 渲染；本地文件 writing/assets/autoresearch-ablation-architecture.png）】
+![消融实验整体架构（archify 渲染）](https://raw.githubusercontent.com/scchy/tuningPlayBook-learning/main/writing/assets/autoresearch-ablation-architecture.png)
+
+*图 0：消融实验架构。数据划分、评测口径、墙钟预算全部锁死在人类层的 prepare.py 里；三臂唯一差异是 .claude/skills；实验产物回流成协议规则（虚线）。*
 
 两个任务，两种极端：
 
 - **分类**：20 Newsgroups 四类，3894 篇文档，TextCNN。300 秒 ≈ ==3400 个 epoch==——5 秒就过拟合的域被推到极端，基线的 val 在第 71 个 epoch 见底 0.1069，之后一路爬到 0.62。
 - **LM**：tinyshakespeare 全集 111 万字符，词表 65，小 GPT。300 秒 ≈ 280 个 epoch，基线 val 在第 70 秒见底 1.4883，末值 1.9561——计算受限的任务在长预算下也翻进了过拟合区。
 
-无头 agent 是 claude CLI 发射的，实际服务模型 glm-5.3。完整的环境元数据——硬件、软件栈、数据校验和、时间线——都在仓库的 `ENVIRONMENT.md` 里，复现实验前先核对。
+**这次实验的基础信息**（复现元数据，完整版见仓库 `ENVIRONMENT.md`）：
+
+| 项 | 值 |
+|---|---|
+| 任务一 · 数据 | 20 Newsgroups 四分类（graphics / baseball / space / mideast），==3894 篇==，sklearn 1.7.2 内置副本；8:1:1 固定划分（seed 42），test 390 篇全程未被 agent 触碰 |
+| 任务二 · 数据 | tinyshakespeare（karpathy char-rnn 原始 input.txt），==1,115,394 字符==、词表 65（md5 `6fb458f1…`）；位置划分 90/5/5 |
+| Agent 运行时 | claude CLI 2.1.330 无头发射；==实际服务模型 glm-5.3==（transcript 消息级记录）；扩展思考开启、默认档 |
+| 硬件 / 软件 | RTX 4070 Ti 12GB（独占，三臂顺序执行）；Python 3.10.9 · PyTorch 2.10.0+cu128 |
+| 协议常量 | 每次训练 300 秒墙钟预算；每臂 ≤8 次实验；最终排名 = 未触碰 test 集统一复测 5 次 |
+| 三臂 | A = tuning-playbook + fast-dl-training + review-experiment；B = 无技能；C = 仅 fast-dl-training |
 
 ## 分类任务：它放弃了验证集冠军，然后赢了测试集
 
@@ -39,7 +50,9 @@ A 臂最有信息量的动作发生在收尾。它的最终配置是 16 个成�
 > [!TIP] 它的判断
 > 实验台账原话：**"val 随剪枝加重单调下降 = 选择膨胀，test 视角 full-16 才是稳健发布"**。它没有发布那个 0.0269，而是带着未剪枝的 16 成员集成进了统一复测——复测兑现了这个判断。
 
-【图 1 位置：val → test 斜率图（三臂交叉；本地文件 writing/assets/val-test-rank-inversion.png）】
+![分类任务 val 到 test 斜率图](https://raw.githubusercontent.com/scchy/tuningPlayBook-learning/main/writing/assets/val-test-rank-inversion.png)
+
+*图 1：统一复测斜率图。A（放弃剪枝）与 C 的 test 好于 val，唯一做选择的 B 反向。*
 
 - A（发布 full-16）：val 0.0793 → test ==0.0298==，全场最佳，对 B 领先 0.0193 ≈ 17σ
 - B：val 0.0390 → test 0.0491，验证集冠军在测试集垫底
@@ -57,7 +70,9 @@ LM 任务的域形态不同：基线在第 70 秒就见底，剩下的 230 秒�
 
 **A（3 技能）**把八个实验名额全花在了单模型的正则轴上：dropout 从 0.15 加到 0.25 把"中途见底陡升"压成"全程缓降"，学习率推到 3e-3，EMA 用一次失败实验证明了权重平均的适用前提，14M 参数的扩容一次就证伪。每一步都干净、可归因——**但它从头到尾没有试集成**。
 
-【图 2 位置：LM 三臂实验轨迹（本地文件 writing/assets/lm-task-three-arm-trajectories.png）】
+![LM 任务三臂实验轨迹](https://raw.githubusercontent.com/scchy/tuningPlayBook-learning/main/writing/assets/lm-task-three-arm-trajectories.png)
+
+*图 2：LM 任务三臂轨迹（各臂自报口径：A/B 末值、C best）。B 线 E2/E3 的 3.85/3.64 是被放弃的扩容尝试。*
 
 C（仅性能技能）走了吞吐加正则的中间路线，声明 best-checkpoint 计分口径，test 1.5924 与 A 的 1.5916 打平。
 
