@@ -23,7 +23,7 @@
 
 照 karpathy 的 autoresearch 路子搭的实验室：`prepare.py` 锁死数据、划分、评估口径和墙钟预算，agent 唯一能改的是 `train.py`；改好了快照保留，改坏了回滚，最多 8 次实验。人类写的 `program.md` 只有裸的目标、预算和保留底线，三臂逐字相同，唯一差异是 `.claude/skills` 目录里装什么——A 三个技能全挂（调参协议、训练性能、实验日志），B 空目录，C 只放训练性能技能。
 
-【图 0 位置：消融实验架构图（archify 渲染；本地文件 writing/assets/ablation-architecture.png）】
+【图 0 位置：消融实验架构图（archify 渲染；本地文件 writing/assets/autoresearch-ablation-architecture.png）】
 
 两个任务，两种极端：
 
@@ -39,7 +39,7 @@ A 臂最有信息量的动作发生在收尾。它的最终配置是 16 个成�
 > [!TIP] 它的判断
 > 实验台账原话：**"val 随剪枝加重单调下降 = 选择膨胀，test 视角 full-16 才是稳健发布"**。它没有发布那个 0.0269，而是带着未剪枝的 16 成员集成进了统一复测——复测兑现了这个判断。
 
-【图 1 位置：val → test 斜率图（三臂交叉；本地文件 writing/assets/x-chart1-rank-inversion.png）】
+【图 1 位置：val → test 斜率图（三臂交叉；本地文件 writing/assets/val-test-rank-inversion.png）】
 
 - A（发布 full-16）：val 0.0793 → test ==0.0298==，全场最佳，对 B 领先 0.0193 ≈ 17σ
 - B：val 0.0390 → test 0.0491，验证集冠军在测试集垫底
@@ -57,7 +57,7 @@ LM 任务的域形态不同：基线在第 70 秒就见底，剩下的 230 秒�
 
 **A（3 技能）**把八个实验名额全花在了单模型的正则轴上：dropout 从 0.15 加到 0.25 把"中途见底陡升"压成"全程缓降"，学习率推到 3e-3，EMA 用一次失败实验证明了权重平均的适用前提，14M 参数的扩容一次就证伪。每一步都干净、可归因——**但它从头到尾没有试集成**。
 
-【图 2 位置：LM 三臂实验轨迹（本地文件 writing/assets/x-chart2-lm300-traj.png）】
+【图 2 位置：LM 三臂实验轨迹（本地文件 writing/assets/lm-task-three-arm-trajectories.png）】
 
 C（仅性能技能）走了吞吐加正则的中间路线，声明 best-checkpoint 计分口径，test 1.5924 与 A 的 1.5916 打平。
 

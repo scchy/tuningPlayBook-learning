@@ -20,7 +20,7 @@
 
 照 karpathy 的 autoresearch 路子搭的实验室：`prepare.py` 锁死数据、划分、评估口径和墙钟预算，agent 唯一能改的是 `train.py`；改好了快照保留，改坏了回滚，最多 8 次实验。人类写的 `program.md` 只有裸的目标、预算和保留底线，三臂逐字相同，唯一差异是 `.claude/skills` 目录里装什么——A 三个技能全挂（调参协议、训练性能、实验日志），B 空目录，C 只放训练性能技能。
 
-![消融实验整体架构（archify 渲染）](../assets/ablation-architecture.png)
+![消融实验整体架构（archify 渲染）](../assets/autoresearch-ablation-architecture.png)
 
 *图 0：消融实验架构。数据划分、评测口径、墙钟预算全部锁死在人类层的 prepare.py 里；三臂唯一差异是 .claude/skills；实验产物回流成协议规则（虚线）。交互版：examples/autoresearch-demo/diagrams/ablation-architecture.html。*
 
