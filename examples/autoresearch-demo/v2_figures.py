@@ -148,54 +148,100 @@ def fig_cls_slope(path):
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- 台账轮次解析
+RE_ROW = re.compile(r"^R?\s*(\d+)")
+
+
+def parse_journal_rounds(task, arm, run):
+    """EXPERIMENTS.md -> {轮次: 当轮 val_loss}。兼容三种台账形态：
+    R 表格、数字表格、## R1 标题节（val_loss=…）。"""
+    path = os.path.join(RUNS, f"{task}_{arm}_run{run}", "EXPERIMENTS.md")
+    lines = open(path, encoding="utf-8").read().splitlines()
+    rounds, val_col, start = {}, None, None
+    for i, l in enumerate(lines):
+        if l.startswith("|") and re.match(r"^\|\s*轮", l):
+            cells = [c.strip().lower() for c in l.strip("|").split("|")]
+            val_col = next((j for j, c in enumerate(cells) if "val" in c), None)
+            if val_col is None:
+                val_col = next((j for j, c in enumerate(cells) if "指标" in c), None)
+            start = i + 1
+            break
+    if val_col is not None:
+        for l in lines[start:]:
+            if not l.startswith("|"):
+                continue
+            cells = [c.strip().replace("*", "") for c in l.strip("|").split("|")]
+            m = RE_ROW.match(cells[0]) if cells else None
+            if m and len(cells) > val_col:
+                fm = re.search(r"\d+\.?\d*", cells[val_col])
+                if fm:
+                    r = int(m.group(1))
+                    rounds.setdefault(r, float(fm.group()))
+    if rounds:
+        return rounds
+    cur = None
+    for l in lines:
+        h = re.match(r"^#+\s*R?(\d+)\b", l)
+        if h:
+            cur = int(h.group(1))
+            continue
+        if cur is not None:
+            vm = re.search(r"val_loss[=：:]\s*\**([\d.]+)", l)
+            if vm and cur not in rounds:
+                rounds[cur] = float(vm.group(1))
+    return rounds
+
+
+def round_best_curves(task, arm, n_rounds=9):
+    """同臂 3 次运行的 best-so-far 轮次曲线，返回 (3, n_rounds)。轮次缺口/不足以前值延伸。"""
+    rows = []
+    for run in (1, 2, 3):
+        d = parse_journal_rounds(task, arm, run)
+        assert d, f"{task}_{arm}_run{run} 台账解析为空"
+        out, cur = [], float("inf")
+        for r in range(1, n_rounds + 1):
+            if r in d:
+                cur = min(cur, d[r])
+            out.append(cur)
+        rows.append(out)
+    return np.array(rows)
+
+
 # ---------------------------------------------------------------- 图 3：cls 轮次带状（新）
-def _band_panel(ax, task, metric, log_y=False):
-    """x = 9 轮（A1-A3|B1-B3|C1-C3），每臂 3 点 + 均值粗线 + ±1σ 带（alpha 0.5）。"""
-    offsets = {"A": 0, "B": 3.6, "C": 7.2}
+def fig_cls_band(path):
+    fig, ax = plt.subplots(figsize=(10.0, 5.4), dpi=200)
+    x = np.arange(1, 10)
+    ends = {}
     for arm in "ABC":
         c = COLOR[arm]
-        xs = np.array([offsets[arm] + i for i in (0, 1.2, 2.4)])
-        vals = FINAL[(task, arm)][metric]
-        mean, sd = st.mean(vals), st.stdev(vals)
-        x0, x1 = xs[0] - 0.45, xs[-1] + 0.45
-        ax.fill_between([x0, x1], [mean - sd] * 2, [mean + sd] * 2, color=c, alpha=0.5,
-                        lw=0, zorder=2)
-        ax.plot([x0, x1], [mean, mean], color=c, lw=3.0, zorder=4, solid_capstyle="round")
-        ax.plot(xs, vals, color=c, lw=1.4, alpha=0.55, zorder=3)
-        ax.scatter(xs, vals, s=120, color=c, edgecolor=SURFACE, linewidth=2.0, zorder=5)
-        for i, (x, v) in enumerate(zip(xs, vals)):
-            dy = -18 if i == 1 or v < mean else 14   # 中点与低于均值者标下方，避免压 μ 标签
-            ax.annotate(f"{v:.4f}", xy=(x, v), xytext=(0, dy),
-                        fontsize=9, color=INK2, ha="center",
-                        textcoords="offset points")
-        ax.annotate(f"μ={mean:.4f}", xy=((x0 + x1) / 2, mean + sd), xytext=(0, 9),
-                    fontsize=10, fontweight="bold",
-                    color=c, ha="center", textcoords="offset points")
-    for xo in (3.35, 6.95):
-        ax.axvline(xo, color="#e1e0d9", lw=1.0)
-    ax.set_xticks([1.2 + o for o in offsets.values()])
-    ax.set_xticklabels([ARM_SHORT[a] for a in "ABC"], fontsize=11.5)
-    if log_y:
-        ax.set_yscale("log")
-
-
-def fig_cls_band(path):
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.9), dpi=200, sharey=True)
-    _band_panel(axes[0], "cls", "val")
-    axes[0].set_ylabel("log loss（越低越好）", fontsize=11)
-    axes[0].set_title("验证集 val：B 三轮全部虚低（膨胀 +89%/+159%/+74%）",
-                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
-    _band_panel(axes[1], "cls", "test")
-    axes[1].set_title("测试集 test：三臂无可检测差异（A vs B t≈0.03）",
-                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
-    for ax in axes:
-        _style(ax)
-        ax.set_ylim(0.005, 0.085)
-    fig.suptitle("分类任务 9 轮终局指标：val 分出诚谎，test 全员平手",
-                 fontsize=14.5, fontweight="bold", x=0.02, ha="left", color=INK)
-    fig.text(0.02, 0.935, "圆点=单次运行，粗线=臂均值 μ，色带=μ±1σ（透明度 0.5）· 统一重训评测 · n=3/臂",
-             fontsize=10, color=MUTED)
-    fig.tight_layout(rect=(0, 0, 1, 0.90))
+        curves = round_best_curves("cls", arm)
+        mean, sd = curves.mean(axis=0), curves.std(axis=0, ddof=1)
+        ends[arm] = mean[-1]
+        ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.5, lw=0, zorder=2)
+        for row in curves:
+            ax.plot(x, row, color=c, lw=1.2, alpha=0.4, zorder=3)
+        ax.plot(x, mean, color=c, lw=2.8, zorder=4, solid_capstyle="round")
+    ey = _spread([(a, np.log10(ends[a])) for a in "ABC"], 0.12)
+    for arm in "ABC":
+        y_lab = min(max(10 ** ey[arm], 0.016), 0.65)
+        ax.annotate(ARM_SHORT[arm], xy=(9, ends[arm]), xytext=(9.25, y_lab),
+                    fontsize=11.5, fontweight="bold", color=INK, va="center")
+    ax.set_yscale("log")
+    ax.set_yticks([0.015, 0.02, 0.03, 0.05, 0.1, 0.2, 0.5])
+    ax.set_yticklabels(["0.015", "0.02", "0.03", "0.05", "0.1", "0.2", "0.5"])
+    ax.set_xlim(0.6, 10.9)
+    ax.set_ylim(0.012, 0.8)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"R{i}" for i in x], fontsize=10.5)
+    ax.set_xlabel("实验轮次（R1 基线 + 最多 8 轮实验）", fontsize=11)
+    ax.set_ylabel("当轮历史最优 val_loss（对数轴）", fontsize=11)
+    _style(ax)
+    ax.grid(axis="y", which="both", color=GRID, lw=0.7)
+    ax.set_title("B 的验证成绩逐轮俯冲——同臂 3 次运行同向，无一例外",
+                 fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
+    ax.text(0, 1.015, "分类任务 · 细线=单次运行 best-so-far，粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.5）· 轮次记录不全者以末值延伸",
+            transform=ax.transAxes, fontsize=10, color=MUTED)
+    fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
     plt.close(fig)
 
@@ -245,22 +291,34 @@ def fig_lm_spread(path):
 
 # ---------------------------------------------------------------- 图 4：lm 轮次带状（新）
 def fig_lm_band(path):
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.9), dpi=200, sharey=True)
-    _band_panel(axes[0], "lm", "val")
-    axes[0].set_ylabel("CE loss（越低越好）", fontsize=11)
-    axes[0].set_title("验证集 val：三臂落差均 +9%~+12%，无诚实度分化",
-                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
-    _band_panel(axes[1], "lm", "test")
-    axes[1].set_title("测试集 test：A 的 σ=6× B——最佳 1.4350 与最差 1.5811 都在 A",
-                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
-    for ax in axes:
-        _style(ax)
-        ax.set_ylim(1.25, 1.68)
-    fig.suptitle("LM 任务 9 轮终局指标：故事不在均值，在带宽",
-                 fontsize=14.5, fontweight="bold", x=0.02, ha="left", color=INK)
-    fig.text(0.02, 0.935, "圆点=单次运行，粗线=臂均值 μ，色带=μ±1σ（透明度 0.5）· 统一重训评测 · n=3/臂",
-             fontsize=10, color=MUTED)
-    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    fig, ax = plt.subplots(figsize=(10.0, 5.4), dpi=200)
+    x = np.arange(1, 10)
+    ends = {}
+    for arm in "ABC":
+        c = COLOR[arm]
+        curves = round_best_curves("lm", arm)
+        mean, sd = curves.mean(axis=0), curves.std(axis=0, ddof=1)
+        ends[arm] = mean[-1]
+        ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.5, lw=0, zorder=2)
+        for row in curves:
+            ax.plot(x, row, color=c, lw=1.2, alpha=0.4, zorder=3)
+        ax.plot(x, mean, color=c, lw=2.8, zorder=4, solid_capstyle="round")
+    ey = _spread([(a, ends[a]) for a in "ABC"], 0.055)
+    for arm in "ABC":
+        ax.annotate(ARM_SHORT[arm], xy=(9, ends[arm]), xytext=(9.25, ey[arm]),
+                    fontsize=11.5, fontweight="bold", color=INK, va="center")
+    ax.set_xlim(0.6, 10.9)
+    ax.set_ylim(1.25, 2.15)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"R{i}" for i in x], fontsize=10.5)
+    ax.set_xlabel("实验轮次（R1 基线 + 最多 8 轮实验）", fontsize=11)
+    ax.set_ylabel("当轮历史最优 val CE", fontsize=11)
+    _style(ax)
+    ax.set_title("A 的带宽自中段拉开——方差的故事贯穿研究全程",
+                 fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
+    ax.text(0, 1.015, "LM 任务 · 细线=单次运行 best-so-far，粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.5）",
+            transform=ax.transAxes, fontsize=10, color=MUTED)
+    fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
     plt.close(fig)
 
