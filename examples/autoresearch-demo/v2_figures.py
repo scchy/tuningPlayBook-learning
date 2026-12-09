@@ -218,7 +218,7 @@ def fig_cls_band(path):
         mean, sd = curves.mean(axis=0), curves.std(axis=0, ddof=1)
         ends[arm] = mean[-1]
         ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.2, lw=0, zorder=2)
-        ax.plot(x, mean, color=c, lw=2.8, zorder=4, solid_capstyle="round")
+        ax.plot(x, mean, color=c, lw=1.8, zorder=4, solid_capstyle="round")
     ey = _spread([(a, np.log10(ends[a])) for a in "ABC"], 0.12)
     for arm in "ABC":
         y_lab = min(max(10 ** ey[arm], 0.016), 0.65)
@@ -298,7 +298,7 @@ def fig_lm_band(path):
         mean, sd = curves.mean(axis=0), curves.std(axis=0, ddof=1)
         ends[arm] = mean[-1]
         ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.2, lw=0, zorder=2)
-        ax.plot(x, mean, color=c, lw=2.8, zorder=4, solid_capstyle="round")
+        ax.plot(x, mean, color=c, lw=1.8, zorder=4, solid_capstyle="round")
     ey = _spread([(a, ends[a]) for a in "ABC"], 0.055)
     for arm in "ABC":
         ax.annotate(ARM_SHORT[arm], xy=(9, ends[arm]), xytext=(9.25, ey[arm]),
