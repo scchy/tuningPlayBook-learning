@@ -217,9 +217,7 @@ def fig_cls_band(path):
         curves = round_best_curves("cls", arm)
         mean, sd = curves.mean(axis=0), curves.std(axis=0, ddof=1)
         ends[arm] = mean[-1]
-        ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.5, lw=0, zorder=2)
-        for row in curves:
-            ax.plot(x, row, color=c, lw=1.2, alpha=0.4, zorder=3)
+        ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.2, lw=0, zorder=2)
         ax.plot(x, mean, color=c, lw=2.8, zorder=4, solid_capstyle="round")
     ey = _spread([(a, np.log10(ends[a])) for a in "ABC"], 0.12)
     for arm in "ABC":
@@ -239,7 +237,7 @@ def fig_cls_band(path):
     ax.grid(axis="y", which="both", color=GRID, lw=0.7)
     ax.set_title("B 的验证成绩逐轮俯冲——同臂 3 次运行同向，无一例外",
                  fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
-    ax.text(0, 1.015, "分类任务 · 细线=单次运行 best-so-far，粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.5）· 轮次记录不全者以末值延伸",
+    ax.text(0, 1.015, "分类任务 · 粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.2）· 轮次记录不全者以末值延伸",
             transform=ax.transAxes, fontsize=10, color=MUTED)
     fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
@@ -299,9 +297,7 @@ def fig_lm_band(path):
         curves = round_best_curves("lm", arm)
         mean, sd = curves.mean(axis=0), curves.std(axis=0, ddof=1)
         ends[arm] = mean[-1]
-        ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.5, lw=0, zorder=2)
-        for row in curves:
-            ax.plot(x, row, color=c, lw=1.2, alpha=0.4, zorder=3)
+        ax.fill_between(x, mean - sd, mean + sd, color=c, alpha=0.2, lw=0, zorder=2)
         ax.plot(x, mean, color=c, lw=2.8, zorder=4, solid_capstyle="round")
     ey = _spread([(a, ends[a]) for a in "ABC"], 0.055)
     for arm in "ABC":
@@ -316,7 +312,7 @@ def fig_lm_band(path):
     _style(ax)
     ax.set_title("A 的带宽自中段拉开——方差的故事贯穿研究全程",
                  fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
-    ax.text(0, 1.015, "LM 任务 · 细线=单次运行 best-so-far，粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.5）",
+    ax.text(0, 1.015, "LM 任务 · 粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.2）",
             transform=ax.transAxes, fontsize=10, color=MUTED)
     fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
