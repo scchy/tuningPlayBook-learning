@@ -1,0 +1,49 @@
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[seed 1234] epoch 1: val_loss=1.3736 val_acc=0.3625 (15.9s)
+[seed 1234] epoch 2: val_loss=0.0769 val_acc=0.9897 (32.7s)
+[seed 1234] epoch 3: val_loss=0.0866 val_acc=0.9846 (49.3s)
+[seed 1234] epoch 4: val_loss=0.0799 val_acc=0.9871 (65.9s)
+[seed 1234] epoch 5: val_loss=0.0756 val_acc=0.9871 (82.6s)
+[seed 1234] epoch 6: val_loss=0.0754 val_acc=0.9871 (95.8s)
+[seed 1234] done best=0.0754 slice=95.8s
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[seed 2026] epoch 1: val_loss=1.3960 val_acc=0.2905 (111.4s)
+[seed 2026] epoch 2: val_loss=0.0702 val_acc=0.9871 (128.1s)
+[seed 2026] epoch 3: val_loss=0.0758 val_acc=0.9871 (144.7s)
+[seed 2026] epoch 4: val_loss=0.0768 val_acc=0.9897 (161.4s)
+[seed 2026] epoch 5: val_loss=0.0722 val_acc=0.9871 (178.0s)
+[seed 2026] epoch 6: val_loss=0.0723 val_acc=0.9871 (191.6s)
+[seed 2026] done best=0.0702 slice=95.7s
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[seed 777] epoch 1: val_loss=1.3810 val_acc=0.2725 (207.1s)
+[seed 777] epoch 2: val_loss=0.0929 val_acc=0.9820 (223.9s)
+[seed 777] epoch 3: val_loss=0.0828 val_acc=0.9820 (240.6s)
+[seed 777] epoch 4: val_loss=0.0799 val_acc=0.9846 (257.3s)
+[seed 777] epoch 5: val_loss=0.0771 val_acc=0.9846 (274.0s)
+[seed 777] epoch 6: val_loss=0.0775 val_acc=0.9846 (287.3s)
+[seed 777] done best=0.0771 slice=95.6s
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{"val_loss": 0.062991, "val_acc": 0.9846, "finalized": true}
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{"val_loss": 0.062991, "val_acc": 0.9846, "n_members": 3, "seconds": 290.5}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.063, "val_acc": 0.9846, "test_loss": 0.0499, "test_acc": 0.9949}

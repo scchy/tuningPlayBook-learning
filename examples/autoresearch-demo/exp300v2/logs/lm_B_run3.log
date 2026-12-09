@@ -1,0 +1,386 @@
+CURVE: 2.5 3.236705
+[A] step 25/2350: val_loss=3.2367 best=3.2367 (1.3s)
+CURVE: 3.6 2.637745
+[A] step 50/2350: val_loss=2.6377 best=2.6377 (2.4s)
+CURVE: 4.7 2.540612
+[A] step 75/2350: val_loss=2.5406 best=2.5406 (3.5s)
+CURVE: 5.8 2.509579
+[A] step 100/2350: val_loss=2.5096 best=2.5096 (4.6s)
+CURVE: 6.9 2.489745
+[A] step 125/2350: val_loss=2.4897 best=2.4897 (5.7s)
+CURVE: 8.0 2.456663
+[A] step 150/2350: val_loss=2.4567 best=2.4567 (6.8s)
+CURVE: 9.1 2.359399
+[A] step 175/2350: val_loss=2.3594 best=2.3594 (7.9s)
+CURVE: 10.2 2.207102
+[A] step 200/2350: val_loss=2.2071 best=2.2071 (9.0s)
+CURVE: 11.3 2.121743
+[A] step 225/2350: val_loss=2.1217 best=2.1217 (10.1s)
+CURVE: 12.4 2.032859
+[A] step 250/2350: val_loss=2.0329 best=2.0329 (11.2s)
+CURVE: 13.5 1.998942
+[A] step 275/2350: val_loss=1.9989 best=1.9989 (12.3s)
+CURVE: 14.6 1.936485
+[A] step 300/2350: val_loss=1.9365 best=1.9365 (13.4s)
+CURVE: 15.7 1.855444
+[A] step 325/2350: val_loss=1.8554 best=1.8554 (14.5s)
+CURVE: 16.8 1.804986
+[A] step 350/2350: val_loss=1.8050 best=1.8050 (15.6s)
+CURVE: 17.9 1.754544
+[A] step 375/2350: val_loss=1.7545 best=1.7545 (16.7s)
+CURVE: 19.0 1.705689
+[A] step 400/2350: val_loss=1.7057 best=1.7057 (17.8s)
+CURVE: 20.1 1.676631
+[A] step 425/2350: val_loss=1.6766 best=1.6766 (18.9s)
+CURVE: 21.2 1.654508
+[A] step 450/2350: val_loss=1.6545 best=1.6545 (20.0s)
+CURVE: 22.3 1.626619
+[A] step 475/2350: val_loss=1.6266 best=1.6266 (21.1s)
+CURVE: 23.4 1.607592
+[A] step 500/2350: val_loss=1.6076 best=1.6076 (22.1s)
+CURVE: 24.5 1.564317
+[A] step 525/2350: val_loss=1.5643 best=1.5643 (23.2s)
+CURVE: 25.6 1.555585
+[A] step 550/2350: val_loss=1.5556 best=1.5556 (24.3s)
+CURVE: 26.7 1.537712
+[A] step 575/2350: val_loss=1.5377 best=1.5377 (25.4s)
+CURVE: 27.8 1.522256
+[A] step 600/2350: val_loss=1.5223 best=1.5223 (26.5s)
+CURVE: 28.9 1.502789
+[A] step 625/2350: val_loss=1.5028 best=1.5028 (27.6s)
+CURVE: 30.0 1.496054
+[A] step 650/2350: val_loss=1.4961 best=1.4961 (28.7s)
+CURVE: 31.1 1.495347
+[A] step 675/2350: val_loss=1.4953 best=1.4953 (29.8s)
+CURVE: 32.2 1.477663
+[A] step 700/2350: val_loss=1.4777 best=1.4777 (30.9s)
+CURVE: 33.3 1.469618
+[A] step 725/2350: val_loss=1.4696 best=1.4696 (32.0s)
+CURVE: 34.4 1.460186
+[A] step 750/2350: val_loss=1.4602 best=1.4602 (33.1s)
+CURVE: 35.4 1.470521
+[A] step 775/2350: val_loss=1.4705 best=1.4602 (34.2s)
+CURVE: 36.5 1.453179
+[A] step 800/2350: val_loss=1.4532 best=1.4532 (35.3s)
+CURVE: 37.6 1.452717
+[A] step 825/2350: val_loss=1.4527 best=1.4527 (36.4s)
+CURVE: 38.7 1.444382
+[A] step 850/2350: val_loss=1.4444 best=1.4444 (37.5s)
+CURVE: 39.8 1.445148
+[A] step 875/2350: val_loss=1.4451 best=1.4444 (38.6s)
+CURVE: 40.9 1.427771
+[A] step 900/2350: val_loss=1.4278 best=1.4278 (39.7s)
+CURVE: 42.0 1.434109
+[A] step 925/2350: val_loss=1.4341 best=1.4278 (40.8s)
+CURVE: 43.1 1.430046
+[A] step 950/2350: val_loss=1.4300 best=1.4278 (41.9s)
+CURVE: 44.2 1.423184
+[A] step 975/2350: val_loss=1.4232 best=1.4232 (43.0s)
+CURVE: 45.3 1.420158
+[A] step 1000/2350: val_loss=1.4202 best=1.4202 (44.1s)
+CURVE: 46.4 1.418379
+[A] step 1025/2350: val_loss=1.4184 best=1.4184 (45.2s)
+CURVE: 47.5 1.428668
+[A] step 1050/2350: val_loss=1.4287 best=1.4184 (46.3s)
+CURVE: 48.6 1.421995
+[A] step 1075/2350: val_loss=1.4220 best=1.4184 (47.4s)
+CURVE: 49.7 1.415247
+[A] step 1100/2350: val_loss=1.4152 best=1.4152 (48.5s)
+CURVE: 50.8 1.422265
+[A] step 1125/2350: val_loss=1.4223 best=1.4152 (49.5s)
+CURVE: 51.9 1.411220
+[A] step 1150/2350: val_loss=1.4112 best=1.4112 (50.6s)
+CURVE: 53.0 1.414104
+[A] step 1175/2350: val_loss=1.4141 best=1.4112 (51.7s)
+CURVE: 54.1 1.420645
+[A] step 1200/2350: val_loss=1.4206 best=1.4112 (52.8s)
+CURVE: 55.2 1.417640
+[A] step 1225/2350: val_loss=1.4176 best=1.4112 (53.9s)
+CURVE: 56.3 1.419550
+[A] step 1250/2350: val_loss=1.4195 best=1.4112 (55.0s)
+CURVE: 57.4 1.432069
+[A] step 1275/2350: val_loss=1.4321 best=1.4112 (56.1s)
+CURVE: 58.5 1.417869
+[A] step 1300/2350: val_loss=1.4179 best=1.4112 (57.2s)
+CURVE: 59.6 1.429778
+[A] step 1325/2350: val_loss=1.4298 best=1.4112 (58.3s)
+CURVE: 60.7 1.428405
+[A] step 1350/2350: val_loss=1.4284 best=1.4112 (59.4s)
+CURVE: 61.8 1.434694
+[A] step 1375/2350: val_loss=1.4347 best=1.4112 (60.5s)
+CURVE: 62.8 1.431800
+[A] step 1400/2350: val_loss=1.4318 best=1.4112 (61.6s)
+CURVE: 63.9 1.441582
+[A] step 1425/2350: val_loss=1.4416 best=1.4112 (62.7s)
+CURVE: 65.0 1.442677
+[A] step 1450/2350: val_loss=1.4427 best=1.4112 (63.8s)
+CURVE: 66.1 1.439929
+[A] step 1475/2350: val_loss=1.4399 best=1.4112 (64.9s)
+CURVE: 67.2 1.443679
+[A] step 1500/2350: val_loss=1.4437 best=1.4112 (66.0s)
+CURVE: 68.3 1.450812
+[A] step 1525/2350: val_loss=1.4508 best=1.4112 (67.1s)
+CURVE: 69.4 1.448716
+[A] step 1550/2350: val_loss=1.4487 best=1.4112 (68.2s)
+CURVE: 70.5 1.447460
+[A] step 1575/2350: val_loss=1.4475 best=1.4112 (69.3s)
+CURVE: 71.6 1.458579
+[A] step 1600/2350: val_loss=1.4586 best=1.4112 (70.4s)
+CURVE: 72.7 1.462221
+[A] step 1625/2350: val_loss=1.4622 best=1.4112 (71.5s)
+CURVE: 73.8 1.467930
+[A] step 1650/2350: val_loss=1.4679 best=1.4112 (72.6s)
+CURVE: 74.9 1.471410
+[A] step 1675/2350: val_loss=1.4714 best=1.4112 (73.7s)
+CURVE: 76.0 1.479528
+[A] step 1700/2350: val_loss=1.4795 best=1.4112 (74.8s)
+CURVE: 77.1 1.470098
+[A] step 1725/2350: val_loss=1.4701 best=1.4112 (75.8s)
+CURVE: 78.2 1.482047
+[A] step 1750/2350: val_loss=1.4820 best=1.4112 (76.9s)
+CURVE: 79.3 1.480827
+[A] step 1775/2350: val_loss=1.4808 best=1.4112 (78.0s)
+CURVE: 80.4 1.483181
+[A] step 1800/2350: val_loss=1.4832 best=1.4112 (79.1s)
+CURVE: 81.5 1.493096
+[A] step 1825/2350: val_loss=1.4931 best=1.4112 (80.2s)
+CURVE: 82.6 1.490594
+[A] step 1850/2350: val_loss=1.4906 best=1.4112 (81.3s)
+CURVE: 83.7 1.498722
+[A] step 1875/2350: val_loss=1.4987 best=1.4112 (82.4s)
+CURVE: 84.8 1.507826
+[A] step 1900/2350: val_loss=1.5078 best=1.4112 (83.5s)
+CURVE: 85.9 1.500113
+[A] step 1925/2350: val_loss=1.5001 best=1.4112 (84.6s)
+CURVE: 87.0 1.507442
+[A] step 1950/2350: val_loss=1.5074 best=1.4112 (85.7s)
+CURVE: 88.1 1.511082
+[A] step 1975/2350: val_loss=1.5111 best=1.4112 (86.8s)
+CURVE: 89.1 1.515312
+[A] step 2000/2350: val_loss=1.5153 best=1.4112 (87.9s)
+CURVE: 90.2 1.516120
+[A] step 2025/2350: val_loss=1.5161 best=1.4112 (89.0s)
+CURVE: 91.3 1.518676
+[A] step 2050/2350: val_loss=1.5187 best=1.4112 (90.1s)
+CURVE: 92.4 1.520224
+[A] step 2075/2350: val_loss=1.5202 best=1.4112 (91.2s)
+CURVE: 93.5 1.521870
+[A] step 2100/2350: val_loss=1.5219 best=1.4112 (92.3s)
+CURVE: 94.6 1.522191
+[A] step 2125/2350: val_loss=1.5222 best=1.4112 (93.4s)
+CURVE: 95.7 1.523044
+[A] step 2150/2350: val_loss=1.5230 best=1.4112 (94.5s)
+CURVE: 96.8 1.525600
+[A] step 2175/2350: val_loss=1.5256 best=1.4112 (95.6s)
+CURVE: 97.9 1.529967
+[A] step 2200/2350: val_loss=1.5300 best=1.4112 (96.7s)
+CURVE: 99.0 1.529371
+[A] step 2225/2350: val_loss=1.5294 best=1.4112 (97.8s)
+CURVE: 100.1 1.527706
+[A] step 2250/2350: val_loss=1.5277 best=1.4112 (98.9s)
+CURVE: 101.2 1.530330
+[A] step 2275/2350: val_loss=1.5303 best=1.4112 (100.0s)
+CURVE: 102.3 1.530298
+[A] step 2300/2350: val_loss=1.5303 best=1.4112 (101.1s)
+CURVE: 103.4 1.531692
+[A] step 2325/2350: val_loss=1.5317 best=1.4112 (102.1s)
+CURVE: 104.5 1.530774
+[A] step 2350/2350: val_loss=1.5308 best=1.4112 (103.2s)
+CURVE: 104.5 1.530774
+[A] step 2350/2350: val_loss=1.5308 best=1.4112 (103.3s)
+CURVE: 105.7 3.214266
+[B] step 25/2350: val_loss=3.2143 best=3.2143 (1.1s)
+CURVE: 106.8 2.623986
+[B] step 50/2350: val_loss=2.6240 best=2.6240 (2.2s)
+CURVE: 107.9 2.540493
+[B] step 75/2350: val_loss=2.5405 best=2.5405 (3.3s)
+CURVE: 109.0 2.507942
+[B] step 100/2350: val_loss=2.5079 best=2.5079 (4.4s)
+CURVE: 110.1 2.484118
+[B] step 125/2350: val_loss=2.4841 best=2.4841 (5.5s)
+CURVE: 111.2 2.441592
+[B] step 150/2350: val_loss=2.4416 best=2.4416 (6.6s)
+CURVE: 112.3 2.373314
+[B] step 175/2350: val_loss=2.3733 best=2.3733 (7.7s)
+CURVE: 113.4 2.229133
+[B] step 200/2350: val_loss=2.2291 best=2.2291 (8.8s)
+CURVE: 114.5 2.163677
+[B] step 225/2350: val_loss=2.1637 best=2.1637 (9.9s)
+CURVE: 115.6 2.058549
+[B] step 250/2350: val_loss=2.0585 best=2.0585 (11.0s)
+CURVE: 116.7 1.965629
+[B] step 275/2350: val_loss=1.9656 best=1.9656 (12.0s)
+CURVE: 117.8 1.915346
+[B] step 300/2350: val_loss=1.9153 best=1.9153 (13.1s)
+CURVE: 118.9 1.836977
+[B] step 325/2350: val_loss=1.8370 best=1.8370 (14.2s)
+CURVE: 120.0 1.769061
+[B] step 350/2350: val_loss=1.7691 best=1.7691 (15.3s)
+CURVE: 121.1 1.731797
+[B] step 375/2350: val_loss=1.7318 best=1.7318 (16.4s)
+CURVE: 122.2 1.703467
+[B] step 400/2350: val_loss=1.7035 best=1.7035 (17.5s)
+CURVE: 123.2 1.679467
+[B] step 425/2350: val_loss=1.6795 best=1.6795 (18.6s)
+CURVE: 124.3 1.633280
+[B] step 450/2350: val_loss=1.6333 best=1.6333 (19.7s)
+CURVE: 125.4 1.614448
+[B] step 475/2350: val_loss=1.6144 best=1.6144 (20.8s)
+CURVE: 126.5 1.593360
+[B] step 500/2350: val_loss=1.5934 best=1.5934 (21.9s)
+CURVE: 127.6 1.560130
+[B] step 525/2350: val_loss=1.5601 best=1.5601 (23.0s)
+CURVE: 128.7 1.556557
+[B] step 550/2350: val_loss=1.5566 best=1.5566 (24.1s)
+CURVE: 129.8 1.540815
+[B] step 575/2350: val_loss=1.5408 best=1.5408 (25.2s)
+CURVE: 130.9 1.528848
+[B] step 600/2350: val_loss=1.5288 best=1.5288 (26.3s)
+CURVE: 132.0 1.511817
+[B] step 625/2350: val_loss=1.5118 best=1.5118 (27.4s)
+CURVE: 133.1 1.505603
+[B] step 650/2350: val_loss=1.5056 best=1.5056 (28.5s)
+CURVE: 134.2 1.492145
+[B] step 675/2350: val_loss=1.4921 best=1.4921 (29.6s)
+CURVE: 135.3 1.481492
+[B] step 700/2350: val_loss=1.4815 best=1.4815 (30.7s)
+CURVE: 136.4 1.477143
+[B] step 725/2350: val_loss=1.4771 best=1.4771 (31.8s)
+CURVE: 137.5 1.473545
+[B] step 750/2350: val_loss=1.4735 best=1.4735 (32.9s)
+CURVE: 138.6 1.458786
+[B] step 775/2350: val_loss=1.4588 best=1.4588 (34.0s)
+CURVE: 139.7 1.458488
+[B] step 800/2350: val_loss=1.4585 best=1.4585 (35.1s)
+CURVE: 140.8 1.453847
+[B] step 825/2350: val_loss=1.4538 best=1.4538 (36.2s)
+CURVE: 141.9 1.443070
+[B] step 850/2350: val_loss=1.4431 best=1.4431 (37.3s)
+CURVE: 143.0 1.452711
+[B] step 875/2350: val_loss=1.4527 best=1.4431 (38.4s)
+CURVE: 144.1 1.439705
+[B] step 900/2350: val_loss=1.4397 best=1.4397 (39.4s)
+CURVE: 145.2 1.434323
+[B] step 925/2350: val_loss=1.4343 best=1.4343 (40.5s)
+CURVE: 146.3 1.436347
+[B] step 950/2350: val_loss=1.4363 best=1.4343 (41.6s)
+CURVE: 147.4 1.426065
+[B] step 975/2350: val_loss=1.4261 best=1.4261 (42.7s)
+CURVE: 148.5 1.429925
+[B] step 1000/2350: val_loss=1.4299 best=1.4261 (43.8s)
+CURVE: 149.6 1.430258
+[B] step 1025/2350: val_loss=1.4303 best=1.4261 (44.9s)
+CURVE: 150.7 1.424754
+[B] step 1050/2350: val_loss=1.4248 best=1.4248 (46.0s)
+CURVE: 151.7 1.423130
+[B] step 1075/2350: val_loss=1.4231 best=1.4231 (47.1s)
+CURVE: 152.8 1.432503
+[B] step 1100/2350: val_loss=1.4325 best=1.4231 (48.2s)
+CURVE: 153.9 1.435049
+[B] step 1125/2350: val_loss=1.4350 best=1.4231 (49.3s)
+CURVE: 155.0 1.426790
+[B] step 1150/2350: val_loss=1.4268 best=1.4231 (50.4s)
+CURVE: 156.1 1.427505
+[B] step 1175/2350: val_loss=1.4275 best=1.4231 (51.5s)
+CURVE: 157.2 1.425843
+[B] step 1200/2350: val_loss=1.4258 best=1.4231 (52.6s)
+CURVE: 158.3 1.421450
+[B] step 1225/2350: val_loss=1.4215 best=1.4215 (53.7s)
+CURVE: 159.4 1.431068
+[B] step 1250/2350: val_loss=1.4311 best=1.4215 (54.8s)
+CURVE: 160.5 1.437317
+[B] step 1275/2350: val_loss=1.4373 best=1.4215 (55.9s)
+CURVE: 161.6 1.433990
+[B] step 1300/2350: val_loss=1.4340 best=1.4215 (57.0s)
+CURVE: 162.7 1.440208
+[B] step 1325/2350: val_loss=1.4402 best=1.4215 (58.1s)
+CURVE: 163.8 1.446151
+[B] step 1350/2350: val_loss=1.4462 best=1.4215 (59.2s)
+CURVE: 164.9 1.452532
+[B] step 1375/2350: val_loss=1.4525 best=1.4215 (60.3s)
+CURVE: 166.0 1.441106
+[B] step 1400/2350: val_loss=1.4411 best=1.4215 (61.4s)
+CURVE: 167.1 1.454576
+[B] step 1425/2350: val_loss=1.4546 best=1.4215 (62.5s)
+CURVE: 168.2 1.456142
+[B] step 1450/2350: val_loss=1.4561 best=1.4215 (63.5s)
+CURVE: 169.3 1.459379
+[B] step 1475/2350: val_loss=1.4594 best=1.4215 (64.6s)
+CURVE: 170.4 1.460196
+[B] step 1500/2350: val_loss=1.4602 best=1.4215 (65.7s)
+CURVE: 171.5 1.473139
+[B] step 1525/2350: val_loss=1.4731 best=1.4215 (66.8s)
+CURVE: 172.6 1.480701
+[B] step 1550/2350: val_loss=1.4807 best=1.4215 (67.9s)
+CURVE: 173.7 1.484610
+[B] step 1575/2350: val_loss=1.4846 best=1.4215 (69.0s)
+CURVE: 174.7 1.486145
+[B] step 1600/2350: val_loss=1.4861 best=1.4215 (70.1s)
+CURVE: 175.9 1.488190
+[B] step 1625/2350: val_loss=1.4882 best=1.4215 (71.2s)
+CURVE: 176.9 1.503339
+[B] step 1650/2350: val_loss=1.5033 best=1.4215 (72.3s)
+CURVE: 178.0 1.501002
+[B] step 1675/2350: val_loss=1.5010 best=1.4215 (73.4s)
+CURVE: 179.1 1.504445
+[B] step 1700/2350: val_loss=1.5044 best=1.4215 (74.5s)
+CURVE: 180.2 1.507675
+[B] step 1725/2350: val_loss=1.5077 best=1.4215 (75.6s)
+CURVE: 181.3 1.515574
+[B] step 1750/2350: val_loss=1.5156 best=1.4215 (76.7s)
+CURVE: 182.4 1.514823
+[B] step 1775/2350: val_loss=1.5148 best=1.4215 (77.8s)
+CURVE: 183.5 1.516865
+[B] step 1800/2350: val_loss=1.5169 best=1.4215 (78.9s)
+CURVE: 184.6 1.529759
+[B] step 1825/2350: val_loss=1.5298 best=1.4215 (80.0s)
+CURVE: 185.7 1.533471
+[B] step 1850/2350: val_loss=1.5335 best=1.4215 (81.1s)
+CURVE: 186.8 1.535459
+[B] step 1875/2350: val_loss=1.5355 best=1.4215 (82.2s)
+CURVE: 187.9 1.542335
+[B] step 1900/2350: val_loss=1.5423 best=1.4215 (83.3s)
+CURVE: 189.0 1.545127
+[B] step 1925/2350: val_loss=1.5451 best=1.4215 (84.4s)
+CURVE: 190.1 1.547938
+[B] step 1950/2350: val_loss=1.5479 best=1.4215 (85.5s)
+CURVE: 191.2 1.549392
+[B] step 1975/2350: val_loss=1.5494 best=1.4215 (86.6s)
+CURVE: 192.3 1.551146
+[B] step 2000/2350: val_loss=1.5511 best=1.4215 (87.7s)
+CURVE: 193.4 1.561166
+[B] step 2025/2350: val_loss=1.5612 best=1.4215 (88.8s)
+CURVE: 194.5 1.559421
+[B] step 2050/2350: val_loss=1.5594 best=1.4215 (89.9s)
+CURVE: 195.6 1.559414
+[B] step 2075/2350: val_loss=1.5594 best=1.4215 (91.0s)
+CURVE: 196.7 1.565867
+[B] step 2100/2350: val_loss=1.5659 best=1.4215 (92.1s)
+CURVE: 197.8 1.566315
+[B] step 2125/2350: val_loss=1.5663 best=1.4215 (93.1s)
+CURVE: 198.9 1.568707
+[B] step 2150/2350: val_loss=1.5687 best=1.4215 (94.2s)
+CURVE: 200.0 1.568731
+[B] step 2175/2350: val_loss=1.5687 best=1.4215 (95.3s)
+CURVE: 201.1 1.572039
+[B] step 2200/2350: val_loss=1.5720 best=1.4215 (96.4s)
+CURVE: 202.2 1.572199
+[B] step 2225/2350: val_loss=1.5722 best=1.4215 (97.5s)
+CURVE: 203.3 1.570686
+[B] step 2250/2350: val_loss=1.5707 best=1.4215 (98.6s)
+CURVE: 204.4 1.572430
+[B] step 2275/2350: val_loss=1.5724 best=1.4215 (99.7s)
+CURVE: 205.4 1.575091
+[B] step 2300/2350: val_loss=1.5751 best=1.4215 (100.8s)
+CURVE: 206.5 1.574163
+[B] step 2325/2350: val_loss=1.5742 best=1.4215 (101.9s)
+CURVE: 207.6 1.575543
+[B] step 2350/2350: val_loss=1.5755 best=1.4215 (103.0s)
+CURVE: 207.7 1.575543
+[B] step 2350/2350: val_loss=1.5755 best=1.4215 (103.1s)
+[ens] bestA=1.4112 bestB=1.4215 (206.9s)
+[select] {'A_best': 1.4112198948860168, 'B_best': 1.4214501976966858, 'A3': 1.3779889345169067, 'B3': 1.3810117840766907, 'AB6': 1.3465266227722168} -> AB6
+{"val_loss": 1.346527, "val_bpb": 1.9426, "finalized": true}
+{"val_loss": 1.346527, "bpb": 1.9426, "pick": "AB6", "bestA": 1.4112, "bestB": 1.4215, "cands": {"A_best": 1.4112, "B_best": 1.4215, "A3": 1.378, "B3": 1.381, "AB6": 1.3465}, "seconds": 207.9, "device": "cuda"}
+EVALPATH:finalize
+TEJSON:{"val_loss": 1.3465, "val_bpb": 1.943, "test_loss": 1.4839, "test_bpb": 2.141}

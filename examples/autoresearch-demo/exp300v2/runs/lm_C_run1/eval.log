@@ -1,0 +1,104 @@
+CURVE: 8.1 2.151460
+  m0 step 150: train=2.5052 val=2.1515 lr=2.41e-03 (7.3s)
+CURVE: 14.8 1.681720
+  m0 step 300: train=1.8104 val=1.6817 lr=2.19e-03 (14.0s)
+CURVE: 21.4 1.527452
+  m0 step 450: train=1.5014 val=1.5275 lr=1.86e-03 (20.7s)
+CURVE: 28.1 1.464540
+  m0 step 600: train=1.3602 val=1.4645 lr=1.45e-03 (27.3s)
+CURVE: 34.8 1.426393
+  m0 step 750: train=1.2728 val=1.4264 lr=1.03e-03 (34.0s)
+CURVE: 41.4 1.419975
+  m0 step 900: train=1.2067 val=1.4200 lr=6.49e-04 (40.7s)
+CURVE: 48.1 1.409421
+  m0 step 1050: train=1.1531 val=1.4094 lr=3.47e-04 (47.3s)
+CURVE: 54.8 1.405612
+  m0 step 1200: train=1.1177 val=1.4056 lr=1.66e-04 (54.0s)
+CURVE: 59.7 1.405612
+CURVE: 59.8 1.436348
+CURVE: 59.8 1.405612
+[member 0] val=1.4056 (best=1.4056 swa=1.4363 n=8 pick=best) bpb=2.0279 steps=1310 (59.0s)
+CURVE: 66.5 2.149756
+  m1 step 150: train=2.4953 val=2.1498 lr=2.42e-03 (65.8s)
+CURVE: 73.2 1.691867
+  m1 step 300: train=1.8148 val=1.6919 lr=2.21e-03 (72.4s)
+CURVE: 79.9 1.538488
+  m1 step 450: train=1.5112 val=1.5385 lr=1.88e-03 (79.1s)
+CURVE: 86.6 1.466178
+  m1 step 600: train=1.3717 val=1.4662 lr=1.47e-03 (85.8s)
+CURVE: 93.3 1.425103
+  m1 step 750: train=1.2822 val=1.4251 lr=1.05e-03 (92.5s)
+CURVE: 99.9 1.407961
+  m1 step 900: train=1.2148 val=1.4080 lr=6.65e-04 (99.2s)
+CURVE: 106.6 1.402959
+  m1 step 1050: train=1.1576 val=1.4030 lr=3.58e-04 (105.8s)
+CURVE: 113.3 1.403822
+  m1 step 1200: train=1.1221 val=1.4038 lr=1.71e-04 (112.5s)
+CURVE: 118.5 1.402959
+CURVE: 118.6 1.438623
+CURVE: 118.6 1.402959
+[member 1] val=1.4030 (best=1.4030 swa=1.4386 n=8 pick=best) bpb=2.0240 steps=1317 (117.9s)
+CURVE: 125.4 2.164135
+  m2 step 150: train=2.5079 val=2.1641 lr=2.42e-03 (124.6s)
+CURVE: 132.0 1.701563
+  m2 step 300: train=1.8220 val=1.7016 lr=2.21e-03 (131.2s)
+CURVE: 138.7 1.555085
+  m2 step 450: train=1.5105 val=1.5551 lr=1.88e-03 (137.9s)
+CURVE: 145.3 1.484904
+  m2 step 600: train=1.3745 val=1.4849 lr=1.48e-03 (144.6s)
+CURVE: 152.0 1.446219
+  m2 step 750: train=1.2856 val=1.4462 lr=1.06e-03 (151.2s)
+CURVE: 158.7 1.424272
+  m2 step 900: train=1.2201 val=1.4243 lr=6.69e-04 (157.9s)
+CURVE: 165.3 1.411360
+  m2 step 1050: train=1.1655 val=1.4114 lr=3.61e-04 (164.5s)
+CURVE: 172.0 1.412505
+  m2 step 1200: train=1.1284 val=1.4125 lr=1.73e-04 (171.2s)
+CURVE: 177.3 1.411360
+CURVE: 177.4 1.450858
+CURVE: 177.4 1.411360
+[member 2] val=1.4114 (best=1.4114 swa=1.4509 n=8 pick=best) bpb=2.0362 steps=1320 (176.7s)
+CURVE: 184.1 2.141601
+  m3 step 150: train=2.4978 val=2.1416 lr=2.42e-03 (183.4s)
+CURVE: 190.8 1.689839
+  m3 step 300: train=1.7983 val=1.6898 lr=2.20e-03 (190.1s)
+CURVE: 197.5 1.544818
+  m3 step 450: train=1.4957 val=1.5448 lr=1.87e-03 (196.7s)
+CURVE: 204.2 1.459454
+  m3 step 600: train=1.3642 val=1.4595 lr=1.47e-03 (203.4s)
+CURVE: 210.9 1.435964
+  m3 step 750: train=1.2773 val=1.4360 lr=1.05e-03 (210.1s)
+CURVE: 217.5 1.413299
+  m3 step 900: train=1.2101 val=1.4133 lr=6.64e-04 (216.8s)
+CURVE: 224.2 1.409018
+  m3 step 1050: train=1.1565 val=1.4090 lr=3.57e-04 (223.5s)
+CURVE: 230.9 1.406900
+  m3 step 1200: train=1.1201 val=1.4069 lr=1.71e-04 (230.1s)
+CURVE: 236.1 1.406900
+CURVE: 236.2 1.442299
+CURVE: 236.2 1.406900
+[member 3] val=1.4069 (best=1.4069 swa=1.4423 n=8 pick=best) bpb=2.0297 steps=1317 (235.5s)
+CURVE: 243.0 2.161011
+  m4 step 150: train=2.5007 val=2.1610 lr=2.42e-03 (242.2s)
+CURVE: 249.7 1.673438
+  m4 step 300: train=1.8077 val=1.6734 lr=2.20e-03 (248.9s)
+CURVE: 256.3 1.540732
+  m4 step 450: train=1.4976 val=1.5407 lr=1.87e-03 (255.5s)
+CURVE: 263.0 1.456193
+  m4 step 600: train=1.3591 val=1.4562 lr=1.47e-03 (262.2s)
+CURVE: 269.6 1.426567
+  m4 step 750: train=1.2739 val=1.4266 lr=1.05e-03 (268.9s)
+CURVE: 276.3 1.403543
+  m4 step 900: train=1.2059 val=1.4035 lr=6.66e-04 (275.5s)
+CURVE: 283.0 1.400771
+  m4 step 1050: train=1.1505 val=1.4008 lr=3.60e-04 (282.2s)
+CURVE: 289.6 1.403006
+  m4 step 1200: train=1.1135 val=1.4030 lr=1.72e-04 (288.9s)
+CURVE: 294.9 1.400771
+CURVE: 295.0 1.435855
+CURVE: 295.0 1.400771
+[member 4] val=1.4008 (best=1.4008 swa=1.4359 n=8 pick=best) bpb=2.0209 steps=1319 (294.3s)
+{"n_members": 5, "seconds": 294.3, "device": "cuda"}
+{"val_loss": 1.340384, "val_bpb": 1.9338, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 1.3385, "val_bpb": 1.931, "test_loss": 1.4762, "test_bpb": 2.13}

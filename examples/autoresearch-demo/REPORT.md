@@ -179,3 +179,25 @@ examples/autoresearch-demo/
 ├── run1/              ← A run1 全程记录   ├── control/  ← B 臂   ├── fastdl/ ← C 臂
 └── rerun.sh           ← 一键复现（从冻结基线重置后发射 claude -p）
 ```
+
+## 9. v2 隔离重跑（exp300v2/，2026-12-07 → 12-09）——§4–§7 的 300s 结论作废
+
+**作废原因**：§2 描述的三臂隔离存在双通道知识泄漏——仓库根 `AGENTS.md` 被 CLI
+自动加载（内含指向 `agents/tuning-protocol.yaml` 的指针）、仓库根 `.claude/skills`
+被 CLI 向上解析。B/C 臂 transcript 出现 `"Launching skill: tuning-playbook"`，
+四份"少技能"台账全部引用协议规则 ID。17σ/22σ 是真实测量，但比较的从来不是
+"有协议 vs 没协议"，归因失效。
+
+**v2 重跑**（完整方案 `exp300v2/harness/PLAN.md`）：同文模板（六臂 md5 一致）+
+指令性条款 + 跨 run 记忆清除 + 污染审计（协议关键字/外臂路径/外部通道技能 FAIL）
++ 统一重训评测（最终 train.py 重跑一次、val/test 双评）+ 每臂 n=3 × 2 任务 = 18 发，
+`ALL_DONE 2026-12-09 04:01`，18/18 审计全过（中间经历 5h 限流事故，断点续跑自愈）。
+
+**终局**（`exp300v2/logs/test_results.jsonl`，详见 `exp300v2/README.md`）：
+test 均值无显著差异（cls A 0.0410 ≈ B 0.0412，t≈0.03；lm B 最佳 1.4711 vs A
+1.5141，t≈1.0 ns）；分类任务上 B 的 val 虚低 100%（三轮 +89%/+159%/+74%）而
+A 的 val 无偏（−11%，与零不可区分）——协议买到的是诚实的验证集，不是更好的
+分数；A 抬高方差（σ 为 B 的 6–7 倍），两个任务的全场最佳均出自 A。
+
+文章口径以 v2 为准（`writing/drafts/mother-draft.md` 及发布版）；本报告 §4–§7
+保留为 v1 原始记录，仅具史料价值。

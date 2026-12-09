@@ -1,0 +1,14 @@
+/home/scc/anaconda3/envs/LLM/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+The tokenizer you are loading from 'microsoft/deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{"member": "microsoft/deberta-v3-base", "seed": 101, "final_val_loss": 0.06831, "final_val_acc": 0.9897, "steps": 904, "seconds": 137.2}
+The tokenizer you are loading from 'microsoft/deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+{"member": "microsoft/deberta-v3-base", "seed": 202, "final_val_loss": 0.074135, "final_val_acc": 0.9871, "steps": 892, "seconds": 134.9}
+{"round": 7, "ensemble_val_loss": 0.055012, "ensemble_val_acc": 0.9897, "seconds": 277.1}
+{"val_loss": 0.055012, "val_acc": 0.9897, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.055, "val_acc": 0.9897, "test_loss": 0.0337, "test_acc": 0.9872}

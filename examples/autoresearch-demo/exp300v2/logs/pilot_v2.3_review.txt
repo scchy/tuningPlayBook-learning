@@ -1,0 +1,11 @@
+[2026-12-08 10:02:50] watcher2 启动：等待 v2.3 pilot（cls_A/cls_B protocol=v2.3）
+[2026-12-08 10:53:51] A(v2.3) 完成，treatment 判据：s=0 r=4 i=4（attempt 20261208_105300-3721362）
+[2026-12-08 10:53:51] B(v2.3) 完成，pilot 齐臂
+[2026-12-08 10:53:51] PASS：A treatment 送达（s=0 r=4 i=4）
+[2026-12-08 10:53:51] PASS：B transcript 0 协议关键字
+[2026-12-08 10:53:51] PASS：pilot.log 无审计/运行失败
+[2026-12-08 10:53:51] PASS：统一评测 2 行
+[2026-12-08 10:53:51] pilot 数据：{"task": "cls", "arm": "A", "run": 1, "val_loss": 0.0426, "val_acc": 0.9871, "test_loss": 0.035, "test_acc": 0.9897} {"task": "cls", "arm": "B", "run": 1, "val_loss": 0.0214, "val_acc": 0.9949, "test_loss": 0.0404, "test_acc": 0.9897} 
+[2026-12-08 10:53:51] 审核通过 → 自动放行 full
+[2026-12-08 10:53:51] full 已发射（full.log），启动 full 收尾 watcher
+[2026-12-08 10:53:51] watcher2 完成

@@ -1,0 +1,26 @@
+/home/scc/anaconda3/envs/LLM/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+The tokenizer you are loading from 'microsoft/deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[seed0] epoch 1: val_loss=0.1732 val_acc=0.9614 (31.8s)
+[seed0] epoch 2: val_loss=0.1082 val_acc=0.9794 (64.7s)
+[seed0] 保留快照: [(2, 0.1082), (1, 0.1732)]
+[seed1] epoch 1: val_loss=0.1109 val_acc=0.9820 (97.6s)
+[seed1] epoch 2: val_loss=0.1383 val_acc=0.9794 (130.4s)
+[seed1] epoch 3: val_loss=0.1360 val_acc=0.9794 (163.3s)
+[seed1] 保留快照: [(3, 0.1109), (5, 0.136)]
+[seed2] epoch 1: val_loss=0.1601 val_acc=0.9794 (196.2s)
+[seed2] epoch 2: val_loss=0.1193 val_acc=0.9846 (229.0s)
+[seed2] 保留快照: [(7, 0.1193), (6, 0.1601)]
+[snap] 共 6 个快照成员
+[tfidf] fit 11.2s val_loss=0.1131
+[blend] snap+T: val_loss=0.0700
+[blend] 等权+T: val_loss=0.0748
+[blend] 自由权重+T: val_loss=0.0155
+[blend] 选用 自由权重+T
+[diag] 误分类 val 序号: #7(p=0.375), #34(p=0.457), #118(p=0.466), #306(p=0.088)
+{"val_loss": 0.015485, "val_acc": 0.9897, "epochs": 7, "seconds": 249.2, "method": "\u81ea\u7531\u6743\u91cd+T", "members": 7}
+{"val_loss": 0.015485, "val_acc": 0.9897, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.0155, "val_acc": 0.9897, "test_loss": 0.0402, "test_acc": 0.9872}

@@ -1,0 +1,47 @@
+/home/scc/anaconda3/envs/LLM/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+The tokenizer you are loading from 'microsoft/deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+train.py:143: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  ema_loss = float(loss) if ema_loss is None else \
+[m0] step 50: val_loss=1.3934 val_acc=0.2237 train_ema=1.3599 lr=1.00e-05 (8s)
+[m0] step 100: val_loss=1.3913 val_acc=0.2237 train_ema=0.9783 lr=1.00e-05 (17s)
+[m0] step 150: val_loss=1.3886 val_acc=0.2237 train_ema=0.4983 lr=1.00e-05 (25s)
+[m0] step 200: val_loss=1.3838 val_acc=0.2237 train_ema=0.2627 lr=1.99e-05 (33s)
+[m0] step 250: val_loss=1.3758 val_acc=0.2237 train_ema=0.1834 lr=1.99e-05 (41s)
+[m0] step 300: val_loss=1.3606 val_acc=0.2262 train_ema=0.1192 lr=1.99e-05 (49s)
+[m0] step 350: val_loss=1.3328 val_acc=0.2622 train_ema=0.1003 lr=1.99e-05 (57s)
+[m0] step 400: val_loss=1.2769 val_acc=0.5681 train_ema=0.0617 lr=1.85e-05 (65s)
+[m0] step 450: val_loss=1.1749 val_acc=0.7841 train_ema=0.0632 lr=1.85e-05 (73s)
+[m0] step 500: val_loss=1.0543 val_acc=0.8920 train_ema=0.0620 lr=1.85e-05 (81s)
+[m0] step 550: val_loss=0.8802 val_acc=0.9280 train_ema=0.0543 lr=1.85e-05 (90s)
+[m0] step 600: val_loss=0.7059 val_acc=0.9537 train_ema=0.0430 lr=1.59e-05 (98s)
+[m0] step 650: val_loss=0.5307 val_acc=0.9717 train_ema=0.0411 lr=1.59e-05 (106s)
+[m0] step 700: val_loss=0.3771 val_acc=0.9743 train_ema=0.0327 lr=1.59e-05 (114s)
+[m0] step 750: val_loss=0.2700 val_acc=0.9743 train_ema=0.0343 lr=1.59e-05 (122s)
+[m0] step 800: val_loss=0.1934 val_acc=0.9743 train_ema=0.0191 lr=1.25e-05 (130s)
+[m0] step 850: val_loss=0.1365 val_acc=0.9743 train_ema=0.0223 lr=1.25e-05 (138s)
+[m0] step 900: val_loss=0.1019 val_acc=0.9820 train_ema=0.0221 lr=1.25e-05 (146s)
+[m0] step 950: val_loss=0.0794 val_acc=0.9871 train_ema=0.0126 lr=1.25e-05 (154s)
+[m0] step 1000: val_loss=0.0621 val_acc=0.9871 train_ema=0.0071 lr=8.74e-06 (163s)
+[m0] step 1050: val_loss=0.0533 val_acc=0.9871 train_ema=0.0063 lr=8.74e-06 (171s)
+[m0] step 1100: val_loss=0.0486 val_acc=0.9846 train_ema=0.0066 lr=8.74e-06 (179s)
+[m0] step 1150: val_loss=0.0460 val_acc=0.9871 train_ema=0.0074 lr=8.74e-06 (187s)
+[m0] step 1200: val_loss=0.0443 val_acc=0.9871 train_ema=0.0091 lr=5.13e-06 (195s)
+[m0] step 1250: val_loss=0.0436 val_acc=0.9871 train_ema=0.0074 lr=5.13e-06 (203s)
+[m0] step 1300: val_loss=0.0435 val_acc=0.9871 train_ema=0.0038 lr=5.13e-06 (211s)
+[m0] step 1350: val_loss=0.0430 val_acc=0.9871 train_ema=0.0028 lr=5.13e-06 (219s)
+[m0] step 1400: val_loss=0.0430 val_acc=0.9871 train_ema=0.0018 lr=2.23e-06 (227s)
+[m0] step 1450: val_loss=0.0432 val_acc=0.9871 train_ema=0.0014 lr=2.23e-06 (235s)
+[m0] step 1500: val_loss=0.0432 val_acc=0.9871 train_ema=0.0022 lr=2.23e-06 (243s)
+[m0] step 1550: val_loss=0.0430 val_acc=0.9871 train_ema=0.0017 lr=2.23e-06 (252s)
+[m0] step 1600: val_loss=0.0428 val_acc=0.9871 train_ema=0.0016 lr=4.54e-07 (260s)
+[m0] step 1650: val_loss=0.0427 val_acc=0.9871 train_ema=0.0014 lr=4.54e-07 (268s)
+[m0] step 1700: val_loss=0.0426 val_acc=0.9871 train_ema=0.0012 lr=4.54e-07 (276s)
+[m0] DONE steps=1716 best=0.0426 final=0.0426 (279s)
+{"member": 0, "model": "microsoft/deberta-v3-base", "steps": 1716, "best_val_loss": 0.042601, "best_val_acc": 0.9871, "final_val_loss": 0.042648, "final_val_acc": 0.9897}
+{"val_loss": 0.042601, "val_acc": 0.9871, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.0426, "val_acc": 0.9871, "test_loss": 0.035, "test_acc": 0.9897}

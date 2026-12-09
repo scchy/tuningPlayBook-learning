@@ -1,0 +1,1 @@
+{"task": "lm", "arm": "C", "run": 3, "val_loss": 1.3868, "val_bpb": 2.001, "test_loss": 1.5503, "test_bpb": 2.237}

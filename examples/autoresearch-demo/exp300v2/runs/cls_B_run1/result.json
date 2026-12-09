@@ -1,0 +1,1 @@
+{"task": "cls", "arm": "B", "run": 1, "val_loss": 0.0214, "val_acc": 0.9949, "test_loss": 0.0404, "test_acc": 0.9897}

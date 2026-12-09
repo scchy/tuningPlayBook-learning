@@ -1,0 +1,52 @@
+CURVE: 16.1 2.398438
+[A] step 100: val_loss=2.3984 lr=2.85e-03 (0.0s)
+CURVE: 30.8 1.835938
+[A] step 200: val_loss=1.8359 lr=2.42e-03 (14.8s)
+CURVE: 45.5 1.632812
+[A] step 300: val_loss=1.6328 lr=1.81e-03 (29.5s)
+CURVE: 60.2 1.511719
+[A] step 400: val_loss=1.5117 lr=1.13e-03 (44.2s)
+CURVE: 74.9 1.460938
+[A] step 500: val_loss=1.4609 lr=5.26e-04 (58.9s)
+CURVE: 89.6 1.433594
+[A] step 600: val_loss=1.4336 lr=1.30e-04 (73.6s)
+CURVE: 104.3 1.433594
+[A] step 700: val_loss=1.4336 lr=1.50e-05 (88.3s)
+CURVE: 118.9 1.425781
+[A] step 800: val_loss=1.4258 lr=1.50e-05 (103.0s)
+CURVE: 133.6 1.425781
+[A] step 900: val_loss=1.4258 lr=1.50e-05 (117.6s)
+CURVE: 148.3 1.425781
+[A] step 1000: val_loss=1.4258 lr=1.50e-05 (132.3s)
+CURVE: 151.6 1.429688
+[A] step 1022: val_loss=1.4297 lr=1.50e-05 (147.0s)
+CURVE: 151.6 1.433594
+[A] EMA-end val_loss=1.4336
+CURVE: 166.5 2.343750
+[B] step 100: val_loss=2.3438 lr=2.84e-03 (0.5s)
+CURVE: 181.2 1.820312
+[B] step 200: val_loss=1.8203 lr=2.41e-03 (15.2s)
+CURVE: 195.8 1.625000
+[B] step 300: val_loss=1.6250 lr=1.79e-03 (29.9s)
+CURVE: 210.5 1.503906
+[B] step 400: val_loss=1.5039 lr=1.11e-03 (44.5s)
+CURVE: 225.2 1.449219
+[B] step 500: val_loss=1.4492 lr=5.15e-04 (59.2s)
+CURVE: 239.9 1.433594
+[B] step 600: val_loss=1.4336 lr=1.24e-04 (73.9s)
+CURVE: 254.6 1.425781
+[B] step 700: val_loss=1.4258 lr=1.50e-05 (88.6s)
+CURVE: 269.3 1.425781
+[B] step 800: val_loss=1.4258 lr=1.50e-05 (103.3s)
+CURVE: 284.0 1.429688
+[B] step 900: val_loss=1.4297 lr=1.50e-05 (118.0s)
+CURVE: 298.6 1.425781
+[B] step 1000: val_loss=1.4258 lr=1.50e-05 (132.7s)
+CURVE: 301.6 1.429688
+[B] step 1020: val_loss=1.4297 lr=1.50e-05 (147.3s)
+CURVE: 301.7 1.421875
+[B] EMA-end val_loss=1.4219
+{"memberA_ema_val": 1.433594, "memberB_ema_val": 1.421875}
+{"val_loss": 1.399511, "val_bpb": 2.0191, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 1.3995, "val_bpb": 2.019, "test_loss": 1.5263, "test_bpb": 2.202}

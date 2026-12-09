@@ -1,0 +1,101 @@
+CURVE: 8.4 0.067244
+member 0: dev_best=0.0820 val=0.0672 acc=0.9820 best_ep=43 cfg={"lr": 0.0009718739648680893, "weight_decay": 7.431237526220376e-05, "dropout": 0.42330879551073575, "emb_dim": 128, "n_filters": 128}
+CURVE: 14.2 0.085252
+member 1: dev_best=0.0605 val=0.0853 acc=0.9794 best_ep=24 cfg={"lr": 0.002618987339152277, "weight_decay": 3.806912993215e-05, "dropout": 0.4833087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 20.2 0.059148
+member 2: dev_best=0.1036 val=0.0591 acc=0.9871 best_ep=31 cfg={"lr": 0.0013524392464619793, "weight_decay": 5.686772652507948e-05, "dropout": 0.5433087955107357, "emb_dim": 128, "n_filters": 128}
+CURVE: 26.0 0.063821
+member 3: dev_best=0.0810 val=0.0638 acc=0.9871 best_ep=23 cfg={"lr": 0.0022201355471306943, "weight_decay": 8.494909985846865e-05, "dropout": 0.30330879551073575, "emb_dim": 128, "n_filters": 128}
+CURVE: 31.9 0.061105
+member 4: dev_best=0.0779 val=0.0611 acc=0.9897 best_ep=45 cfg={"lr": 0.0011464730667147026, "weight_decay": 4.3518166506192364e-05, "dropout": 0.3633087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 37.7 0.071202
+member 5: dev_best=0.0823 val=0.0712 acc=0.9794 best_ep=34 cfg={"lr": 0.00082386497425104, "weight_decay": 6.500750598077183e-05, "dropout": 0.43530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 43.7 0.056087
+member 6: dev_best=0.0652 val=0.0561 acc=0.9846 best_ep=36 cfg={"lr": 0.0015954076623989402, "weight_decay": 9.710831528802471e-05, "dropout": 0.49530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 49.5 0.070243
+member 7: dev_best=0.0787 val=0.0702 acc=0.9846 best_ep=22 cfg={"lr": 0.0020441018733442225, "weight_decay": 3.482099623813841e-05, "dropout": 0.5553087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 55.4 0.054635
+member 8: dev_best=0.0828 val=0.0546 acc=0.9871 best_ep=36 cfg={"lr": 0.0010555696684551405, "weight_decay": 5.20156592738143e-05, "dropout": 0.31530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 61.2 0.045652
+member 9: dev_best=0.0887 val=0.0457 acc=0.9846 best_ep=12 cfg={"lr": 0.0028445289175458095, "weight_decay": 7.770107412165721e-05, "dropout": 0.3753087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 67.1 0.060636
+member 10: dev_best=0.0615 val=0.0606 acc=0.9871 best_ep=45 cfg={"lr": 0.0014689084167280439, "weight_decay": 3.980511020093136e-05, "dropout": 0.3897087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 73.1 0.081420
+member 11: dev_best=0.0969 val=0.0814 acc=0.9846 best_ep=13 cfg={"lr": 0.0024113288637465447, "weight_decay": 5.9460936597228264e-05, "dropout": 0.4497087955107357, "emb_dim": 128, "n_filters": 128}
+CURVE: 78.9 0.057801
+member 12: dev_best=0.0851 val=0.0578 acc=0.9846 best_ep=44 cfg={"lr": 0.0012452048708692827, "weight_decay": 8.882284116718461e-05, "dropout": 0.5097087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 84.9 0.079476
+member 13: dev_best=0.0887 val=0.0795 acc=0.9794 best_ep=43 cfg={"lr": 0.0008948144606795891, "weight_decay": 4.550262684250521e-05, "dropout": 0.5697087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 90.7 0.086826
+member 14: dev_best=0.0671 val=0.0868 acc=0.9846 best_ep=38 cfg={"lr": 0.0017328007520788103, "weight_decay": 6.797189597094077e-05, "dropout": 0.3297087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 96.6 0.075083
+member 15: dev_best=0.0614 val=0.0751 acc=0.9820 best_ep=41 cfg={"lr": 0.001961390462346793, "weight_decay": 3.0460957723666377e-05, "dropout": 0.4017087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 102.4 0.056314
+member 16: dev_best=0.0987 val=0.0563 acc=0.9820 best_ep=46 cfg={"lr": 0.0009718739648680893, "weight_decay": 7.431237526220376e-05, "dropout": 0.42330879551073575, "emb_dim": 128, "n_filters": 128}
+CURVE: 108.2 0.043955
+member 17: dev_best=0.0981 val=0.0440 acc=0.9923 best_ep=27 cfg={"lr": 0.002618987339152277, "weight_decay": 3.806912993215e-05, "dropout": 0.4833087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 114.1 0.050776
+member 18: dev_best=0.0877 val=0.0508 acc=0.9871 best_ep=49 cfg={"lr": 0.0013524392464619793, "weight_decay": 5.686772652507948e-05, "dropout": 0.5433087955107357, "emb_dim": 128, "n_filters": 128}
+CURVE: 119.9 0.061453
+member 19: dev_best=0.0866 val=0.0615 acc=0.9820 best_ep=23 cfg={"lr": 0.0022201355471306943, "weight_decay": 8.494909985846865e-05, "dropout": 0.30330879551073575, "emb_dim": 128, "n_filters": 128}
+CURVE: 125.9 0.058043
+member 20: dev_best=0.0709 val=0.0580 acc=0.9871 best_ep=30 cfg={"lr": 0.0011464730667147026, "weight_decay": 4.3518166506192364e-05, "dropout": 0.3633087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 131.7 0.059370
+member 21: dev_best=0.0734 val=0.0594 acc=0.9820 best_ep=47 cfg={"lr": 0.00082386497425104, "weight_decay": 6.500750598077183e-05, "dropout": 0.43530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 137.7 0.043845
+member 22: dev_best=0.0784 val=0.0438 acc=0.9897 best_ep=33 cfg={"lr": 0.0015954076623989402, "weight_decay": 9.710831528802471e-05, "dropout": 0.49530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 143.6 0.072759
+member 23: dev_best=0.0741 val=0.0728 acc=0.9846 best_ep=27 cfg={"lr": 0.0020441018733442225, "weight_decay": 3.482099623813841e-05, "dropout": 0.5553087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 149.5 0.064482
+member 24: dev_best=0.0844 val=0.0645 acc=0.9820 best_ep=44 cfg={"lr": 0.0010555696684551405, "weight_decay": 5.20156592738143e-05, "dropout": 0.31530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 155.4 0.066265
+member 25: dev_best=0.0805 val=0.0663 acc=0.9794 best_ep=11 cfg={"lr": 0.0028445289175458095, "weight_decay": 7.770107412165721e-05, "dropout": 0.3753087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 161.2 0.097589
+member 26: dev_best=0.0659 val=0.0976 acc=0.9794 best_ep=50 cfg={"lr": 0.0014689084167280439, "weight_decay": 3.980511020093136e-05, "dropout": 0.3897087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 167.1 0.036432
+member 27: dev_best=0.0816 val=0.0364 acc=0.9923 best_ep=19 cfg={"lr": 0.0024113288637465447, "weight_decay": 5.9460936597228264e-05, "dropout": 0.4497087955107357, "emb_dim": 128, "n_filters": 128}
+CURVE: 173.0 0.082142
+member 28: dev_best=0.1028 val=0.0821 acc=0.9743 best_ep=33 cfg={"lr": 0.0012452048708692827, "weight_decay": 8.882284116718461e-05, "dropout": 0.5097087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 178.8 0.068027
+member 29: dev_best=0.1034 val=0.0680 acc=0.9794 best_ep=26 cfg={"lr": 0.0008948144606795891, "weight_decay": 4.550262684250521e-05, "dropout": 0.5697087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 184.8 0.072309
+member 30: dev_best=0.0843 val=0.0723 acc=0.9820 best_ep=22 cfg={"lr": 0.0017328007520788103, "weight_decay": 6.797189597094077e-05, "dropout": 0.3297087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 190.7 0.058588
+member 31: dev_best=0.0942 val=0.0586 acc=0.9897 best_ep=42 cfg={"lr": 0.001961390462346793, "weight_decay": 3.0460957723666377e-05, "dropout": 0.4017087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 196.6 0.061299
+member 32: dev_best=0.0812 val=0.0613 acc=0.9717 best_ep=35 cfg={"lr": 0.0009718739648680893, "weight_decay": 7.431237526220376e-05, "dropout": 0.42330879551073575, "emb_dim": 128, "n_filters": 128}
+CURVE: 202.5 0.086745
+member 33: dev_best=0.0754 val=0.0867 acc=0.9871 best_ep=30 cfg={"lr": 0.002618987339152277, "weight_decay": 3.806912993215e-05, "dropout": 0.4833087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 208.3 0.070629
+member 34: dev_best=0.0712 val=0.0706 acc=0.9769 best_ep=46 cfg={"lr": 0.0013524392464619793, "weight_decay": 5.686772652507948e-05, "dropout": 0.5433087955107357, "emb_dim": 128, "n_filters": 128}
+CURVE: 214.2 0.045756
+member 35: dev_best=0.0790 val=0.0458 acc=0.9897 best_ep=15 cfg={"lr": 0.0022201355471306943, "weight_decay": 8.494909985846865e-05, "dropout": 0.30330879551073575, "emb_dim": 128, "n_filters": 128}
+CURVE: 220.1 0.075535
+member 36: dev_best=0.0747 val=0.0755 acc=0.9743 best_ep=38 cfg={"lr": 0.0011464730667147026, "weight_decay": 4.3518166506192364e-05, "dropout": 0.3633087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 225.9 0.057196
+member 37: dev_best=0.0715 val=0.0572 acc=0.9846 best_ep=44 cfg={"lr": 0.00082386497425104, "weight_decay": 6.500750598077183e-05, "dropout": 0.43530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 231.8 0.065797
+member 38: dev_best=0.0927 val=0.0658 acc=0.9846 best_ep=24 cfg={"lr": 0.0015954076623989402, "weight_decay": 9.710831528802471e-05, "dropout": 0.49530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 237.6 0.061364
+member 39: dev_best=0.0708 val=0.0614 acc=0.9897 best_ep=37 cfg={"lr": 0.0020441018733442225, "weight_decay": 3.482099623813841e-05, "dropout": 0.5553087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 243.5 0.058002
+member 40: dev_best=0.0731 val=0.0580 acc=0.9846 best_ep=48 cfg={"lr": 0.0010555696684551405, "weight_decay": 5.20156592738143e-05, "dropout": 0.31530879551073576, "emb_dim": 128, "n_filters": 128}
+CURVE: 249.3 0.072262
+member 41: dev_best=0.0642 val=0.0723 acc=0.9846 best_ep=23 cfg={"lr": 0.0028445289175458095, "weight_decay": 7.770107412165721e-05, "dropout": 0.3753087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 255.2 0.060915
+member 42: dev_best=0.0646 val=0.0609 acc=0.9871 best_ep=30 cfg={"lr": 0.0014689084167280439, "weight_decay": 3.980511020093136e-05, "dropout": 0.3897087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 261.0 0.070284
+member 43: dev_best=0.0959 val=0.0703 acc=0.9846 best_ep=22 cfg={"lr": 0.0024113288637465447, "weight_decay": 5.9460936597228264e-05, "dropout": 0.4497087955107357, "emb_dim": 128, "n_filters": 128}
+CURVE: 266.8 0.059221
+member 44: dev_best=0.0982 val=0.0592 acc=0.9846 best_ep=45 cfg={"lr": 0.0012452048708692827, "weight_decay": 8.882284116718461e-05, "dropout": 0.5097087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 272.7 0.070014
+member 45: dev_best=0.0878 val=0.0700 acc=0.9846 best_ep=29 cfg={"lr": 0.0008948144606795891, "weight_decay": 4.550262684250521e-05, "dropout": 0.5697087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 278.5 0.071390
+member 46: dev_best=0.0623 val=0.0714 acc=0.9743 best_ep=40 cfg={"lr": 0.0017328007520788103, "weight_decay": 6.797189597094077e-05, "dropout": 0.3297087955107358, "emb_dim": 128, "n_filters": 128}
+CURVE: 284.3 0.050521
+member 47: dev_best=0.0790 val=0.0505 acc=0.9846 best_ep=20 cfg={"lr": 0.001961390462346793, "weight_decay": 3.0460957723666377e-05, "dropout": 0.4017087955107358, "emb_dim": 128, "n_filters": 128}
+tau_ce(dev)={"0.85": 0.0609, "0.925": 0.0581, "1.0": 0.056, "1.08": 0.0546} tau*=1.08
+{"round": 7, "members": 48, "dev_best_mean": 0.0806, "dev_best_min": 0.0605, "tau_star": 1.08, "train_seconds": 282.7, "device": "cuda"}
+{"val_loss": 0.040983, "val_acc": 0.9897, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.041, "val_acc": 0.9897, "test_loss": 0.0544, "test_acc": 0.9821}

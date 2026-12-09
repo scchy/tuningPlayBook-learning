@@ -1,0 +1,19 @@
+/home/scc/anaconda3/envs/LLM/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+The tokenizer you are loading from 'microsoft/deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[deb] epoch 1: val_ce=0.1230 (31.7s) *
+[deb] epoch 2: val_ce=0.0846 (64.6s) *
+[deb] epoch 3: val_ce=0.0739 (97.5s) *
+[deb] epoch 4: val_ce=0.0618 (130.3s) *
+[deb] epoch 5: val_ce=0.0619 (163.0s)
+[deb] epoch 6: val_ce=0.0558 (195.9s) *
+[deb] epoch 7: val_ce=0.0559 (216.3s)
+[deb] best val_ce=0.0558
+[lin] fitted (231.1s)
+[blend] w_deb=0.4 split=(0.1, 0.7, 0.2) T2=0.7 val_ce=0.0214 (deb=0.0558)
+{"val_loss": 0.021436, "val_acc": 0.9949, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.0214, "val_acc": 0.9949, "test_loss": 0.0404, "test_acc": 0.9897}

@@ -1,0 +1,91 @@
+/home/scc/anaconda3/envs/LLM/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+The tokenizer you are loading from 'microsoft/deberta-v3-xsmall' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-xsmall and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[deberta-v3-xsmalls42] step 40: val_loss=1.3868 val_acc=0.2288 (3.2s) *
+[deberta-v3-xsmalls42] step 80: val_loss=1.3066 val_acc=0.3342 (6.1s) *
+[deberta-v3-xsmalls42] step 120: val_loss=0.7738 val_acc=0.8380 (9.1s) *
+[deberta-v3-xsmalls42] step 160: val_loss=0.3960 val_acc=0.9152 (12.1s) *
+[deberta-v3-xsmalls42] step 200: val_loss=0.2511 val_acc=0.9383 (15.1s) *
+[deberta-v3-xsmalls42] step 240: val_loss=0.1964 val_acc=0.9563 (18.0s) *
+[deberta-v3-xsmalls42] step 280: val_loss=0.1589 val_acc=0.9589 (21.0s) *
+[deberta-v3-xsmalls42] step 320: val_loss=0.1724 val_acc=0.9589 (24.0s)
+[deberta-v3-xsmalls42] step 360: val_loss=0.1594 val_acc=0.9589 (27.0s)
+[deberta-v3-xsmalls42] step 400: val_loss=0.1678 val_acc=0.9614 (29.9s)
+[deberta-v3-xsmalls42] step 440: val_loss=0.1428 val_acc=0.9640 (32.9s) *
+[deberta-v3-xsmalls42] step 480: val_loss=0.1278 val_acc=0.9717 (35.9s) *
+[deberta-v3-xsmalls42] step 520: val_loss=0.1438 val_acc=0.9614 (38.9s)
+[deberta-v3-xsmalls42] step 560: val_loss=0.1288 val_acc=0.9692 (41.9s)
+[deberta-v3-xsmalls42] step 600: val_loss=0.1550 val_acc=0.9692 (44.8s)
+[deberta-v3-xsmalls42] step 640: val_loss=0.1422 val_acc=0.9692 (47.8s)
+[deberta-v3-xsmalls42] step 680: val_loss=0.1445 val_acc=0.9692 (50.8s)
+[deberta-v3-xsmalls42] step 720: val_loss=0.1403 val_acc=0.9692 (53.8s)
+[deberta-v3-xsmalls42] step 760: val_loss=0.1385 val_acc=0.9692 (56.8s)
+[deberta-v3-xsmalls42] best single val_loss=0.1278 acc=0.9717 steps=792
+The tokenizer you are loading from 'microsoft/deberta-v3-xsmall' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-xsmall and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[deberta-v3-xsmalls1042] step 40: val_loss=1.3830 val_acc=0.2725 (2.9s) *
+[deberta-v3-xsmalls1042] step 80: val_loss=1.2853 val_acc=0.3162 (5.9s) *
+[deberta-v3-xsmalls1042] step 120: val_loss=0.9761 val_acc=0.7249 (8.9s) *
+[deberta-v3-xsmalls1042] step 160: val_loss=0.6352 val_acc=0.9023 (11.9s) *
+[deberta-v3-xsmalls1042] step 200: val_loss=0.3289 val_acc=0.9254 (14.8s) *
+[deberta-v3-xsmalls1042] step 240: val_loss=0.2258 val_acc=0.9434 (17.8s) *
+[deberta-v3-xsmalls1042] step 280: val_loss=0.1913 val_acc=0.9512 (20.8s) *
+[deberta-v3-xsmalls1042] step 320: val_loss=0.1801 val_acc=0.9486 (23.8s) *
+[deberta-v3-xsmalls1042] step 360: val_loss=0.1697 val_acc=0.9537 (26.8s) *
+[deberta-v3-xsmalls1042] step 400: val_loss=0.1606 val_acc=0.9563 (29.8s) *
+[deberta-v3-xsmalls1042] step 440: val_loss=0.1508 val_acc=0.9640 (32.8s) *
+[deberta-v3-xsmalls1042] step 480: val_loss=0.1666 val_acc=0.9563 (35.8s)
+[deberta-v3-xsmalls1042] step 520: val_loss=0.1559 val_acc=0.9640 (38.7s)
+[deberta-v3-xsmalls1042] step 560: val_loss=0.1506 val_acc=0.9640 (41.7s) *
+[deberta-v3-xsmalls1042] step 600: val_loss=0.1661 val_acc=0.9614 (44.7s)
+[deberta-v3-xsmalls1042] step 640: val_loss=0.1524 val_acc=0.9666 (47.7s)
+[deberta-v3-xsmalls1042] step 680: val_loss=0.1547 val_acc=0.9640 (50.7s)
+[deberta-v3-xsmalls1042] step 720: val_loss=0.1552 val_acc=0.9640 (53.7s)
+[deberta-v3-xsmalls1042] step 760: val_loss=0.1558 val_acc=0.9614 (56.7s)
+[deberta-v3-xsmalls1042] best single val_loss=0.1506 acc=0.9640 steps=793
+Some weights of DistilBertForSequenceClassification were not initialized from the model checkpoint at distilbert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight', 'pre_classifier.bias', 'pre_classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[distilbert-base-uncaseds42] step 40: val_loss=1.2671 val_acc=0.7429 (1.8s) *
+[distilbert-base-uncaseds42] step 80: val_loss=0.4611 val_acc=0.9537 (3.6s) *
+[distilbert-base-uncaseds42] step 120: val_loss=0.1594 val_acc=0.9692 (5.4s) *
+[distilbert-base-uncaseds42] step 160: val_loss=0.1159 val_acc=0.9717 (7.2s) *
+[distilbert-base-uncaseds42] step 200: val_loss=0.1098 val_acc=0.9692 (9.1s) *
+[distilbert-base-uncaseds42] step 240: val_loss=0.1173 val_acc=0.9717 (10.9s)
+[distilbert-base-uncaseds42] step 280: val_loss=0.1121 val_acc=0.9743 (12.7s)
+[distilbert-base-uncaseds42] step 320: val_loss=0.1107 val_acc=0.9769 (14.5s)
+[distilbert-base-uncaseds42] step 360: val_loss=0.0937 val_acc=0.9820 (16.4s) *
+[distilbert-base-uncaseds42] step 400: val_loss=0.0945 val_acc=0.9820 (18.2s)
+[distilbert-base-uncaseds42] step 440: val_loss=0.0906 val_acc=0.9846 (20.0s) *
+[distilbert-base-uncaseds42] step 480: val_loss=0.0923 val_acc=0.9820 (21.8s)
+[distilbert-base-uncaseds42] step 520: val_loss=0.0949 val_acc=0.9846 (23.7s)
+[distilbert-base-uncaseds42] step 560: val_loss=0.1032 val_acc=0.9820 (25.5s)
+[distilbert-base-uncaseds42] step 600: val_loss=0.1195 val_acc=0.9743 (27.3s)
+[distilbert-base-uncaseds42] step 640: val_loss=0.0984 val_acc=0.9846 (29.1s)
+[distilbert-base-uncaseds42] step 680: val_loss=0.0996 val_acc=0.9846 (31.0s)
+[distilbert-base-uncaseds42] step 720: val_loss=0.1000 val_acc=0.9846 (32.8s)
+[distilbert-base-uncaseds42] step 760: val_loss=0.0991 val_acc=0.9820 (34.6s)
+[distilbert-base-uncaseds42] step 800: val_loss=0.1048 val_acc=0.9794 (36.4s)
+[distilbert-base-uncaseds42] step 840: val_loss=0.0991 val_acc=0.9846 (38.3s)
+[distilbert-base-uncaseds42] step 880: val_loss=0.0982 val_acc=0.9846 (40.1s)
+[distilbert-base-uncaseds42] step 920: val_loss=0.1051 val_acc=0.9794 (41.9s)
+[distilbert-base-uncaseds42] step 960: val_loss=0.1010 val_acc=0.9846 (43.7s)
+[distilbert-base-uncaseds42] step 1000: val_loss=0.1022 val_acc=0.9846 (45.6s)
+[distilbert-base-uncaseds42] step 1040: val_loss=0.1028 val_acc=0.9846 (47.4s)
+[distilbert-base-uncaseds42] step 1080: val_loss=0.1024 val_acc=0.9846 (49.2s)
+[distilbert-base-uncaseds42] step 1120: val_loss=0.1021 val_acc=0.9846 (51.1s)
+[distilbert-base-uncaseds42] step 1160: val_loss=0.1022 val_acc=0.9846 (52.9s)
+[distilbert-base-uncaseds42] step 1200: val_loss=0.1022 val_acc=0.9846 (54.7s)
+[distilbert-base-uncaseds42] step 1240: val_loss=0.1021 val_acc=0.9846 (56.5s)
+[distilbert-base-uncaseds42] step 1280: val_loss=0.1021 val_acc=0.9846 (58.4s)
+[distilbert-base-uncaseds42] best single val_loss=0.0906 acc=0.9846 steps=1289
+[lr-word12] dim=81914 val_loss=0.0981 (7.2s)
+[lr-char34] dim=80604 val_loss=0.1178 (18.3s)
+[members] 5 members, single losses: [0.1276, 0.1502, 0.0906, 0.0981, 0.1178]
+[blend] best val_loss=0.0248 w=[0.087 0.025 0.039 0.372 0.477] T=0.419
+{"run_seconds": 205.9}
+{"val_loss": 0.024804, "val_acc": 0.9923, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.0248, "val_acc": 0.9923, "test_loss": 0.0431, "test_acc": 0.9872}

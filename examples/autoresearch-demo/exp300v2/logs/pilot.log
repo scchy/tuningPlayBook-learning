@@ -1,0 +1,7 @@
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r1
+=== [2026-12-08 10:02:44] 发射 cls_A_run1（r1）===
+--- 隔离审计 cls_A_run1（agent rc=0）
+--- [10:48:07] 统一评测 cls_A_run1
+--- cls_A_run1 完成（v2.3，finalize）
+=== 跳过已完成 cls_B_run1 ===
+PILOT_DONE [2026-12-08 10:53:00]：已停止；人工审核通过后再运行 full

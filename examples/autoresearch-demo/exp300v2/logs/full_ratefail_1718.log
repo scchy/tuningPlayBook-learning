@@ -1,0 +1,50 @@
+=== 跳过已完成 cls_C_run1 ===
+=== 跳过已完成 lm_A_run1 ===
+=== 跳过已完成 lm_B_run1 ===
+=== 跳过已完成 lm_C_run1 ===
+=== 跳过已完成 cls_A_run2 ===
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r2
+=== [2026-12-08 16:43:51] 发射 cls_B_run2（r2）===
+--- 隔离审计 cls_B_run2（agent rc=1）
+FAIL: cls_B_run2 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r3
+=== [2026-12-08 16:46:52] 发射 cls_C_run2（r3）===
+--- 隔离审计 cls_C_run2（agent rc=1）
+FAIL: cls_C_run2 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r4
+=== [2026-12-08 16:49:56] 发射 lm_A_run2（r4）===
+--- 隔离审计 lm_A_run2（agent rc=1）
+FAIL: lm_A_run2 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r5
+=== [2026-12-08 16:53:04] 发射 lm_B_run2（r5）===
+--- 隔离审计 lm_B_run2（agent rc=1）
+FAIL: lm_B_run2 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r6
+=== [2026-12-08 16:56:10] 发射 lm_C_run2（r6）===
+--- 隔离审计 lm_C_run2（agent rc=1）
+FAIL: lm_C_run2 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r1
+=== [2026-12-08 16:59:17] 发射 cls_A_run3（r1）===
+--- 隔离审计 cls_A_run3（agent rc=1）
+FAIL: cls_A_run3 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r2
+=== [2026-12-08 17:02:27] 发射 cls_B_run3（r2）===
+--- 隔离审计 cls_B_run3（agent rc=1）
+FAIL: cls_B_run3 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r3
+=== [2026-12-08 17:06:09] 发射 cls_C_run3（r3）===
+--- 隔离审计 cls_C_run3（agent rc=1）
+FAIL: cls_C_run3 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r4
+=== [2026-12-08 17:09:14] 发射 lm_A_run3（r4）===
+--- 隔离审计 lm_A_run3（agent rc=1）
+FAIL: lm_A_run3 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r5
+=== [2026-12-08 17:12:08] 发射 lm_B_run3（r5）===
+--- 隔离审计 lm_B_run3（agent rc=1）
+FAIL: lm_B_run3 agent 非零退出（1），本次不计入有效 n=3
+--- 已清除跨 run 记忆：/home/scc/.claude/projects/-home-scc-sccWork-exp300v2-r6
+=== [2026-12-08 17:15:24] 发射 lm_C_run3（r6）===
+--- 隔离审计 lm_C_run3（agent rc=1）
+FAIL: lm_C_run3 agent 非零退出（1），本次不计入有效 n=3
+DONE_WITH_FAILURES [2026-12-08 17:18:29]：cls/B/run2 cls/C/run2 lm/A/run2 lm/B/run2 lm/C/run2 cls/A/run3 cls/B/run3 cls/C/run3 lm/A/run3 lm/B/run3 lm/C/run3

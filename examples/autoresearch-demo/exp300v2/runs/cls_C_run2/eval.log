@@ -1,0 +1,16 @@
+  C=128.0: cv3_logloss=0.0729
+  C=256.0: cv3_logloss=0.0656
+  C=512.0: cv3_logloss=0.0604
+chosen C=512.0 (216s)
+logreg done (266s)
+/home/scc/anaconda3/envs/LLM/lib/python3.10/site-packages/transformers/convert_slow_tokenizer.py:566: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+The tokenizer you are loading from 'microsoft/deberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-base and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+fusion: geo w_deb=0.0 w_l1=1.0 w_l2=0.0 val_loss=0.0296 (deb=1.3858 l1=0.0296 l2=0.0467)
+{"val_loss": 0.029587, "val_acc": 0.9949, "epochs": 1, "steps": 49, "C": 512.0, "weights": [0.0, 1.0, 0.0], "seconds": 277.2}
+{"val_loss": 0.029587, "val_acc": 0.9949, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 0.0296, "val_acc": 0.9949, "test_loss": 0.0464, "test_acc": 0.9897}

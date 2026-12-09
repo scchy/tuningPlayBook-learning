@@ -1,0 +1,40 @@
+  [m0] step 200 val=1.9172 best=1.9172 (10s)
+  [m0] step 400 val=1.6303 best=1.6303 (18s)
+  [m0] step 600 val=1.5106 best=1.5106 (27s)
+  [m0] step 800 val=1.4482 best=1.4482 (36s)
+  [m0] step 1000 val=1.4423 best=1.4423 (45s)
+[m0] done: best_single=1.4423 steps=1067 ens(1)=1.4423[kept] wall=49s
+  [m1] step 200 val=1.9576 best=1.9576 (10s)
+  [m1] step 400 val=1.6198 best=1.6198 (19s)
+  [m1] step 600 val=1.4978 best=1.4978 (28s)
+  [m1] step 800 val=1.4378 best=1.4378 (36s)
+  [m1] step 1000 val=1.4272 best=1.4272 (45s)
+[m1] done: best_single=1.4272 steps=1074 ens(2)=1.3789[kept] wall=98s
+  [m2] step 200 val=1.9410 best=1.9410 (9s)
+  [m2] step 400 val=1.6012 best=1.6012 (18s)
+  [m2] step 600 val=1.4856 best=1.4856 (27s)
+  [m2] step 800 val=1.4287 best=1.4287 (36s)
+  [m2] step 1000 val=1.4275 best=1.4275 (45s)
+[m2] done: best_single=1.4275 steps=1092 ens(3)=1.3590[kept] wall=146s
+  [m3] step 200 val=2.0174 best=2.0174 (9s)
+  [m3] step 400 val=1.5742 best=1.5742 (18s)
+  [m3] step 600 val=1.4663 best=1.4663 (27s)
+  [m3] step 800 val=1.4391 best=1.4391 (35s)
+  [m3] step 1000 val=1.4639 best=1.4391 (44s)
+[m3] done: best_single=1.4391 steps=1097 ens(4)=1.3492[kept] wall=195s
+  [m4] step 200 val=1.9643 best=1.9643 (9s)
+  [m4] step 400 val=1.5905 best=1.5905 (18s)
+  [m4] step 600 val=1.4692 best=1.4692 (27s)
+  [m4] step 800 val=1.4280 best=1.4280 (35s)
+  [m4] step 1000 val=1.4421 best=1.4280 (44s)
+[m4] done: best_single=1.4280 steps=1094 ens(5)=1.3436[kept] wall=244s
+  [m5] step 200 val=2.0446 best=2.0446 (9s)
+  [m5] step 400 val=1.5789 best=1.5789 (18s)
+  [m5] step 600 val=1.4731 best=1.4731 (27s)
+  [m5] step 800 val=1.4285 best=1.4285 (35s)
+  [m5] step 1000 val=1.4321 best=1.4285 (44s)
+[m5] done: best_single=1.4285 steps=1094 ens(6)=1.3408[kept] wall=292s
+{"val_loss": 1.340815, "kind": "ensemble", "n_members": 6, "seconds": 292.5}
+{"val_loss": 1.340816, "val_bpb": 1.9344, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 1.3408, "val_bpb": 1.934, "test_loss": 1.4716, "test_bpb": 2.123}

@@ -11,6 +11,8 @@ package-lock.json
 
 # 临时文件
 *.log
+# exp300v2 实验证据日志（审计/评测/事故记录，须入库）
+!examples/autoresearch-demo/exp300v2/**/*.log
 
 # Python
 __pycache__/

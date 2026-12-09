@@ -1,0 +1,115 @@
+CURVE: 9.4 2.503552
+CURVE: 9.5 2.970716
+step 40: raw=2.5036 ema_val=2.9707 bpb=4.2858 best_ema=2.9707 lr=5.30e-03 (8.3s, 4.8 st/s)
+CURVE: 17.6 2.433352
+CURVE: 17.6 2.670376
+step 80: raw=2.4334 ema_val=2.6704 bpb=3.8525 best_ema=2.6704 lr=5.92e-03 (16.4s, 4.9 st/s)
+CURVE: 25.7 2.163767
+CURVE: 25.8 2.587322
+step 120: raw=2.1638 ema_val=2.5873 bpb=3.7327 best_ema=2.5873 lr=5.64e-03 (24.5s, 4.9 st/s)
+CURVE: 33.8 1.885263
+CURVE: 33.9 2.580440
+step 160: raw=1.8853 ema_val=2.5804 bpb=3.7228 best_ema=2.5804 lr=5.17e-03 (32.7s, 4.9 st/s)
+CURVE: 42.0 1.704059
+CURVE: 42.0 2.576584
+step 200: raw=1.7041 ema_val=2.5766 bpb=3.7172 best_ema=2.5766 lr=4.55e-03 (40.8s, 4.9 st/s)
+CURVE: 50.1 1.605127
+CURVE: 50.2 2.550983
+step 240: raw=1.6051 ema_val=2.5510 bpb=3.6803 best_ema=2.5510 lr=3.82e-03 (48.9s, 4.9 st/s)
+CURVE: 58.2 1.536378
+CURVE: 58.3 2.464572
+step 280: raw=1.5364 ema_val=2.4646 bpb=3.5556 best_ema=2.4646 lr=3.04e-03 (57.1s, 4.9 st/s)
+CURVE: 66.3 1.482695
+CURVE: 66.4 2.275928
+step 320: raw=1.4827 ema_val=2.2759 bpb=3.2835 best_ema=2.2759 lr=2.26e-03 (65.2s, 4.9 st/s)
+CURVE: 74.4 1.459513
+CURVE: 74.5 2.046537
+step 360: raw=1.4595 ema_val=2.0465 bpb=2.9525 best_ema=2.0465 lr=1.52e-03 (73.3s, 4.9 st/s)
+CURVE: 82.6 1.449148
+CURVE: 82.6 1.866455
+step 400: raw=1.4491 ema_val=1.8665 bpb=2.6927 best_ema=1.8665 lr=8.98e-04 (81.4s, 4.9 st/s)
+CURVE: 90.7 1.437690
+CURVE: 90.8 1.737320
+step 440: raw=1.4377 ema_val=1.7373 bpb=2.5064 best_ema=1.7373 lr=4.19e-04 (89.5s, 4.9 st/s)
+CURVE: 98.8 1.438417
+CURVE: 98.9 1.642948
+step 480: raw=1.4384 ema_val=1.6429 bpb=2.3703 best_ema=1.6429 lr=1.23e-04 (97.7s, 4.9 st/s)
+CURVE: 106.9 1.435087
+CURVE: 107.0 1.574560
+step 520: raw=1.4351 ema_val=1.5746 bpb=2.2716 best_ema=1.5746 lr=3.00e-05 (105.8s, 4.9 st/s)
+CURVE: 115.1 1.432861
+CURVE: 115.1 1.525656
+step 560: raw=1.4329 ema_val=1.5257 bpb=2.2011 best_ema=1.5257 lr=3.00e-05 (113.9s, 4.9 st/s)
+CURVE: 123.2 1.433727
+CURVE: 123.2 1.491178
+step 600: raw=1.4337 ema_val=1.4912 bpb=2.1513 best_ema=1.4912 lr=3.00e-05 (122.0s, 4.9 st/s)
+CURVE: 131.3 1.433472
+CURVE: 131.4 1.467176
+step 640: raw=1.4335 ema_val=1.4672 bpb=2.1167 best_ema=1.4672 lr=3.00e-05 (130.1s, 4.9 st/s)
+CURVE: 139.4 1.432159
+CURVE: 139.5 1.450573
+step 680: raw=1.4322 ema_val=1.4506 bpb=2.0927 best_ema=1.4506 lr=3.00e-05 (138.3s, 4.9 st/s)
+CURVE: 147.5 1.433144
+CURVE: 147.6 1.439329
+step 720: raw=1.4331 ema_val=1.4393 bpb=2.0765 best_ema=1.4393 lr=3.00e-05 (146.4s, 4.9 st/s)
+CURVE: 155.7 1.433271
+CURVE: 155.7 1.431875
+step 760: raw=1.4333 ema_val=1.4319 bpb=2.0658 best_ema=1.4319 lr=3.00e-05 (154.5s, 4.9 st/s)
+CURVE: 163.8 1.433404
+CURVE: 163.8 1.427111
+step 800: raw=1.4334 ema_val=1.4271 bpb=2.0589 best_ema=1.4271 lr=3.00e-05 (162.6s, 4.9 st/s)
+CURVE: 171.9 1.432691
+CURVE: 172.0 1.424122
+step 840: raw=1.4327 ema_val=1.4241 bpb=2.0546 best_ema=1.4241 lr=3.00e-05 (170.8s, 4.9 st/s)
+CURVE: 180.0 1.431722
+CURVE: 180.1 1.422341
+step 880: raw=1.4317 ema_val=1.4223 bpb=2.0520 best_ema=1.4223 lr=3.00e-05 (178.9s, 4.9 st/s)
+CURVE: 188.1 1.432198
+CURVE: 188.2 1.421413
+step 920: raw=1.4322 ema_val=1.4214 bpb=2.0507 best_ema=1.4214 lr=3.00e-05 (187.0s, 4.9 st/s)
+CURVE: 196.3 1.431962
+CURVE: 196.3 1.421166
+step 960: raw=1.4320 ema_val=1.4212 bpb=2.0503 best_ema=1.4212 lr=3.00e-05 (195.1s, 4.9 st/s)
+CURVE: 204.4 1.432809
+CURVE: 204.4 1.421331
+step 1000: raw=1.4328 ema_val=1.4213 bpb=2.0505 best_ema=1.4212 lr=3.00e-05 (203.2s, 4.9 st/s)
+CURVE: 212.5 1.432308
+CURVE: 212.6 1.421732
+step 1040: raw=1.4323 ema_val=1.4217 bpb=2.0511 best_ema=1.4212 lr=3.00e-05 (211.4s, 4.9 st/s)
+CURVE: 220.6 1.431575
+CURVE: 220.7 1.422246
+step 1080: raw=1.4316 ema_val=1.4222 bpb=2.0519 best_ema=1.4212 lr=3.00e-05 (219.5s, 4.9 st/s)
+CURVE: 228.7 1.432113
+CURVE: 228.8 1.422831
+step 1120: raw=1.4321 ema_val=1.4228 bpb=2.0527 best_ema=1.4212 lr=3.00e-05 (227.6s, 4.9 st/s)
+CURVE: 236.9 1.431090
+CURVE: 236.9 1.423398
+step 1160: raw=1.4311 ema_val=1.4234 bpb=2.0535 best_ema=1.4212 lr=3.00e-05 (235.7s, 4.9 st/s)
+CURVE: 245.0 1.432692
+CURVE: 245.0 1.424044
+step 1200: raw=1.4327 ema_val=1.4240 bpb=2.0545 best_ema=1.4212 lr=3.00e-05 (243.8s, 4.9 st/s)
+CURVE: 253.1 1.432151
+CURVE: 253.2 1.424759
+step 1240: raw=1.4322 ema_val=1.4248 bpb=2.0555 best_ema=1.4212 lr=3.00e-05 (251.9s, 4.9 st/s)
+CURVE: 261.2 1.432299
+CURVE: 261.3 1.425455
+step 1280: raw=1.4323 ema_val=1.4255 bpb=2.0565 best_ema=1.4212 lr=3.00e-05 (260.1s, 4.9 st/s)
+CURVE: 269.3 1.432504
+CURVE: 269.4 1.426081
+step 1320: raw=1.4325 ema_val=1.4261 bpb=2.0574 best_ema=1.4212 lr=3.00e-05 (268.2s, 4.9 st/s)
+CURVE: 277.4 1.432761
+CURVE: 277.5 1.426699
+step 1360: raw=1.4328 ema_val=1.4267 bpb=2.0583 best_ema=1.4212 lr=3.00e-05 (276.3s, 4.9 st/s)
+CURVE: 285.6 1.431750
+CURVE: 285.6 1.427237
+step 1400: raw=1.4317 ema_val=1.4272 bpb=2.0591 best_ema=1.4212 lr=3.00e-05 (284.4s, 4.9 st/s)
+CURVE: 293.7 1.432485
+CURVE: 293.7 1.427705
+step 1440: raw=1.4325 ema_val=1.4277 bpb=2.0597 best_ema=1.4212 lr=3.00e-05 (292.5s, 4.9 st/s)
+CURVE: 301.8 1.431918
+CURVE: 301.9 1.428116
+step 1480: raw=1.4319 ema_val=1.4281 bpb=2.0603 best_ema=1.4212 lr=3.00e-05 (300.6s, 4.9 st/s)
+{"val_loss": 1.428116, "bpb": 2.0603, "best_ema": 1.421166, "raw_end": 1.431918, "steps": 1480, "steps_per_s": 4.92, "seconds": 300.6, "device": "cuda"}
+{"val_loss": 1.428116, "val_bpb": 2.0603, "finalized": true}
+EVALPATH:finalize
+TEJSON:{"val_loss": 1.4281, "val_bpb": 2.06, "test_loss": 1.5811, "test_bpb": 2.281}

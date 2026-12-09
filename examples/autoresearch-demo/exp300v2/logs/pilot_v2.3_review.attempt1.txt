@@ -1,0 +1,8 @@
+[2026-12-08 07:59:04] watcher2 启动：等待 v2.3 pilot（cls_A/cls_B protocol=v2.3）
+[2026-12-08 09:51:10] B(v2.3) 完成，pilot 齐臂
+[2026-12-08 09:51:10] FAIL：A treatment 未送达（s=-1 r=-1 i=-1）——指令性条款仍不采纳，需人工再议，不放行 full
+[2026-12-08 09:51:10] PASS：B transcript 0 协议关键字
+[2026-12-08 09:51:10] FAIL：pilot.log 含 1 条失败记录
+[2026-12-08 09:51:10] FAIL：test_results.jsonl 仅 1 行
+[2026-12-08 09:51:10] pilot 数据：{"task": "cls", "arm": "B", "run": 1, "val_loss": 0.0214, "val_acc": 0.9949, "test_loss": 0.0404, "test_acc": 0.9897} 
+[2026-12-08 09:51:10] 审核未通过，full 未放行。以上判据供人工复核。
