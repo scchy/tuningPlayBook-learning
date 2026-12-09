@@ -237,7 +237,7 @@ def fig_cls_band(path):
     ax.grid(axis="y", which="both", color=GRID, lw=0.7)
     ax.set_title("B 的验证成绩逐轮俯冲——同臂 3 次运行同向，无一例外",
                  fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
-    ax.text(0, 1.015, "分类任务 · 粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.2）· 轮次记录不全者以末值延伸",
+    ax.text(0, 1.015, "分类任务 · 折线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.2）· 轮次记录不全者以末值延伸",
             transform=ax.transAxes, fontsize=10, color=MUTED)
     fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
@@ -312,7 +312,7 @@ def fig_lm_band(path):
     _style(ax)
     ax.set_title("A 的带宽自中段拉开——方差的故事贯穿研究全程",
                  fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
-    ax.text(0, 1.015, "LM 任务 · 粗线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.2）",
+    ax.text(0, 1.015, "LM 任务 · 折线=同臂 3 次运行同轮均值，色带=均值±1σ（透明度 0.2）",
             transform=ax.transAxes, fontsize=10, color=MUTED)
     fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
