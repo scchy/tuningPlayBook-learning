@@ -2,7 +2,7 @@
 
 ## 发布操作（本节不要粘贴）
 
-- **本次发布不使用**：X 首发只发 `x-longform.md` 的一条 Premium 长帖；第二天再发公众号完整正文。
+- **本次发布不使用**：X 首发只发 `x-longform.md` 的一篇富文本 Articles；第二天再发公众号完整正文。
 - P4 依次附 `v2-cls-val-test-slope.png`、`v2-cls-runs-band.png`，分别呈现分类任务终局与研究过程。
 - P6 依次附 `v2-lm-test-spread.png`、`v2-lm-runs-band.png`，分别呈现 LM 任务终局与研究过程。图片都在 `writing/assets/`。
 - P1 使用 🧵 标示 thread；P9 放仓库链接，其余推不重复引流。
