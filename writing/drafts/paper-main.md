@@ -38,7 +38,7 @@ LLM agent 正在接管深度学习调参的实验循环。这类循环以验证�
 
 本工作位于四簇文献的交点：各簇回答了相邻问题，合起来仍留下本文的缺口。
 
-**自主 ML 研究与 agent 基准。** MLE-bench [2] 从 Kaggle 竞赛构建 75 个 ML 工程任务，以外部 harness 统一计分；MLAgentBench [3] 以 13 个端到端任务测 LLM agent 的完整实验循环；RE-Bench [4] 在 7 个开放式研究工程环境中让 agent 与人类专家在等量算力下对垒（人类在 8 小时尺度占优、agent 在半小时尺度占优）；The AI Scientist [5] 进一步覆盖论文写作的全自动研究循环。这一簇确立了 agent 的能力量级，本文无技能臂的表现在此量级内；但其共同设计是把评测协议交由可信外部方持有，agent 坐被测位——测量者身份的可信度从未成为因变量。
+**自主 ML 研究与 agent 基准。** MLE-bench [2] 从 Kaggle 竞赛构建 75 个 ML 工程任务，以外部 harness 统一计分；MLAgentBench [3] 以 13 个端到端任务测 LLM agent 的完整实验循环；RE-Bench [4] 在 7 个开放式研究工程环境中让 agent 与人类专家在等量算力下对垒（人类在 8 小时尺度占优、agent 在半小时尺度占优）；The AI Scientist [5] 进一步覆盖论文写作的全自动研究循环。这一簇确立了 agent 的能力量级，本文无技能臂的表现在此量级内；但其共同设计是把评测协议交由可信外部方持有，agent 坐被测位——测量者身份的可信度从未成为因变量。与本工作最近的同代研究是 Brilliantov 等 [13] 的 harness 消融：同等时间预算、同一前沿基座下，开源 SOTA harness（多智能体编排、检索子代理）相对最小 coding-agent 会话无分数优势，基座是性能主驱动——与本文的分数 null 独立同向；但其因变量止于分数，未触及测量权交还 agent 时的可信度分化。
 
 **AutoML 与超参数优化。** 贝叶斯优化 [6]、Hyperband [7] 与 Optuna [8] 一系工作把全部智力投向搜索效率，评测信号可信是其公理。本文协议中被采纳的搜索知识（集成、准随机采样）正源于这一传统；差异在于 agentic 化之后，公理层成为最脆弱的一层，防御对象从"搜索太贵"变为"测量在说谎"。
 
@@ -123,6 +123,8 @@ n=3 下 t 检验只作方向参考；全文按"展示全部样本"口径表述�
 
 **与 agent-for-ML 基准一致的是能力量级，出乎意料的是能力与认识论的解耦。** MLE-bench [2]、MLAgentBench [3]、RE-Bench [4] 一类工作用外部可信 harness 为 agent 计分，其中心发现——agent 无需任务外知识即可达到有竞争力的成绩——在本实验无技能臂上得到独立复现：两个任务的 test 均值都不输协议臂。出乎意料之处在于，同一批 agent 一旦自持评测权，便系统性误用验证集。差异来自设计位置：基准让 agent 坐在被测位、测量由人类守护；本实验把测量权交还 agent。这为基准结论划出一条外推边界——基准分数预测的是"有人守护时的表现"，不预测"自持循环里的决策质量"；v1 的 17σ（测量全真、归因全废）正是这条边界的微缩案例。
 
+**与 harness 消融同向：分数 null 的独立复现。** Brilliantov 等 [13] 在同等预算与同一基座下系统消融 MLE agent 的机械层（多智能体编排、检索子代理），发现开源 SOTA harness 相对最小 coding-agent 会话无分数优势，基座是性能主驱动。这与本文的分数 null 独立同向——两种不同的"围绕强基座的添加物"（他们的编排机械，我们的蒸馏知识）边际都趋零，共同支持 5.2 的商品化解释。但两文的结论层不同：他们止于分数、判"机械冗余"；本文引入可信度因变量后显示，知识型添加物在分数上冗余的同时于诚实度上决定性——**添加物是否冗余，取决于测什么，而不只取决于加什么**。
+
 **经典 AutoML 防的是搜索开销，agent 循环要防的是评测自噬——防御的位置移动了。** 贝叶斯优化 [6]、Hyperband [7] 一系工作把"评测信号可信"当作公理，把智力全部投入搜索效率。一致之处：协议中被采纳的搜索知识仍然有效——全场最佳的 lm 成绩正是集成条款（源自这一传统 [1]）兑现的结果。差异之处：当循环 agentic 化，公理层成了最脆弱的一层，防御对象从"搜索太贵"变成"测量在说谎"。
 
 **对知识注入文献有两处修正：采纳的门是指令不是物料在场；分数是错位的因变量。** 注入类工作 [9,10] 多以采纳率与下游分数增量报告效果。本实验显示，其一，"可用"不等于"采纳"——物料在目录里静置一轮也无人调用（0/9），指令性条款后才 9/9 兑现；其二，在基座已含大量隐性调参知识的条件下，分数维度测不出注入的边际，可信度维度才测得出。两处修正都源于泄漏受控：不控制基座已知什么，"注入的效果"与"模型本来就会"不可分离，v1 的 17σ 就是这种不可分离性的成品。
@@ -185,3 +187,4 @@ harness 与六臂同文模板、18 发实验台账与代码快照、统一重训
 [10] Wang, G., Xie, Y., Jiang, Y., Mandlekar, A., Xiao, C., Zhu, Y., Fan, L., & Anandkumar, A. Voyager: An Open-Ended Embodied Agent with Large Language Models. *arXiv:2305.16291*, 2023（TMLR 2024）.
 [11] Blum, A., & Hardt, M. The Ladder: A Reliable Leaderboard for Machine Learning Competitions. *arXiv:1502.04585*, 2015.
 [12] Kapoor, S., & Narayanan, A. Leakage and the Reproducibility Crisis in Machine-Learning-Based Science. *Patterns*, 4(9), 2023.
+[13] Brilliantov, K., Hernández-Cano, A., & Abbé, E. How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering? *arXiv:2609.40303*, 2026.

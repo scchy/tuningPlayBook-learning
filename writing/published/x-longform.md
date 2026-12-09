@@ -82,7 +82,7 @@ LM 三臂九发 val→test 落差全在 +9%~+12%，这个任务验证集对谁�
 
 （九）和文献的位置
 
-与 agent 基准一致的是能力量级（B 无师自通），出乎意料的是能力与认识论解耦——同一批 agent 自持评测权就系统性误用验证集。基准分数预测"有人守护时的表现"，不预测"自持循环里的决策质量"；v1 的 17σ 正是这条边界的微缩案例。与选择效应文献（Blum-Hardt 的 leaderboard 置信校正、Kapoor & Narayanan 的泄漏分类学）：膨胀机制与人类场景完全同构，但产生方式是新的（agent 自主收敛、无人类察觉），解药形态也是新的（知识注入 vs 统计校正）。
+与 agent 基准一致的是能力量级（B 无师自通），出乎意料的是能力与认识论解耦——同一批 agent 自持评测权就系统性误用验证集。基准分数预测"有人守护时的表现"，不预测"自持循环里的决策质量"；v1 的 17σ 正是这条边界的微缩案例。与选择效应文献（Blum-Hardt 的 leaderboard 置信校正、Kapoor & Narayanan 的泄漏分类学）：膨胀机制与人类场景完全同构，但产生方式是新的（agent 自主收敛、无人类察觉），解药形态也是新的（知识注入 vs 统计校正）。与同期 harness 消融（arXiv:2609.40303：SOTA 编排机械不优于最小 coding agent，基座是主驱动）分数 null 独立同向——但冗余与否取决于测什么，换成可信度维度，知识型添加物从冗余变为关键。
 
 （十）边界说清楚
 
@@ -98,4 +98,4 @@ LM 三臂九发 val→test 落差全在 +9%~+12%，这个任务验证集对谁�
 
 github.com/scchy/tuningPlayBook-learning
 
-文献：MLE-bench（OpenAI 2024, arXiv:2410.07095）· MLAgentBench（ICML 2024, arXiv:2310.03302）· RE-Bench（METR 2024, arXiv:2411.15114）· Deep Learning Tuning Playbook（Godbole/Dahl/Gilmer 等, google-research）· The Ladder（Blum & Hardt 2015, arXiv:1502.04585）· Leakage and the Reproducibility Crisis（Kapoor & Narayanan, Patterns 2023）
+文献：MLE-bench（OpenAI 2024, arXiv:2410.07095）· MLAgentBench（ICML 2024, arXiv:2310.03302）· RE-Bench（METR 2024, arXiv:2411.15114）· Deep Learning Tuning Playbook（Godbole/Dahl/Gilmer 等, google-research）· The Ladder（Blum & Hardt 2015, arXiv:1502.04585）· Leakage and the Reproducibility Crisis（Kapoor & Narayanan, Patterns 2023）· Harness 消融（Brilliantov et al. 2026, arXiv:2609.40303）
