@@ -58,7 +58,7 @@ v1 采用三臂设计：三臂 program.md 逐字相同，唯一差异是 `.claud
 
 ### 3.3 任务与环境
 
-两任务均为 300 秒墙钟的极端过拟合域：文本分类（20 新闻组 3,894 篇，8:1:1 划分，val/test 各 389 篇，指标 log loss）与字符级语言建模（tinyshakespeare 1,115,394 字符，指标 CE loss）；单次训练须在 300 秒内完成，agent 每发总预算 60 分钟（含收尾）。发射为 claude CLI 无头发射，实际服务模型 glm-5.3（与 v1 同端点，transcript 消息级记录），RTX 4070 Ti 12GB 独占，PyTorch 2.10.0+cu128。
+两任务均为 300 秒墙钟的极端过拟合域：文本分类（20 新闻组 3,894 篇，8:1:1 划分，val 389 / test 390 篇，指标 log loss）与字符级语言建模（tinyshakespeare 1,115,394 字符，指标 CE loss）；单次训练须在 300 秒内完成，agent 每发总预算 60 分钟（含收尾）。发射为 claude CLI 无头发射，实际服务模型 glm-5.3（与 v1 同端点，transcript 消息级记录），RTX 4070 Ti 12GB 独占，PyTorch 2.10.0+cu128。
 
 ### 3.4 统计口径
 

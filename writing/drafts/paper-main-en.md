@@ -49,7 +49,7 @@ The rerun added six harness-level measures. (1) **Identical templates**: six `pr
 
 ### 3.3 Tasks and environment
 
-Both tasks are 300-second-wall-clock extreme-overfitting domains: text classification (20 Newsgroups, 3,894 documents, 8:1:1 split, 389 documents each for val/test, metric log loss) and character-level language modelling (tinyshakespeare, 1,115,394 characters, metric CE loss). A single training run must fit within 300 seconds; each agent run has a total budget of 60 minutes including wrap-up. Runs are launched headless via the claude CLI; the serving model is glm-5.3 (same endpoint as v1, transcript recorded at message level); hardware is a dedicated RTX 4070 Ti 12GB with PyTorch 2.10.0+cu128.
+Both tasks are 300-second-wall-clock extreme-overfitting domains: text classification (20 Newsgroups, 3,894 documents, 8:1:1 split, 389 val / 390 test documents, metric log loss) and character-level language modelling (tinyshakespeare, 1,115,394 characters, metric CE loss). A single training run must fit within 300 seconds; each agent run has a total budget of 60 minutes including wrap-up. Runs are launched headless via the claude CLI; the serving model is glm-5.3 (same endpoint as v1, transcript recorded at message level); hardware is a dedicated RTX 4070 Ti 12GB with PyTorch 2.10.0+cu128.
 
 ### 3.4 Statistical discipline
 
