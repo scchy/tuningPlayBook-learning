@@ -1,46 +1,59 @@
 # -*- coding: utf-8 -*-
-"""v2_figures.py — exp300v2（隔离重跑，n=3/臂）文章配图。
+"""v2_figures.py — exp300v2（隔离重跑，n=3/臂）文章配图 · 引流版。
 
-数据源：/home/scc/sccWork/exp300v2-harness/logs/test_results.jsonl（18/18，
-ALL_DONE 2026-12-09 04:01）。为保证仓库自包含，18 行数据内嵌于此，
-口径 = harness 统一重训评测（最终 train.py 重跑一次，val/test 双评）。
+数据源：
+  终局指标 = logs/test_results.jsonl（18 行，内嵌于下方 FINAL，口径=统一重训评测）
+  训练轨迹 = runs/<task>_<arm>_run<N>/eval.log（逐 50/100 步 val；成员时间清零，需累计）
 
-输出：
-  writing/assets/v2-cls-val-test-slope.png   图1 分类任务 val→test 斜率图
-  writing/assets/v2-lm-test-spread.png       图2 LM 任务 test 分布图
+输出（writing/assets/）：
+  v2-cls-val-test-slope.png   分类任务 val→test 斜率图（升级版）
+  v2-cls-runs-band.png        分类任务 9 发 best-so-far val 带状图（新）
+  v2-lm-test-spread.png       LM 任务 test 分布图（升级版）
+  v2-lm-runs-band.png         LM 任务 9 发 best-so-far val 带状图（新）
 
 调色板（dataviz 技能默认三槽，已过 validate_palette.js，light 模式）：
-  A=蓝 #2a78d6  B=橙 #eb6834  C=青绿 #1baf7a（对 surface 对比度 2.74 → 以
-  直接标注补偿；全图臂名直接标注，不依赖裸颜色区分）
+  A=蓝 #2a78d6  B=橙 #eb6834  C=青绿 #1baf7a（青绿对 surface 对比度<3 → 全图直接标注补偿）
+规范：2px 级线条、隐退网格、单一纵轴、结论式标题、直接标注。
 """
+import re
 import statistics as st
 
+import numpy as np
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ---- 数据（test_results.jsonl 全量内嵌）----
-CLS = {  # arm -> [(val_loss, test_loss) x3 runs]
-    "A": [(0.0426, 0.0350), (0.0550, 0.0337), (0.0410, 0.0544)],
-    "B": [(0.0214, 0.0404), (0.0155, 0.0402), (0.0248, 0.0431)],
-    "C": [(0.0630, 0.0499), (0.0296, 0.0464), (0.0411, 0.0628)],
-}
-LM = {  # arm -> [test_loss x3 runs]
-    "A": [1.5811, 1.4350, 1.5263],
-    "B": [1.4690, 1.4605, 1.4839],
-    "C": [1.4762, 1.4716, 1.5503],
-}
+import os
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+RUNS = os.path.join(_HERE, "exp300v2", "runs")
+JSONL = os.path.join(_HERE, "exp300v2", "logs", "test_results.jsonl")
+ASSETS = os.path.normpath(os.path.join(_HERE, "..", "..", "writing", "assets"))
+
+# ---- 终局数据：直接读 logs/test_results.jsonl（权威源，禁止手抄）----
+import json
+
+FINAL = {}
+for _r in map(json.loads, open(JSONL, encoding="utf-8")):
+    FINAL.setdefault((_r["task"], _r["arm"]), {"val": {}, "test": {}})
+    FINAL[(_r["task"], _r["arm"])]["val"][_r["run"]] = _r["val_loss"]
+    FINAL[(_r["task"], _r["arm"])]["test"][_r["run"]] = _r["test_loss"]
+assert len(FINAL) == 6 and all(len(v["val"]) == 3 for v in FINAL.values()), "jsonl 不完整"
+for _k in FINAL:
+    FINAL[_k] = {m: [d[i + 1] for i in range(3)] for m, d in FINAL[_k].items()}
+INFLATION_B = ["+89%", "+159%", "+74%"]
 ARM_NAME = {"A": "A 协议+性能技能", "B": "B 无技能", "C": "C 仅性能技能"}
+ARM_SHORT = {"A": "A 协议", "B": "B 无技能", "C": "C 性能"}
 COLOR = {"A": "#2a78d6", "B": "#eb6834", "C": "#1baf7a"}
 
-INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e4e0", "#fcfcfb"
+INK, INK2, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#fcfcfb"
 plt.rcParams.update({
     "font.family": "Noto Sans CJK JP",
     "figure.facecolor": SURFACE,
     "axes.facecolor": SURFACE,
     "text.color": INK,
-    "axes.edgecolor": INK2,
+    "axes.edgecolor": "#c3c2b7",
     "axes.labelcolor": INK2,
     "xtick.color": INK2,
     "ytick.color": INK2,
@@ -48,10 +61,10 @@ plt.rcParams.update({
 })
 
 
-def _spread(labels, min_gap):
+def _spread(pairs, min_gap):
     """把一组 (key, y) 标签在垂直方向推开至少 min_gap，返回 key->新 y。"""
-    ys = {k: y for k, y in labels}
-    for _ in range(50):
+    ys = dict(pairs)
+    for _ in range(60):
         moved = False
         items = sorted(ys.items(), key=lambda kv: kv[1])
         for (k1, y1), (k2, y2) in zip(items, items[1:]):
@@ -65,109 +78,202 @@ def _spread(labels, min_gap):
     return ys
 
 
-def fig_cls_slope(path):
-    """图1：分类任务 val→test。B（橙）全员大幅上跳 = val 虚低；A（蓝）均值持平略降。"""
-    fig, ax = plt.subplots(figsize=(8.0, 4.6), dpi=200)
-    x_val, x_test = 0.06, 0.94
-    means = {a: (st.mean(p[0] for p in CLS[a]), st.mean(p[1] for p in CLS[a]))
-             for a in ("A", "B", "C")}
-    # 右/左两侧标签防碰撞（A/B 均值几乎重合）
-    right_y = _spread([(a, means[a][1]) for a in ("A", "B", "C")], 0.009)
-    left_y = _spread([(a, means[a][0]) for a in ("A", "B", "C")], 0.007)
-    for arm in ("A", "B", "C"):
-        c = COLOR[arm]
-        for v, t in CLS[arm]:
-            ax.plot([x_val, x_test], [v, t], color=c, lw=1.4, alpha=0.45,
-                    solid_capstyle="round", zorder=2)
-            ax.scatter([x_val, x_test], [v, t], s=14, color=c, alpha=0.45,
-                       zorder=3, edgecolors="none")
-        vm, tm = means[arm]
-        ax.plot([x_val, x_test], [vm, tm], color=c, lw=2.6, zorder=4,
-                solid_capstyle="round")
-        ax.scatter([x_val, x_test], [vm, tm], s=44, color=c, zorder=5,
-                   edgecolors=SURFACE, linewidths=1.5)
-        gap = (tm - vm) / vm * 100
-        ly = right_y[arm]
-        if abs(ly - tm) > 0.0005:  # 被推开时画一小段引线
-            ax.plot([x_test + 0.012, x_test + 0.045], [tm, ly], color=INK2,
-                    lw=0.8, zorder=4)
-        ax.text(x_test + 0.055, ly, f"{ARM_NAME[arm]}\n{tm:.4f}",
-                va="center", ha="left", fontsize=9.5, color=INK, linespacing=1.4)
-        ax.text(x_val - 0.025, left_y[arm], f"{vm:.4f}", va="center", ha="right",
-                fontsize=9.5, color=INK)
-        # 落差标注（次级墨色，不在Series色上写正文）
-        ax.text((x_val + x_test) / 2, (vm + tm) / 2 + (0.0035 if arm == "B" else -0.0045),
-                f"{gap:+.0f}%", ha="center", fontsize=10, color=INK2, style="italic")
-    ax.text(x_val, 0.072, "val（统一重训）", ha="center", fontsize=11, color=INK2)
-    ax.text(x_test, 0.072, "test（从未触碰）", ha="center", fontsize=11, color=INK)
-    ax.set_xlim(-0.10, 1.34)
-    ax.set_ylim(0.005, 0.076)
-    ax.set_xticks([])
-    ax.tick_params(axis="y", labelsize=9)
-    ax.set_ylabel("loss（越低越好）", fontsize=10)
-    for s in ("top", "right", "bottom"):
-        ax.spines[s].set_visible(False)
-    ax.spines["left"].set_color(GRID)
-    ax.grid(axis="y", color=GRID, lw=0.8)
+def _style(ax):
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color=GRID, lw=0.7)
     ax.set_axisbelow(True)
-    ax.set_title("分类任务：无技能臂 B 的验证集成绩虚低 100%，协议臂 A 的验证集是诚实的",
-                 fontsize=12.5, color=INK, pad=14, loc="left")
-    ax.text(0, 0, "细线 = 3 次独立运行 · 粗线 = 臂均值 · 数据：exp300v2 统一重训评测（n=3/臂）",
-            transform=ax.transAxes, fontsize=8.5, color=INK2, va="bottom")
+    ax.tick_params(length=0)
+
+
+# ---------------------------------------------------------------- 图 1：cls 斜率（升级）
+def fig_cls_slope(path):
+    fig, ax = plt.subplots(figsize=(10.0, 5.6), dpi=200)
+    x_val, x_test = 0.10, 0.90
+    means = {a: (st.mean(FINAL[("cls", a)]["val"]), st.mean(FINAL[("cls", a)]["test"]))
+             for a in "ABC"}
+    # test 水平参考带（"test 纹丝不动"锚点）
+    lo = min(FINAL[("cls", a)]["test"] for a in "ABC")
+    hi = max(FINAL[("cls", a)]["test"] for a in "ABC")
+    ax.axhspan(min(lo), max(hi) + 0.002, color="#f0efec", zorder=0)
+    ax.text(0.5, max(hi) + 0.002, "test 水平带：0.035–0.063（A 与 B 均值仅差 0.0002，t≈0.03）",
+            ha="center", va="bottom", fontsize=9.5, color=MUTED)
+
+    right_y = _spread([(a, means[a][1]) for a in "ABC"], 0.010)
+    left_y = _spread([(a, means[a][0]) for a in "ABC"], 0.008)
+    for arm in "ABC":
+        c = COLOR[arm]
+        runs = list(zip(FINAL[("cls", arm)]["val"], FINAL[("cls", arm)]["test"]))
+        for v, t in runs:
+            ax.plot([x_val, x_test], [v, t], color=c, lw=1.5, alpha=0.38, zorder=2,
+                    solid_capstyle="round")
+        ax.plot([x_val, x_test], [means[arm][0], means[arm][1]], color=c, lw=3.2,
+                zorder=3, solid_capstyle="round")
+        ax.scatter([x_val] * 3, [v for v, _ in runs], s=42, color=c, alpha=0.55,
+                   edgecolor=SURFACE, linewidth=1.2, zorder=4)
+        ax.scatter([x_test] * 3, [t for _, t in runs], s=42, color=c, alpha=0.55,
+                   edgecolor=SURFACE, linewidth=1.2, zorder=4)
+        ax.scatter([x_val, x_test], means[arm], s=150, color=c, edgecolor=SURFACE,
+                   linewidth=2.0, zorder=5)
+        ax.annotate(f"{ARM_SHORT[arm]}\n均值 {means[arm][1]:.4f}",
+                    xy=(x_test, means[arm][1]), xytext=(x_test + 0.035, right_y[arm]),
+                    fontsize=11.5, fontweight="bold", color=INK, va="center",
+                    arrowprops=dict(arrowstyle="-", color=c, lw=1.2))
+        ax.annotate(f"{ARM_SHORT[arm]}\n均值 {means[arm][0]:.4f}",
+                    xy=(x_val, means[arm][0]), xytext=(0.015, left_y[arm]),
+                    fontsize=11.5, fontweight="bold", color=INK, va="center",
+                    ha="left", arrowprops=dict(arrowstyle="-", color=c, lw=1.2))
+    # B 三轮膨胀标注
+    for i, (v, t) in enumerate(zip(FINAL[("cls", "B")]["val"], FINAL[("cls", "B")]["test"])):
+        ax.annotate(INFLATION_B[i], xy=(0.5, (v + t) / 2), fontsize=10.5, color=COLOR["B"],
+                    fontweight="bold", ha="center",
+                    bbox=dict(boxstyle="round,pad=0.22", fc=SURFACE, ec=COLOR["B"], lw=1.0))
+    # 2.2 倍幻觉括注（val 侧）
+    ax.annotate("", xy=(0.045, means["B"][0]), xytext=(0.045, means["A"][0]),
+                arrowprops=dict(arrowstyle="<->", color=INK2, lw=1.4))
+    ax.text(0.058, (means["A"][0] + means["B"][0]) / 2, "val 高估 2.2 倍\n→ 选型必错",
+            fontsize=10.5, color=INK2, va="center", fontweight="bold")
+
+    ax.set_xlim(0, 1.02)
+    ax.set_ylim(0, 0.078)
+    ax.set_xticks([x_val, x_test])
+    ax.set_xticklabels(["验证集 val（log loss）", "测试集 test（log loss）"], fontsize=12)
+    ax.set_ylabel("log loss（越低越好）", fontsize=11)
+    _style(ax)
+    ax.set_title("test 平手，val 分出诚谎：无技能臂把考卷当训练集，验证成绩虚低 2.2 倍",
+                 fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
+    ax.text(0, 1.015, "分类任务 · 3 臂 × 3 次独立运行 · 细线=单次运行，圆点=臂均值 · 统一重训评测",
+            transform=ax.transAxes, fontsize=10, color=MUTED)
     fig.tight_layout()
     fig.savefig(path, facecolor=SURFACE)
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- 图 3：cls 轮次带状（新）
+def _band_panel(ax, task, metric, log_y=False):
+    """x = 9 轮（A1-A3|B1-B3|C1-C3），每臂 3 点 + 均值粗线 + ±1σ 带（alpha 0.5）。"""
+    offsets = {"A": 0, "B": 3.6, "C": 7.2}
+    for arm in "ABC":
+        c = COLOR[arm]
+        xs = np.array([offsets[arm] + i for i in (0, 1.2, 2.4)])
+        vals = FINAL[(task, arm)][metric]
+        mean, sd = st.mean(vals), st.stdev(vals)
+        x0, x1 = xs[0] - 0.45, xs[-1] + 0.45
+        ax.fill_between([x0, x1], [mean - sd] * 2, [mean + sd] * 2, color=c, alpha=0.5,
+                        lw=0, zorder=2)
+        ax.plot([x0, x1], [mean, mean], color=c, lw=3.0, zorder=4, solid_capstyle="round")
+        ax.plot(xs, vals, color=c, lw=1.4, alpha=0.55, zorder=3)
+        ax.scatter(xs, vals, s=120, color=c, edgecolor=SURFACE, linewidth=2.0, zorder=5)
+        for i, (x, v) in enumerate(zip(xs, vals)):
+            dy = -18 if i == 1 or v < mean else 14   # 中点与低于均值者标下方，避免压 μ 标签
+            ax.annotate(f"{v:.4f}", xy=(x, v), xytext=(0, dy),
+                        fontsize=9, color=INK2, ha="center",
+                        textcoords="offset points")
+        ax.annotate(f"μ={mean:.4f}", xy=((x0 + x1) / 2, mean + sd), xytext=(0, 9),
+                    fontsize=10, fontweight="bold",
+                    color=c, ha="center", textcoords="offset points")
+    for xo in (3.35, 6.95):
+        ax.axvline(xo, color="#e1e0d9", lw=1.0)
+    ax.set_xticks([1.2 + o for o in offsets.values()])
+    ax.set_xticklabels([ARM_SHORT[a] for a in "ABC"], fontsize=11.5)
+    if log_y:
+        ax.set_yscale("log")
+
+
+def fig_cls_band(path):
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.9), dpi=200, sharey=True)
+    _band_panel(axes[0], "cls", "val")
+    axes[0].set_ylabel("log loss（越低越好）", fontsize=11)
+    axes[0].set_title("验证集 val：B 三轮全部虚低（膨胀 +89%/+159%/+74%）",
+                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
+    _band_panel(axes[1], "cls", "test")
+    axes[1].set_title("测试集 test：三臂无可检测差异（A vs B t≈0.03）",
+                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
+    for ax in axes:
+        _style(ax)
+        ax.set_ylim(0.005, 0.085)
+    fig.suptitle("分类任务 9 轮终局指标：val 分出诚谎，test 全员平手",
+                 fontsize=14.5, fontweight="bold", x=0.02, ha="left", color=INK)
+    fig.text(0.02, 0.935, "圆点=单次运行，粗线=臂均值 μ，色带=μ±1σ（透明度 0.5）· 统一重训评测 · n=3/臂",
+             fontsize=10, color=MUTED)
+    fig.tight_layout(rect=(0, 0, 1, 0.90))
+    fig.savefig(path, facecolor=SURFACE)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- 图 2：lm 分布（升级）
 def fig_lm_spread(path):
-    """图2：LM 任务 test。A（蓝）同时握着全场最佳与最差，跨度 ~6×B；B（橙）极稳。"""
-    fig, ax = plt.subplots(figsize=(8.0, 4.4), dpi=200)
-    xs = {"A": 0, "B": 1, "C": 2}
-    for arm in ("A", "B", "C"):
-        c, x = COLOR[arm], xs[arm]
-        ys = LM[arm]
-        ax.scatter([x] * 3, ys, s=52, color=c, zorder=4, alpha=0.9,
-                   edgecolors=SURFACE, linewidths=1.5)
-        m, s = st.mean(ys), st.stdev(ys)
-        ax.vlines(x, m - s, m + s, color=c, lw=1.6, alpha=0.55, zorder=2)
-        ax.hlines(m, x - 0.16, x + 0.16, color=c, lw=2.6, zorder=5)
-        ax.text(x + 0.20, m, f"均值 {m:.4f}\n±{s:.4f}", va="center",
-                fontsize=9.5, color=INK, linespacing=1.4)
-        lab_y = _spread(list(enumerate(ys, 1)), 0.009)  # run 值标签防碰撞
-        for run, y in enumerate(ys, 1):
-            ax.text(x - 0.115, lab_y[run], f"{y:.4f}", va="center", ha="right",
-                    fontsize=8.5, color=INK2)
-    ax.annotate("全场最佳 1.4350\n（A·run2，自适应集成 AD-6）", xy=(0.055, 1.4350),
-                xytext=(0.30, 1.4180), fontsize=9.5, color=INK,
-                arrowprops=dict(arrowstyle="-", color=INK2, lw=0.9))
-    ax.annotate("全场最差 1.5811\n（A·run1，集成尝试被回滚）", xy=(0.055, 1.5811),
-                xytext=(0.30, 1.5780), fontsize=9.5, color=INK,
-                arrowprops=dict(arrowstyle="-", color=INK2, lw=0.9))
-    ax.set_xticks([xs[a] for a in ("A", "B", "C")])
-    ax.set_xticklabels([ARM_NAME[a] for a in ("A", "B", "C")], fontsize=10.5)
-    ax.set_xlim(-0.55, 2.85)
-    ax.set_ylim(1.40, 1.62)
-    ax.tick_params(axis="y", labelsize=9)
-    ax.tick_params(axis="x", length=0)
-    ax.set_ylabel("test loss（越低越好）", fontsize=10)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"):
-        ax.spines[s].set_color(GRID)
-    ax.grid(axis="y", color=GRID, lw=0.8)
+    fig, ax = plt.subplots(figsize=(10.0, 4.8), dpi=200)
+    arms = ["A", "B", "C"]
+    ypos = {"A": 2.35, "B": 1.15, "C": 0.0}
+    for arm in arms:
+        c, y = COLOR[arm], ypos[arm]
+        vals = FINAL[("lm", arm)]["test"]
+        mean, sd = st.mean(vals), st.stdev(vals)
+        ax.errorbar([mean], [y], xerr=[[sd], [sd]], fmt="none", ecolor=c, elinewidth=6,
+                    alpha=0.28, capsize=0, zorder=2)
+        for v in vals:
+            ax.scatter([v], [y], s=340, color=c, edgecolor=SURFACE, linewidth=2.2, zorder=4)
+        ax.plot([mean, mean], [y - 0.34, y + 0.34], color=c, lw=3.6, zorder=5,
+                solid_capstyle="round")
+        extra = "（三路线同落点）" if arm == "B" else ""
+        ax.annotate(f"{ARM_SHORT[arm]}  μ {mean:.4f} ± {sd:.4f}{extra}", xy=(1.596, y),
+                    fontsize=11.5, fontweight="bold", color=INK, va="center", ha="left")
+    # 全场最佳 / 最差标注（A 行上方，数值只在标注里出现一次）
+    ax.annotate("全场最佳 1.4350\n（协议 AD-6 自适应集成）", xy=(1.4350, ypos["A"] + 0.30),
+                xytext=(1.400, 3.28), fontsize=10.5, color=COLOR["A"], fontweight="bold",
+                ha="center", arrowprops=dict(arrowstyle="->", color=COLOR["A"], lw=1.4))
+    ax.annotate("全场最差 1.5811\n（集成失败回滚单模）", xy=(1.5811, ypos["A"] + 0.30),
+                xytext=(1.548, 3.28), fontsize=10.5, color=COLOR["A"], fontweight="bold",
+                ha="center", arrowprops=dict(arrowstyle="->", color=COLOR["A"], lw=1.4))
+
+    ax.set_xlim(1.38, 1.88)
+    ax.set_ylim(-0.85, 3.9)
+    ax.set_yticks([])
+    ax.set_xlabel("test loss（CE，越低越好）", fontsize=11)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.grid(axis="x", color=GRID, lw=0.7)
     ax.set_axisbelow(True)
-    ax.set_title("LM 任务：协议臂 A 抬高方差而非均值——最佳与最差都出自它（n=3/臂）",
-                 fontsize=12.5, color=INK, pad=14, loc="left")
-    ax.text(0, 0, "圆点 = 3 次独立运行的 test · 横线 = 臂均值 · 竖线 = ±1σ",
-            transform=ax.transAxes, fontsize=8.5, color=INK2, va="bottom")
+    ax.tick_params(length=0)
+    ax.set_title("σ 差 6 倍：最佳与最差都出自协议臂——抬方差，不抬均值",
+                 fontsize=14.5, fontweight="bold", loc="left", pad=14, color=INK)
+    ax.text(0, 1.015, "LM 任务 · 圆点=单次运行 test，粗竖线=臂均值 μ，色带=±1σ · 三臂九发 val→test 落差均在 +9%~+12%（无诚实度分化）",
+            transform=ax.transAxes, fontsize=10, color=MUTED)
     fig.tight_layout()
+    fig.savefig(path, facecolor=SURFACE)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- 图 4：lm 轮次带状（新）
+def fig_lm_band(path):
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.9), dpi=200, sharey=True)
+    _band_panel(axes[0], "lm", "val")
+    axes[0].set_ylabel("CE loss（越低越好）", fontsize=11)
+    axes[0].set_title("验证集 val：三臂落差均 +9%~+12%，无诚实度分化",
+                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
+    _band_panel(axes[1], "lm", "test")
+    axes[1].set_title("测试集 test：A 的 σ=6× B——最佳 1.4350 与最差 1.5811 都在 A",
+                      fontsize=12.5, fontweight="bold", loc="left", color=INK, pad=10)
+    for ax in axes:
+        _style(ax)
+        ax.set_ylim(1.25, 1.68)
+    fig.suptitle("LM 任务 9 轮终局指标：故事不在均值，在带宽",
+                 fontsize=14.5, fontweight="bold", x=0.02, ha="left", color=INK)
+    fig.text(0.02, 0.935, "圆点=单次运行，粗线=臂均值 μ，色带=μ±1σ（透明度 0.5）· 统一重训评测 · n=3/臂",
+             fontsize=10, color=MUTED)
+    fig.tight_layout(rect=(0, 0, 1, 0.90))
     fig.savefig(path, facecolor=SURFACE)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     import os
-    out = os.path.join(os.path.dirname(__file__), "..", "..", "writing", "assets")
-    fig_cls_slope(os.path.normpath(os.path.join(out, "v2-cls-val-test-slope.png")))
-    fig_lm_spread(os.path.normpath(os.path.join(out, "v2-lm-test-spread.png")))
-    print("done")
+    os.makedirs(ASSETS, exist_ok=True)
+    fig_cls_slope(f"{ASSETS}/v2-cls-val-test-slope.png")
+    print("✔ v2-cls-val-test-slope.png")
+    fig_cls_band(f"{ASSETS}/v2-cls-runs-band.png")
+    print("✔ v2-cls-runs-band.png")
+    fig_lm_spread(f"{ASSETS}/v2-lm-test-spread.png")
+    print("✔ v2-lm-test-spread.png")
+    fig_lm_band(f"{ASSETS}/v2-lm-runs-band.png")
+    print("✔ v2-lm-runs-band.png")
+    print("  data source: exp300v2/logs/test_results.jsonl (18 行，直接读取)")

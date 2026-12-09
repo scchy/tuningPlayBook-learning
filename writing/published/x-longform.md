@@ -3,9 +3,11 @@
 ## 发布操作（本节不要粘贴）
 
 - 正文从分隔线以下开始复制，直接粘贴进 X 发帖框（长帖模式）。
-- 附件按此顺序添加 2 张图（发帖框图片区，正文里以"附图 1/2"指代）：
+- 附件按此顺序添加 2–4 张图（发帖框图片区，正文里以"附图 1/2"指代前两张）：
   1. `writing/assets/v2-cls-val-test-slope.png` — 附图 1，分类任务 val→test 斜率图
   2. `writing/assets/v2-lm-test-spread.png` — 附图 2，LM 任务 test 分布图
+  3. `writing/assets/v2-cls-runs-band.png` — 可选附图 3，分类任务 9 轮带状图
+  4. `writing/assets/v2-lm-runs-band.png` — 可选附图 4，LM 任务 9 轮带状图
 - 正文约 6200 字符，Premium 长帖上限 25000，余量充足。
 - 长帖在时间线只露出开头两三行，钩子已放在最前。
 - 若你有 Premium+ 的 Articles（富文本长文）入口：`writing/drafts/paper-main.md`（论文定稿，含表格与全部文献）可直接导入，本文件是普通长帖的纯文本降级版。
