@@ -2,11 +2,23 @@
 
 > 各章产物分文件维护，本文件是组装层与状态板。中文初稿，期刊/arXiv 式。
 
-## 工作题目
+## ✅ 工作流已完成（2026-12-09）
 
-- 中文：《17σ 消失之后：专家经验注入自主调参 Agent 的泄漏受控消融》
-- EN: *After 17σ Vanished: A Leakage-Controlled Ablation of Injecting Expert Experience into Autonomous Tuning Agents*
-- 备选 EN（问句式）: *What Does a Tuning Playbook Buy an Autonomous Research Agent?*
+**最终产物：`paper-main.md`（中文定稿，图表号统一：表1 创新点/表2 终局/表3 台账机制，图1–2）＋ `paper-main-en.md`（英文全文版）。**
+引文 12 条已逐条核实（MLE-bench arXiv:2410.07095、MLAgentBench arXiv:2310.03302、RE-Bench arXiv:2411.15114、Playbook 作者 Godbole/Dahl/Gilmer/Shallue/Nado 等），`[cite 待核]` 全部消解。
+章节结构：§1 引言(CARS) / §2 相关工作(四簇) / §3 设计(v1 尸检+六项隔离+任务环境+统计口径) / §4 结果(四组) / §5 讨论(5.1–5.3，局限并入) / §6 结论 / 数据可用性 / SI 索引 / 参考文献 [1–12]。
+
+## 历史产物（工作文件，保留作审计轨迹）
+
+- paper-blueprint.md — 故事线+大纲+K1–K8+术语账本+闸门决议
+- paper-results.md — 结果四组重构+独立图注+SI 清单+分配表
+- paper-discussion.md — 讨论成稿（讨论文件版）
+- paper-intro.md — 引言成稿（引言文件版）
+- paper-style-audit.md — 风格契约+主题句审计+对比审计
+
+## 遗留事项
+
+- 投稿前可选：期刊模板套排；SI 按目录从 exp300v2 抽取成独立文档；v1 前作引用方式（若公开发表需补自引）。
 
 ## 摘要（第七步产物，中英独立撰写、非逐句对译）
 
